@@ -6,7 +6,7 @@ const js=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('
 new Script(js);
 assert.match(js,/const key='yan-ying\.share\.units1-2\.v1'/);
 assert.doesNotMatch(js,/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|previousErrors|首轮错题|\/api\/progress/);
-assert.equal(page.match(/<article>/g)?.length,45);
+assert.equal(page.match(/<article>/g)?.length,60);
 const device=runInNewContext(js.slice(js.indexOf('function deviceHint'),js.indexOf('const device=deviceHint'))+';deviceHint');
 for (const [userAgent,maxTouchPoints,expected] of [
  ['iPhone MicroMessenger',5,'手机'],['Android Mobile',5,'手机'],['Android',5,'平板'],
@@ -30,10 +30,19 @@ const context={document:mock,navigator:{userAgent:''},matchMedia:()=>({matches:f
  localStorage:{getItem:()=>null,setItem(){},removeItem(){}},atob,btoa,assert};
 runInNewContext(js,context);
 runInNewContext(`
-assert.equal(all.length,45);
-assert.equal(catalog[3].length,56);
+assert.equal(all.length,60);
+assert.equal(catalog[3].length,71);
 assert.equal(catalog[4].length,20);
 assert.equal(set4.map(q=>letters[correctIndex(q)]).join(''),'BCDBDACDABDABCA');
+assert.equal(catalog[6].length,20);
+assert.equal(set6.map(q=>letters[correctIndex(q)]).join(''),'BDABDACADBDACAD');
+for(const entry of u6words)assert.ok(byId(entry[6]).related.includes(entry[0]));
+for(const q of set6){
+ assert.equal(unitOf(q.id),6);
+ assert.equal(q.heads[correctIndex(q)],q.word);
+ assert.equal(q.parts.map(([s])=>s).join(' '),q.en.replace('___',q.key));
+ assert.ok(q.heads.every(w=>q.related.includes(w)));
+}
 for(const [i,q] of all.entries()){
  assert.equal(q.id,i+1);
  assert.equal(q.en.split('___').length,2);
@@ -47,10 +56,14 @@ for(const [i,q] of all.entries()){
 assert.match(answerText(byId(35)),/a <mark>significant/);
 assert.match(answerText(byId(42)),/an <mark>optimal/);
 for(const entry of u4words)assert.ok(byId(entry[6]).related.includes(entry[0]));
-state.marked=[4,31];
-state.missed={31:1};
+state.marked=[4,31,46];
+state.missed={31:1,46:1};
 state.rounds[4].answers[31]=0;
-state.rounds[3].pos=44;
+state.rounds[3].pos=59;
+state.unit=6;
+state.rounds[6].answers[46]=0;
+state.rounds[6].pos=3;
+assert.ok(progressCode().startsWith('YY1246-'));
 assert.deepEqual(readCode(progressCode()),state);
 // A synthetic two-unit backup with one bookmark and an answered mixed question.
 const old=[3,...Array(30).fill(0)];
@@ -60,11 +73,26 @@ for(const ids of [units[1].ids,units[2].ids,units[3].ids.slice(0,30)]){
  for(const id of ids)old.push(id,id===7?2:4,27);
 }
 const restored=readCode('YY12-'+btoa(String.fromCharCode(...old)));
-assert.deepEqual(restored.marked,[7,31]);
+assert.deepEqual(restored.marked,[7,31,46]);
 assert.equal(restored.rounds[3].answers[7],2);
 assert.equal(restored.rounds[3].pos,2);
-assert.equal(restored.rounds[3].order.length,45);
+assert.equal(restored.rounds[3].order.length,60);
 assert.equal(restored.rounds[4].answers[31],0);
+assert.deepEqual(restored.rounds[6],state.rounds[6]);
+assert.equal(restored.missed[46],1);
+const prior=[4,...Array(45).fill(0)];
+for(const n of [1,2,3,4]){
+ const ids=units[n].ids.slice(0,45);
+ prior.push(0,1,ids.length);
+ for(const id of ids)prior.push(id,id===32?1:4,27);
+}
+const upgraded=readCode('YY124-'+btoa(String.fromCharCode(...prior)));
+assert.equal(upgraded.unit,4);
+assert.equal(upgraded.rounds[3].answers[32],1);
+assert.deepEqual(upgraded.rounds[3].order,units[3].ids);
+assert.deepEqual(upgraded.rounds[6],state.rounds[6]);
+assert.deepEqual(upgraded.marked,[46]);
+assert.equal(upgraded.missed[46],1);
 assert.equal(extendMix(fresh('wrong',[2,11])).order.length,2);
 assert.throws(()=>readCode(progressCode().slice(0,-8)));
 `,context);
