@@ -6,7 +6,7 @@ const js=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('
 new Script(js);
 assert.match(js,/const key='yan-ying\.share\.units1-2\.v1'/);
 assert.doesNotMatch(js,/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|previousErrors|首轮错题|\/api\/progress/);
-assert.equal(page.match(/<article>/g)?.length,30);
+assert.equal(page.match(/<article>/g)?.length,45);
 const device=runInNewContext(js.slice(js.indexOf('function deviceHint'),js.indexOf('const device=deviceHint'))+';deviceHint');
 for (const [userAgent,maxTouchPoints,expected] of [
  ['iPhone MicroMessenger',5,'手机'],['Android Mobile',5,'手机'],['Android',5,'平板'],
@@ -21,3 +21,51 @@ assert.ok(js.includes("register('./sw.js'"));
 assert.ok(js.includes("cacheName:'graduate-english:page:v1'")&&worker.includes("const CACHE = 'graduate-english:page:v1'"));
 assert.doesNotMatch(page,/chatgpt\.site|\/signin-with-chatgpt|\/api\/progress|ghp_[A-Za-z0-9]{24,}|YY12-[a-zA-Z0-9]{15}/);
 console.log('GitHub Pages entry point and offline worker verified.');
+
+// Execute the real progress and exercise logic in a minimal browser context.
+const mock={innerHTML:'',textContent:'',dataset:{},addEventListener(){},querySelector(){return mock},querySelectorAll(){return []}};
+mock.documentElement=mock;
+const context={document:mock,navigator:{userAgent:''},matchMedia:()=>({matches:false}),
+ window:{addEventListener(){}},location:{href:'file:///index.html',protocol:'file:'},URL,
+ localStorage:{getItem:()=>null,setItem(){},removeItem(){}},atob,btoa,assert};
+runInNewContext(js,context);
+runInNewContext(`
+assert.equal(all.length,45);
+assert.equal(catalog[3].length,56);
+assert.equal(catalog[4].length,20);
+assert.equal(set4.map(q=>letters[correctIndex(q)]).join(''),'BCDBDACDABDABCA');
+for(const [i,q] of all.entries()){
+ assert.equal(q.id,i+1);
+ assert.equal(q.en.split('___').length,2);
+ assert.equal(new Set(q.choices).size,4);
+ assert.equal(q.why.length,4);
+ assert.ok(correctIndex(q)>=0);
+ assert.ok(catalog[unitOf(q.id)].some(w=>w[0]===q.word));
+ selectUnit(unitOf(q.id));
+ assert.ok(q.related.every(w=>words.has(w)));
+}
+assert.match(answerText(byId(35)),/a <mark>significant/);
+assert.match(answerText(byId(42)),/an <mark>optimal/);
+for(const entry of u4words)assert.ok(byId(entry[6]).related.includes(entry[0]));
+state.marked=[4,31];
+state.missed={31:1};
+state.rounds[4].answers[31]=0;
+state.rounds[3].pos=44;
+assert.deepEqual(readCode(progressCode()),state);
+// A synthetic two-unit backup with one bookmark and an answered mixed question.
+const old=[3,...Array(30).fill(0)];
+old[7]=8;
+for(const ids of [units[1].ids,units[2].ids,units[3].ids.slice(0,30)]){
+ old.push(0,2,ids.length);
+ for(const id of ids)old.push(id,id===7?2:4,27);
+}
+const restored=readCode('YY12-'+btoa(String.fromCharCode(...old)));
+assert.deepEqual(restored.marked,[7,31]);
+assert.equal(restored.rounds[3].answers[7],2);
+assert.equal(restored.rounds[3].pos,2);
+assert.equal(restored.rounds[3].order.length,45);
+assert.equal(restored.rounds[4].answers[31],0);
+assert.equal(extendMix(fresh('wrong',[2,11])).order.length,2);
+assert.throws(()=>readCode(progressCode().slice(0,-8)));
+`,context);
+console.log('Exercises, full backups and old progress migration verified.');

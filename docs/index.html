@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#155d4c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="研究生英语词汇复习，30 道题配逐句解析、易混词辨析和错题重练。">
+<meta name="description" content="研究生英语词汇复习，45 道题配逐句解析、易混词辨析和错题重练。">
 <meta name="color-scheme" content="light">
-<title>Unit 1 & 2 ｜ 研英词汇</title>
+<title>Unit 1, 2 &amp; 4 ｜ 研英词汇</title>
 <style>
 :root{--bg:#f5f6f1;--ink:#1b332f;--green:#155d4c;--muted:#677974;--line:#dfe6df;--soft:#e8f2eb;--gold:#ae7221;--red:#a6442d;--pink:#fcece7;--book:Georgia,"Times New Roman","DejaVu Serif",serif}
 *{box-sizing:border-box}
@@ -256,6 +256,13 @@ input[type=search],#backup{font-size:16px}
 .offline-note[data-state=offline] i{background:#bc8035}
 .offline-note button{min-height:39px;color:var(--green);font-weight:600;padding:0 6px}
 .offline-note+footer{margin-top:6px}
+html[data-unit="4"] #temple,html:not([data-unit="4"]) #tech{display:none}
+#tech{position:absolute;bottom:6px;right:1%;width:min(46%,445px);z-index:-1;pointer-events:none}
+.unit-switch button{white-space:nowrap}
+@media(max-width:800px){#tech{width:40%}.unit-switch button{padding-inline:11px}}
+@media(max-width:680px){.unit-switch button{padding-inline:10px}#tech{width:32%;bottom:15px}.unit-switch{margin-bottom:12px}html[data-unit="3"] .subtitle{max-width:64%}}
+@media(max-width:460px){.unit-switch{display:flex;width:100%}.unit-switch button{flex:1;padding-inline:5px}.unit-switch button:last-child{flex:1.6}html[data-unit="4"] h1{font-size:6.65vw}#tech{width:31%}html[data-unit="4"] .subtitle{font-size:11px}html[data-unit="3"] #temple{width:29%;bottom:12px}}
+@media(max-width:350px){.unit-switch button{padding-inline:3px;font-size:12px}html[data-unit="4"] .subtitle{letter-spacing:0}}
 </style>
 </head>
 <body>
@@ -268,7 +275,7 @@ input[type=search],#backup{font-size:16px}
 <main class="wrap">
   <section class="mast">
     <div class="unit-switch" role="group" aria-label="选择单元">
-  <button data-do="unit" data-unit="1">Unit 1</button><button data-do="unit" data-unit="2">Unit 2</button><button data-do="unit" data-unit="3">两单元混练</button>
+  <button data-do="unit" data-unit="1">Unit 1</button><button data-do="unit" data-unit="2">Unit 2</button><button data-do="unit" data-unit="4">Unit 4</button><button data-do="unit" data-unit="3">三单元混练</button>
 </div>
 <h1 lang="en">New Media</h1>
 <div class="subtitle">Task 2.8 <b>·</b> Academic Word Test</div>
@@ -306,6 +313,23 @@ input[type=search],#backup{font-size:16px}
  <path d="M35 151h453m-408 5h334m-275 5h169m35 0h45m-203 5h93"/>
 </g></svg></div>
 
+<svg id="tech" viewBox="0 0 480 170" fill="none" stroke="#4e736a" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<defs>
+ <g id="chipUnit"><path d="M0 0l26-13 26 13v30L26 44 0 30z" fill="#c2d7ca"/><path d="M0 0l26 14L52 0 26-13Z" fill="#fffdf7"/><path d="M26 14L52 0v30L26 44Z" fill="#78a394"/></g>
+ <g id="wireGroup"><path d="M0 0h64l13-13h47m-117 24h81l12-12h43M-12 23h76l13 13h66M33 49h73l11-11h28"/><g fill="#fffaf1" stroke-width="2"><circle r="4"/><circle cx="7" cy="11" r="4"/><circle cx="-12" cy="23" r="4"/><circle cx="33" cy="49" r="4"/></g></g>
+</defs>
+<ellipse cx="247" cy="130" rx="205" ry="24" fill="#dde9df" stroke="none"/>
+<circle cx="274" cy="69" r="63" fill="#f1d5a1" stroke="none"/>
+<use href="#wireGroup" transform="translate(37 61)"/><use href="#wireGroup" transform="translate(443 59) scale(-1 1)"/>
+<path d="M150 109l93-47 93 47v10l-93 47-93-47Z" fill="#86ae9c"/>
+<path d="M150 109l93-47 93 47-93 47Z" fill="#fdfbf0"/>
+<path d="M165 109l78-39 78 39-78 39Z" stroke-dasharray="3 4"/>
+<use href="#chipUnit" x="217" y="58"/><use href="#chipUnit" x="187" y="75"/><use href="#chipUnit" x="247" y="75"/><use href="#chipUnit" x="217" y="91"/>
+<use href="#chipUnit" x="217" y="24"/><use href="#chipUnit" x="187" y="41"/><use href="#chipUnit" x="217" y="57"/>
+<path d="M247 41l26 14 26-14-26-13Z" fill="#fff6d9"/><path d="M247 41v30l26 14 26-14V41l-26 14Z" fill="#dbac5b"/><path d="M273 55v30"/>
+<path d="M88 39h50l26 22m146-28 22-13h30m-16 110h69m-348 1h57" stroke-dasharray="4 5"/>
+<g fill="#f2cd8d"><circle cx="88" cy="39" r="4"/><circle cx="362" cy="20" r="4"/></g>
+</svg>
     <div id="temple" aria-hidden="true"></div>
   </section>
   <div id="board"></div>
@@ -313,7 +337,7 @@ input[type=search],#backup{font-size:16px}
     <i aria-hidden="true"></i><span id="cacheStatus" role="status"></span>
     <button type="button" data-do="cacheInfo">离线与更新</button>
   </div>
-  <footer><span>《研究生学术英语综合教程》 · Unit 1 & 2</span><button data-do="export">备份与导入</button><button data-do="info" id="info">练习说明</button></footer>
+  <footer><span>《研究生学术英语综合教程》 · Unit 1, 2 &amp; 4</span><button data-do="export">备份与导入</button><button data-do="info" id="info">练习说明</button></footer>
 </main>
 <dialog id="popup" aria-labelledby="popTitle"></dialog>
 <div class="sr" id="ann" aria-live="polite"></div>
@@ -914,20 +938,782 @@ const extras=[
  ["close","adj. / v.","亲密的，接近的；关闭","形容词英 /kləʊs/，美 /kloʊs/，末音是清音 /s/。动词英 /kləʊz/，美 /kloʊz/，末音是浊音 /z/。The door is close 表示门离得近，The door is closed 表示门关着（自拟对比）。","close personal relationships|亲密的人际关系;be close to …|靠近……;close the door|关门;close the gap|缩小差距","closely 密切地；closed 英 /kləʊzd/，美 /kloʊzd/，表示关着的；closure 关闭、终止。",14]
 ];
 
-// The original IDs stay intact. In combined mode 16–30 refer to printed questions 1–15 in Unit 2.
+// Unit 4 · Digital Technology · Task 4.8. Stable IDs 31–45.
+const set4=[
+{
+ "id": 31,
+ "page": 108,
+ "en": "The data are supportive of identity ___, indicating the more the use of digital technologies is compatible with the academic identity, the more comfortable respondents are with using these technologies.",
+ "word": "theory",
+ "choices": [
+  "diversity",
+  "theory",
+  "consequence",
+  "component"
+ ],
+ "key": "theory",
+ "zh": "这些数据支持身份认同理论，表明数字技术的使用越符合受访者的学术身份，他们使用这些技术时就越自在。",
+ "cue": "先把 indicating 后面的长句放一放。数据支持某种解释，最顺的搭配是 support a theory。后半句给出的正是这种理论要解释的关系。",
+ "parts": [
+  [
+   "The data are supportive of identity theory,",
+   "数据支持身份认同理论。are supportive of 相当于 support。"
+  ],
+  [
+   "indicating",
+   "这表明，后面给出数据揭示的规律。"
+  ],
+  [
+   "the more the use of digital technologies is compatible with the academic identity,",
+   "数字技术的使用越符合学术身份，the use 才是这一部分的主语。"
+  ],
+  [
+   "the more comfortable respondents are with using these technologies.",
+   "受访者使用这些技术时就越自在。be comfortable with 后可接动名词。"
+  ]
+ ],
+ "why": [
+  "多样性要看对象之间有哪些差异。后文讨论的是两个程度的关系。",
+  "identity theory 是身份认同理论，符合数据支持某种解释的语境。",
+  "consequence 可指某事造成的后果。此处没有在给某个后果命名。",
+  "component 是组成部分，后文没有在拆分身份的构成。"
+ ],
+ "extra": [
+  "长句抓两处 the more",
+  "先读 the more …, the more … 为“越……，就越……”。再把前半句还原为 the use of digital technologies is compatible with the academic identity，就能看清前后比较的内容。"
+ ],
+ "terms": "be supportive of|支持;indicate|表明;be compatible with|与……相符、兼容;respondent|受访者;be comfortable with doing|做某事感到自在",
+ "related": [
+  "theory",
+  "diversity",
+  "consequence",
+  "component"
+ ]
+},
+{
+ "id": 32,
+ "page": 108,
+ "en": "Although the achievers had enjoyed creative ___ in their childhoods, this began to fall off as they reached 18 years old.",
+ "word": "endeavour",
+ "choices": [
+  "consequences",
+  "circumstances",
+  "endeavours",
+  "components"
+ ],
+ "key": "endeavours",
+ "zh": "虽然这些取得成就的人小时候曾喜欢从事创作活动，但到十八岁时，这种兴趣开始减退。",
+ "cue": "读到 enjoyed creative，想一想他们小时候喜欢做什么。endeavours 可以指投入心力去做的事，在此译为“创作活动”。",
+ "parts": [
+  [
+   "Although the achievers",
+   "尽管这些取得成就的人……"
+  ],
+  [
+   "had enjoyed creative endeavours in their childhoods,",
+   "小时候曾喜欢从事创作活动。had enjoyed 表示发生在后面所说的年龄之前。"
+  ],
+  [
+   "this began to fall off",
+   "这种兴趣开始减弱。this 回指前面的情况。"
+  ],
+  [
+   "as they reached 18 years old.",
+   "当他们到了十八岁时。"
+  ]
+ ],
+ "why": [
+  "consequences 是行为造成的结果，没有表达从事的活动。",
+  "circumstances 是所处条件。比较第 15 题的 under what circumstances。",
+  "creative endeavours 指创作活动。英式拼写比美式 endeavors 多一个 u。",
+  "components 是构成整体的各个部分，这里没有要拆分的整体。"
+ ],
+ "extra": [
+  "fall off 也可以表示下降",
+  "从车上摔下来是 fall off a bicycle。主语是销量、兴趣或参与程度时，fall off 常指减少、减弱。achieve 是取得，achievement 是成就，achiever 是取得成就的人。"
+ ],
+ "terms": "achiever|有成就的人;creative|有创造性的;childhood|童年;fall off|减少，减退;reach the age of 18|年满十八岁",
+ "related": [
+  "endeavour",
+  "consequence",
+  "circumstance",
+  "component"
+ ]
+},
+{
+ "id": 33,
+ "page": 108,
+ "en": "As the use of digital technologies is more integrated into the ___ role identity, respondents reported higher levels of use of those digital technologies.",
+ "word": "academic",
+ "choices": [
+  "visual",
+  "optimal",
+  "significant",
+  "academic"
+ ],
+ "key": "academic",
+ "zh": "随着数字技术的使用更深入地融入学术角色认同，受访者表示他们使用这些技术的程度也更高。",
+ "cue": "回看第 1 题的 academic identity。这里加了 role，说的是研究人员如何理解自己所承担的学术角色。",
+ "parts": [
+  [
+   "As the use of digital technologies",
+   "随着数字技术的使用……"
+  ],
+  [
+   "is more integrated into the academic role identity,",
+   "更深入地融入学术角色认同。be integrated into 后接融入的整体。"
+  ],
+  [
+   "respondents reported",
+   "受访者表示……"
+  ],
+  [
+   "higher levels of use of those digital technologies.",
+   "他们使用这些数字技术的程度更高。"
+  ]
+ ],
+ "why": [
+  "visual identity 可以指品牌视觉形象。这里谈研究人员的角色认同。",
+  "optimal 表示最佳，没有在多个角色中求最优。",
+  "significant 只强调重要程度，不能点明这里的角色类型。",
+  "academic role identity 指学术角色认同，呼应第 1 题。"
+ ],
+ "extra": [
+  "顺着读 integrate",
+  "A is integrated into B 可以顺读为“A 融入 B”。第 10 题换成主动形式，先读动作 integrate，再找 into 引出的整体。"
+ ],
+ "terms": "role identity|角色认同;integrate into|融入;respondent|受访者;report|报告，表示;higher levels of use|更高的使用程度",
+ "related": [
+  "academic",
+  "visual",
+  "optimal",
+  "significant"
+ ]
+},
+{
+ "id": 34,
+ "page": 108,
+ "en": "Digital models enable art historians to change the ___ from which they view the statue, a task that might otherwise be impractical.",
+ "word": "perspective",
+ "choices": [
+  "circumstance",
+  "perspective",
+  "integrity",
+  "consequence"
+ ],
+ "key": "perspective",
+ "zh": "数字模型使艺术史学家能够改变观察雕像的角度，而没有这些模型，这件事可能很难做到。",
+ "cue": "想象在屏幕上旋转雕像模型，从正面转到背面，再从上方俯视。雕像没有变，变化的是观察者的视角。",
+ "parts": [
+  [
+   "Digital models enable art historians to change",
+   "数字模型使艺术史学家能够改变……"
+  ],
+  [
+   "the perspective from which they view the statue,",
+   "他们观察雕像的角度。from which 中的 which 指 perspective。"
+  ],
+  [
+   "a task that might otherwise be impractical.",
+   "这件事若没有数字模型就可能很难实现。a task 概括前面的整个动作。"
+  ]
+ ],
+ "why": [
+  "circumstance 是外在情况。表示在某种情况下常用 under。",
+  "view the statue from this perspective 表示从这个视角看雕像，和 from which 对上了。",
+  "integrity 可指雕像的完整性。改变观看角度并不会改变雕像本身。",
+  "consequence 是结果。from which 指从哪里看，无法理解成从某个后果看。"
+ ],
+ "extra": [
+  "遇到 from which 怎么读",
+  "把关系从句还原为 They view the statue from this perspective. 这里是实际观察角度，from an economic perspective 才是抽象的经济学视角。statue 是雕像，status 是状态或地位，statute 是法规。"
+ ],
+ "terms": "enable sb. to do|使某人能够做;art historian|艺术史学家;statue|雕像;otherwise|否则，若非如此;impractical|难以实行的",
+ "related": [
+  "perspective",
+  "circumstance",
+  "integrity",
+  "consequence"
+ ]
+},
+{
+ "id": 35,
+ "page": 108,
+ "en": "Digital technology presents a(n) ___ transformative force for growth, value and success.",
+ "word": "significant",
+ "choices": [
+  "visual",
+  "academic",
+  "optimal",
+  "significant"
+ ],
+ "key": "significant",
+ "zh": "数字技术是推动增长、价值创造和成功的一股重要变革力量。",
+ "cue": "先找中心词 force。transformative 说明它能带来变革，空格还要说这种力量有多大分量。",
+ "parts": [
+  [
+   "Digital technology presents",
+   "数字技术构成了……"
+  ],
+  [
+   "a significant transformative force",
+   "一股重要的变革力量。两个形容词一起修饰 force。"
+  ],
+  [
+   "for growth, value and success.",
+   "推动增长、价值创造和成功。"
+  ]
+ ],
+ "why": [
+  "visual 强调视觉，本句没有涉及图像或观看。",
+  "academic 把范围限定在学术领域，后面谈的范围更广。",
+  "optimal 表示给定目标下最优，此处没有比较候选方案。",
+  "significant 表示重大的，强调数字技术变革作用的重要程度。"
+ ],
+ "extra": [
+  "注意冠词和词性",
+  "填回原句要读 a significant transformative force。significant 修饰名词，significantly 修饰动词或形容词。第 8 题的 be of … 后面则需要名词。"
+ ],
+ "terms": "transform|使发生根本转变;transformation|变革;transformative force|变革力量;growth|增长;value|价值",
+ "related": [
+  "significant",
+  "visual",
+  "academic",
+  "optimal"
+ ]
+},
+{
+ "id": 36,
+ "page": 108,
+ "en": "Mastering digital technology has become a key ___ of what it means to fully participate in society.",
+ "word": "component",
+ "choices": [
+  "component",
+  "consequence",
+  "endeavour",
+  "survey"
+ ],
+ "key": "component",
+ "zh": "掌握数字技术已经成为充分参与社会生活的一个关键组成部分。",
+ "cue": "先读 a key ___ of。题目把掌握技术看作充分参与社会生活需要具备的一项能力，整体与部分的关系最清楚。",
+ "parts": [
+  [
+   "Mastering digital technology",
+   "掌握数字技术。整个动名词短语作主语。"
+  ],
+  [
+   "has become a key component of",
+   "已经成为……的一个关键组成部分。主语是一件事，所以用 has。"
+  ],
+  [
+   "what it means to fully participate in society.",
+   "充分参与社会生活意味着什么，也就是充分参与社会生活所包含的内容。"
+  ]
+ ],
+ "why": [
+  "a key component of 表示一个整体里的关键部分。",
+  "consequence 会把方向读成“参与社会生活导致掌握技术”，偏离了这里的构成关系。",
+  "endeavour 指投入努力的事，不能自然地放在 a key … of what it means 中表达构成关系。",
+  "survey 是调查，句中没有搜集答复或综述资料的意思。"
+ ],
+ "extra": [
+  "抓住 what it means to do",
+  "what it means to be a scientist 可以读成“成为科学家意味着什么”。前面加 a component of，中文可以压缩成“……的一部分”。化学中的组分也用 component，如 components of a mixture。"
+ ],
+ "terms": "master|掌握，精通;key|关键的;participate in|参与;fully|充分地;what it means to do|做某事意味着什么",
+ "related": [
+  "component",
+  "consequence",
+  "endeavour",
+  "survey"
+ ]
+},
+{
+ "id": 37,
+ "page": 108,
+ "en": "Members of digital service teams often follow trends closely to ___ new ways of delivering effective customer service or improving everyday practices.",
+ "word": "identify",
+ "choices": [
+  "integrate",
+  "confirm",
+  "identify",
+  "undermine"
+ ],
+ "key": "identify",
+ "zh": "数字服务团队的成员经常密切关注趋势，以寻找提供优质客户服务或改进日常工作方式的新办法。",
+ "cue": "紧跟趋势是为了找到新的做法。identify 的宾语是 new ways，顺着读成“找到新方法”即可。",
+ "parts": [
+  [
+   "Members of digital service teams",
+   "数字服务团队的成员……"
+  ],
+  [
+   "often follow trends closely",
+   "经常密切关注发展趋势。closely 修饰 follow。"
+  ],
+  [
+   "to identify new ways of",
+   "目的是找到新的方法。"
+  ],
+  [
+   "delivering effective customer service or improving everyday practices.",
+   "一是提供有效的客户服务，二是改进日常做法。delivering 和 improving 并列。"
+  ]
+ ],
+ "why": [
+  "integrate 强调把已有部分组合起来，这里还在寻找方法。",
+  "confirm 通常核实已有判断，句中还没有一个待核实的结论。",
+  "identify new ways 先找出有哪些新办法。",
+  "undermine 表示削弱，跟团队改进服务的目标相反。"
+ ],
+ "extra": [
+  "同一个 deliver，换宾语换译法",
+  "deliver a package 是递送包裹，deliver a speech 是发表演讲，deliver a service 是提供服务。closely 是密切地，联系 Unit 2 的 close personal relationships 一起记。"
+ ],
+ "terms": "follow trends closely|密切关注趋势;new ways of doing|做某事的新方法;deliver a service|提供服务;effective|有效的;everyday practices|日常做法",
+ "related": [
+  "identify",
+  "integrate",
+  "confirm",
+  "undermine"
+ ]
+},
+{
+ "id": 38,
+ "page": 108,
+ "en": "Modern digital technology can be of enormous ___ for this entire enterprise.",
+ "word": "consequence",
+ "choices": [
+  "diversity",
+  "integrity",
+  "perspective",
+  "consequence"
+ ],
+ "key": "consequence",
+ "zh": "现代数字技术可能对这项事业产生极其重大的影响。",
+ "cue": "看清 be of enormous ___。这里说明分量有多重。be of consequence 是“有重要性”，enormous 把程度提高到了“极其重大”。",
+ "parts": [
+  [
+   "Modern digital technology",
+   "现代数字技术……"
+  ],
+  [
+   "can be of enormous consequence",
+   "可能具有极其重大的影响。"
+  ],
+  [
+   "for this entire enterprise.",
+   "对这整项事业而言。enterprise 也可指企业，具体所指要看上文。"
+  ]
+ ],
+ "why": [
+  "diversity 表多样性，此处没有对技术种类进行说明。",
+  "integrity 表完整性或正直，和 for this entire enterprise 连接不出这里的影响关系。",
+  "perspective 指视角，常说 from a particular perspective。",
+  "of enormous consequence 表示影响重大。这里 consequence 表重要性，使用单数。"
+ ],
+ "extra": [
+  "两种 consequence 都要会",
+  "serious consequences 是严重后果。be of little consequence 是无足轻重。比较 be of great value 和 be very valuable。若自由填空，significance 也能表达重要性，本题在给定选项中选 consequence。"
+ ],
+ "terms": "enormous|极大的;entire|整个的;enterprise|事业，企业;be of great importance|非常重要;be of no consequence|无关紧要",
+ "related": [
+  "consequence",
+  "diversity",
+  "integrity",
+  "perspective"
+ ]
+},
+{
+ "id": 39,
+ "page": 109,
+ "en": "More programs should check digital signatures to ___ that transferred files and computer code come from a trusted source.",
+ "word": "confirm",
+ "choices": [
+  "confirm",
+  "coordinate",
+  "revolutionize",
+  "integrate"
+ ],
+ "key": "confirm",
+ "zh": "更多程序应该检查数字签名，以确认传输的文件和计算机代码来自可信来源。",
+ "cue": "顺着 check … to ___ that … 读，先检查，再确认后面的判断是否成立。that 后面是一个完整的陈述。",
+ "parts": [
+  [
+   "More programs should check digital signatures",
+   "更多程序应检查数字签名。"
+  ],
+  [
+   "to confirm that",
+   "目的是确认下述情况。"
+  ],
+  [
+   "transferred files and computer code",
+   "传输的文件和计算机代码……"
+  ],
+  [
+   "come from a trusted source.",
+   "来自一个可信的来源。"
+  ]
+ ],
+ "why": [
+  "confirm that 可以直接接待核实的陈述。",
+  "coordinate 表示协调行动，通常接活动、人或工作。",
+  "revolutionize 指彻底改变某个领域，后面通常接名词。",
+  "integrate 强调整合不同的部分，常见结构是 integrate A into B。"
+ ],
+ "extra": [
+  "对照第 7 题",
+  "先找到可能的来源可以说 identify the source。已有一个判断，再去核实，就可以说 confirm that …。signature 是签名，signal 是信号，significant 是重大的。"
+ ],
+ "terms": "digital signature|数字签名;transfer|传输，转移;transferred files|传输的文件;computer code|计算机代码;a trusted source|可信来源",
+ "related": [
+  "confirm",
+  "coordinate",
+  "revolutionize",
+  "integrate"
+ ]
+},
+{
+ "id": 40,
+ "page": 109,
+ "en": "Mr. Wagener acknowledged that the technology company exemplified the challenge that automakers will have to overcome as they ___ ever more digital technology into their vehicles.",
+ "word": "integrate",
+ "choices": [
+  "confirm",
+  "integrate",
+  "identify",
+  "highlight"
+ ],
+ "key": "integrate",
+ "zh": "瓦格纳先生承认，这家科技公司的情况典型地体现了汽车制造商在把越来越多的数字技术融入汽车时必须克服的挑战。",
+ "cue": "长句先抓空格后面的 into their vehicles。中间的 ever more digital technology 是被融入的对象。把这两块连起来读，就是 integrate A into B。",
+ "parts": [
+  [
+   "Mr. Wagener acknowledged that",
+   "瓦格纳先生承认……"
+  ],
+  [
+   "the technology company exemplified the challenge",
+   "这家科技公司的情况体现了这样一种挑战。"
+  ],
+  [
+   "that automakers will have to overcome",
+   "汽车制造商将不得不克服这一挑战。这里的 that 指前面的 challenge。"
+  ],
+  [
+   "as they integrate ever more digital technology into their vehicles.",
+   "在他们把越来越多的数字技术融入汽车的过程中。ever more 表示越来越多的。"
+  ]
+ ],
+ "why": [
+  "confirm 可以确认某个判断，无法用 into their vehicles 表示技术进入汽车。",
+  "integrate 的宾语是技术，into 后面是容纳技术的汽车。",
+  "identify 可以识别某种技术，动作没有“融入”的意思。",
+  "highlight 强调引起注意。要读“突出说明如何……”可以看第 14 题。"
+ ],
+ "extra": [
+  "两个 that 各管哪一部分",
+  "acknowledged that 后面交代承认的内容。the challenge that … 中的 that 引导定语从句，还原成 automakers will have to overcome the challenge。exemplify 和 example 一起记，意为本身就是一个典型例子。"
+ ],
+ "terms": "acknowledge|承认，认可，致谢;exemplify|体现，是……的典型例子;automaker|汽车制造商;overcome a challenge|克服挑战;ever more|越来越多的;vehicle|车辆",
+ "related": [
+  "integrate",
+  "confirm",
+  "identify",
+  "highlight"
+ ]
+},
+{
+ "id": 41,
+ "page": 109,
+ "en": "The innovative 3D imaging technology provides a totally new ___ experience and holds promise in the enhanced preciseness of surgical operation.",
+ "word": "visual",
+ "choices": [
+  "academic",
+  "significant",
+  "optimal",
+  "visual"
+ ],
+ "key": "visual",
+ "zh": "这种创新的三维成像技术提供了全新的视觉体验，并有望提高手术的精确性。",
+ "cue": "抓住 3D imaging。三维成像直接改变了观察者看到的画面。totally new 说明体验是全新的，visual 点明体验的类型。",
+ "parts": [
+  [
+   "The innovative 3D imaging technology",
+   "这种创新的三维成像技术……"
+  ],
+  [
+   "provides a totally new visual experience",
+   "提供了全新的视觉体验。"
+  ],
+  [
+   "and holds promise in",
+   "并且有望在以下方面发挥作用。"
+  ],
+  [
+   "the enhanced preciseness of surgical operation.",
+   "提高手术精确性。英文的名词短语在中文里可转为动词短语。"
+  ]
+ ],
+ "why": [
+  "academic 指学术方面，句中没有学业或研究经历的线索。",
+  "significant 表示重要，但 3D imaging 提供了更具体的线索。",
+  "optimal experience 本身成立，强调体验最佳。题干只说全新，没有提出最优标准。",
+  "visual experience 和三维成像相呼应，指眼睛所获得的体验。"
+ ],
+ "extra": [
+  "三个形近词放进搭配",
+  "visual experience 是视觉体验，virtual reality 是虚拟现实，a vital role 是至关重要的作用。另记 hold promise for 表示在某方面有前景。科技论文中常用 improve surgical precision 表达提高手术精度。"
+ ],
+ "terms": "innovative|创新的;3D imaging|三维成像;hold promise|有前景，有希望;enhance|增强，提高;preciseness|精确性;surgical operation|外科手术",
+ "related": [
+  "visual",
+  "academic",
+  "significant",
+  "optimal",
+  "virtual",
+  "vital"
+ ]
+},
+{
+ "id": 42,
+ "page": 109,
+ "en": "The relentless pursuit of pieces can interfere with the attainment of a(n) ___ experience for students when performing.",
+ "word": "optimal",
+ "choices": [
+  "optimal",
+  "significant",
+  "visual",
+  "academic"
+ ],
+ "key": "optimal",
+ "zh": "一味追求演奏曲目，可能会妨碍学生在表演中获得最佳体验。",
+ "cue": "先把 interfere with the attainment of 压缩成“妨碍获得”。结合 when performing，这里谈的是学生能否在表演时达到理想的体验状态。",
+ "parts": [
+  [
+   "The relentless pursuit of pieces",
+   "一味地追求曲目。结合 performing，pieces 可理解为表演作品或曲目。"
+  ],
+  [
+   "can interfere with",
+   "可能妨碍……"
+  ],
+  [
+   "the attainment of an optimal experience",
+   "获得最佳体验。填入 optimal 后冠词读 an。"
+  ],
+  [
+   "for students when performing.",
+   "对正在表演的学生而言。"
+  ]
+ ],
+ "why": [
+  "optimal 指在给定条件下最理想的，搭配 attainment 表达达到最佳体验。",
+  "significant 可以说某段经历意义重大，但这里关注的是能否达到理想的表演状态。",
+  "visual 强调视觉，题中没有成像或观看的线索。",
+  "academic 强调学业经历，这里具体谈的是表演当下的体验。"
+ ],
+ "extra": [
+  "最优与最大",
+  "optimal temperature 指最合适的温度，maximum temperature 指最高温度。实际实验中，温度最高时未必效果最好。relentless 既能赞扬不懈努力，也能像这里一样带有过度追求的意味。"
+ ],
+ "terms": "relentless|持续不懈的;pursue|追求;the pursuit of|对……的追求;interfere with|妨碍，干扰;attainment|获得，达到;perform|表演",
+ "related": [
+  "optimal",
+  "significant",
+  "visual",
+  "academic"
+ ]
+},
+{
+ "id": 43,
+ "page": 109,
+ "en": "The winners illustrate the ___ of the digital preservation community, including students, educators, media professionals, and state partners.",
+ "word": "diversity",
+ "choices": [
+  "integrity",
+  "diversity",
+  "consequence",
+  "component"
+ ],
+ "key": "diversity",
+ "zh": "这些获奖者体现了数字保存领域参与者的多样性，其中包括学生、教育工作者、媒体专业人士和政府合作伙伴。",
+ "cue": "读到 including 就看后面的名单。学生、教师、媒体人士和政府伙伴背景各异，他们共同体现了群体的多样性。",
+ "parts": [
+  [
+   "The winners illustrate the diversity",
+   "获奖者体现了多样性。illustrate 可以通过具体实例说明某个特点。"
+  ],
+  [
+   "of the digital preservation community,",
+   "这种多样性属于数字保存领域的群体。"
+  ],
+  [
+   "including students, educators,",
+   "其中包括学生、教育工作者……"
+  ],
+  [
+   "media professionals, and state partners.",
+   "媒体专业人士和政府合作伙伴。"
+  ]
+ ],
+ "why": [
+  "integrity 指完整性或诚信，人员类别多不能证明这一点。",
+  "diversity 概括后面列举的不同身份和职业。",
+  "consequence 表结果或重要性，后面没有在列举影响。",
+  "这些人的确都是群体成员，但 the component 只指某个组成部分，无法概括整份名单体现的特征。"
+ ],
+ "extra": [
+  "component 和 diversity 怎么分",
+  "问“由哪些部分构成”可以说 the components of a system。问“不同部分体现了什么特征”，背景差异突出时用 diversity。第 6 题 a key component of 说的正是一项具体构成。"
+ ],
+ "terms": "illustrate|说明，体现;digital preservation|数字保存;community|群体，社群;educator|教育工作者;media professional|媒体专业人士;state partner|政府合作伙伴",
+ "related": [
+  "diversity",
+  "integrity",
+  "consequence",
+  "component"
+ ]
+},
+{
+ "id": 44,
+ "page": 109,
+ "en": "To ___ how designed environments foster motivation and digital literacy, we focus specifically on two project-based DIY sites, Figment.com and Scratch.mit.edu.",
+ "word": "highlight",
+ "choices": [
+  "coordinate",
+  "confirm",
+  "highlight",
+  "integrate"
+ ],
+ "key": "highlight",
+ "zh": "为突出说明经过设计的环境如何激发动力、培养数字素养，我们重点关注两个以项目为基础的 DIY 网站，即 Figment.com 和 Scratch.mit.edu。",
+ "cue": "前半句给出目的，后半句选出两个具体网站来说明问题。highlight how … 可顺读为“突出说明……是如何……的”。",
+ "parts": [
+  [
+   "To highlight how designed environments",
+   "为了突出说明经过设计的环境如何……"
+  ],
+  [
+   "foster motivation and digital literacy,",
+   "激发动力并培养数字素养。一个 foster 在中文里按两个宾语分别处理。"
+  ],
+  [
+   "we focus specifically on",
+   "我们特别关注……"
+  ],
+  [
+   "two project-based DIY sites, Figment.com and Scratch.mit.edu.",
+   "两个以项目为基础的 DIY 网站，后面的名称是对 sites 的补充说明。"
+  ]
+ ],
+ "why": [
+  "coordinate 通常表示协调人员或行动，此处是在说明一个过程。",
+  "confirm how 在语法上可行，但更强调核实过程。本句用两个网站作案例，突出说明更贴切。",
+  "highlight how 把要说明的过程放在读者面前，与 focus specifically on 呼应。",
+  "integrate 表示把不同部分结合成整体，本句没有说明把什么整合到哪里。"
+ ],
+ "extra": [
+  "foster 和 literacy",
+  "foster creativity 可译成培养创造力，foster cooperation 译成促进合作。literacy 从读写能力引申为某方面的素养。literature 是文学或文献，literary 表示文学的，literal 表示字面上的。"
+ ],
+ "terms": "designed environment|经过设计的环境;foster|促进，培养;motivation|动力，动机;digital literacy|数字素养;focus on|重点关注;project-based|以项目为基础的",
+ "related": [
+  "highlight",
+  "coordinate",
+  "confirm",
+  "integrate"
+ ]
+},
+{
+ "id": 45,
+ "page": 109,
+ "en": "Under what ___ is a digital marketing agency considered better?",
+ "word": "circumstance",
+ "choices": [
+  "circumstances",
+  "perspectives",
+  "theories",
+  "components"
+ ],
+ "key": "circumstances",
+ "zh": "在什么情况下，一家数字营销机构会被认为更优秀？",
+ "cue": "开头的 Under what 已经给出了搭配线索。把问句换成陈述句，可以说 under these circumstances，即“在这些情况下”。",
+ "parts": [
+  [
+   "Under what circumstances",
+   "在什么情况下？问的是影响判断的外部条件。"
+  ],
+  [
+   "is a digital marketing agency",
+   "一家数字营销机构……疑问句把 is 提到了主语前。"
+  ],
+  [
+   "considered better?",
+   "会被认为更好？be considered 后可直接跟形容词。"
+  ]
+ ],
+ "why": [
+  "under what circumstances 是询问情况或条件的常见表达，通常使用复数。",
+  "询问从哪个角度看，通常说 from what perspective。",
+  "theories 是学说，句中问的是判断机构优劣的具体情况。",
+  "components 是组成部分，无法与 under what 组成所需的条件表达。"
+ ],
+ "extra": [
+  "三个容易都译成“情况”的词",
+  "circumstances 侧重外在背景，conditions 可指具体条件，如 reaction conditions。situation 是整体局面，如 the current situation。把第 2 题的 creative endeavours 和这里的 under what circumstances 一起对照。"
+ ],
+ "terms": "under what circumstances|在什么情况下;digital marketing|数字营销;agency|机构，代理公司;be considered|被认为;better|更好，更出色",
+ "related": [
+  "circumstance",
+  "perspective",
+  "theory",
+  "component"
+ ]
+}
+];
+const u4words=[
+["academic", "adj.", "学术的，学业的", "academic identity 指对自己学术身份的认识。academic performance 谈学习成绩，academic writing 谈学术写作。", "academic research|学术研究;academic role identity|学术角色认同;academic integrity|学术诚信", "academic 也可作名词，指高校教师或研究人员。academically 表示在学业或学术上。", 33],
+["circumstance", "n.", "情况，条件，境遇", "谈影响判断的外在条件，常用复数 circumstances。具体实验条件常说 reaction conditions，整体局面常用 situation。", "under what circumstances|在什么情况下;under normal circumstances|在正常情况下;under no circumstances|在任何情况下都不能", "under no circumstances 放句首，主句通常部分倒装。circumstantial evidence 指间接证据。", 45],
+["component", "n.", "组成部分，零部件，组分", "把一个整体拆开来看，每个构成部分都可称为 component。谈混合物时可译为“组分”。", "a key component of|……的关键组成部分;electronic components|电子元件;components of a mixture|混合物的各组分", "component 是构件，complement 是补充或补足，compliment 是赞美。complement each other 指相互补充。", 36],
+["confirm", "v.", "确认，证实", "先有一个判断，再用证据核实。confirm that 后面接要核实的完整陈述。", "confirm the results|证实结果;confirm a hypothesis|证实假设;confirm a reservation|确认预订", "confirmation 确认。identify 找出对象，verify 核查是否正确，validate 可指验证模型是否适用于预期用途。", 39],
+["consequence", "n.", "结果，后果，重要性", "表示一件事造成的结果时可数。be of consequence 中表示重要性，通常不可数。遇到 of 先看完整结构。", "as a consequence of|由于……;unintended consequences|意外后果;be of little consequence|无足轻重", "consequently 因此。A is a consequence of B 可顺读成“A 的出现是 B 造成的”。consequential 可表示影响重大的。", 38],
+["coordinate", "v.", "协调，统筹", "让不同的人或行动相互配合。coordinate with 后接合作方，coordinate efforts 强调协调各方努力。", "coordinate activities|协调活动;coordinate with a team|与团队协调;coordinate efforts|统筹各方努力", "coordination 协调，coordinator 协调员。coordinates 作名词常指坐标。integrate 强调将各部分整合起来。", 39],
+["diversity", "n.", "多样性，差异性", "一个群体由背景各异的人组成，可以说它具有 diversity。关注成员之间的差异，区别于只计算成员多少。", "cultural diversity|文化多样性;diversity of opinions|观点的多样性;species diversity|物种多样性", "diverse 多样的，diversify 使多样化，diversification 多样化，biodiversity 生物多样性。", 43],
+["endeavour", "n / v.", "努力，尝试，事业，活动", "英式 endeavour，美式 endeavor。作可数名词时可以指投入心力去做的事，谈 creative endeavours 时译成“创作活动”更自然。", "creative endeavours|创作活动;scientific endeavours|科学探索;endeavour to do sth.|努力做某事", "作动词时接 to do。effort 强调用了多少力气，endeavour 也能指所从事的具体事业。", 32],
+["highlight", "v / n.", "强调，突出说明，亮点", "像用荧光笔把一段话标出来。后面可接名词，也可接 how 引导的从句，指出读者应当关注的过程。", "highlight the need for|强调……的必要性;highlight how|突出说明如何……;research highlights|研究亮点", "illustrate 常借实例来说明，exemplify 指本身就是典型例子，highlight 强调让某一点引人注意。", 44],
+["identify", "v.", "识别，找出，确定", "identify a person 是辨认某人，identify a cause 是查明原因。后面接 new ways 时可顺读成“找到新的办法”。", "identify problems|找出问题;identify reaction pathways|确定反应路径;identify key factors|找出关键因素", "identity 身份、认同，identification 识别、鉴定，identical 完全相同的，identifiable 可以识别的。", 37],
+["integrate", "v.", "融入，整合", "读 integrate A into B，先抓住被整合的 A，再读它进入的整体 B。被动形式是 A is integrated into B。", "integrate A into B|将 A 融入 B;integrate A with B|把 A 与 B 结合;integrated circuits|集成电路", "integration 融合，integrated 综合的、一体化的。integrity 是完整性或正直。", 40],
+["integrity", "n.", "完整性，正直，诚信", "谈数据时关注内容是否保持完整，谈学术活动时关注诚实和行为准则。", "data integrity|数据完整性;academic integrity|学术诚信;structural integrity|结构完整性", "integrate 是整合的动作，integration 是整合的过程，integrity 可指整体保持完好的状态。", 43],
+["optimal", "adj.", "最佳的，最优的", "针对某个目标，综合条件后最合适的选择。最优反应温度未必是设备允许的最高温度。", "optimal conditions|最佳条件;optimal experience|最佳体验;optimal solution|最优解", "optimum 最佳状态，optimize 优化，optimization 优化，suboptimal 未达最优。maximum 表示最大的。", 42],
+["perspective", "n.", "视角，角度，观点", "既可以是实际观察物体的位置和角度，也可以是思考问题时采用的立场。看 statue 时先考虑真实的观察视角。", "change the perspective|改变视角;from a historical perspective|从历史角度来看;a different perspective|不同的观点", "perspective 是视角。prospective 表示未来可能成为的，如 prospective students 有意申请入学的学生。", 34],
+["revolutionize", "v.", "彻底改变，使发生变革", "强调一种技术带来根本性变化，通常直接接受到改变的领域、做法或行业。", "revolutionize education|彻底改变教育;revolutionize production|革新生产方式;revolutionize the way we work|彻底改变工作方式", "revolution 变革、革命，revolutionary 革命性的。improve 只表示改善，语气较弱。", 39],
+["significant", "adj.", "重要的，显著的", "描述影响时可以表示重大。只有在统计检验等相应语境中，才把 significant 译为有统计学显著性。", "significant progress|显著进展;a significant impact|重大影响;statistically significant|有统计学显著性", "significance 重要性、意义，significantly 显著地，insignificant 微不足道的。be of great significance 表示意义重大。", 35],
+["survey", "n / v.", "调查，概述，审视", "survey 作名词可指调查。调查中给出答复的人叫 respondents。作动词时可以指调查一组人，或综述某个领域。", "conduct a survey|开展调查;survey responses|调查答复;survey the literature|综述文献", "a survey of students 是对学生的调查，a survey of a field 也可能是某领域的概述。questionnaire 是调查问卷。", 36],
+["theory", "n.", "理论，学说", "用来解释一类现象或关系的体系。数据可以支持某个理论，也可能与理论预测不一致。", "identity theory|身份认同理论;support a theory|支持一种理论;in theory|在理论上", "theoretical 理论的，theoretically 理论上。hypothesis 常指一条待检验的具体假设。", 31],
+["undermine", "v.", "削弱，损害", "逐渐削弱原有的力量、信任或稳定性，后面常接信心、权威、努力等名词。", "undermine confidence|削弱信心;undermine trust|损害信任;undermine efforts|使努力打折扣", "weaken 泛指削弱。undermine 常带有从基础上损害的意思，与 strengthen 加强、reinforce 强化方向相反。", 37],
+["visual", "adj.", "视觉的，图像的", "与眼睛所见、图像呈现有关。3D imaging 指三维成像，直接改变的是人看到的画面。", "visual experience|视觉体验;visual effects|视觉效果;visual perception|视觉感知", "vision 视力、愿景，visualize 使形象化，visualization 可视化。virtual 虚拟的，vital 至关重要的。", 41]
+];
+
+// Preserve legacy IDs. Scope 3 always means mixed practice, never Unit 3.
 const set2=second.map(q=>({...q,id:q.id+15}));
-const all=questions.concat(set2);
-const byId=id=>all[id-1],unitOf=id=>id>15?2:1,no=id=>id>15?id-15:id;
+const all=questions.concat(set2,set4);
+const byId=id=>all[id-1],unitOf=id=>id>30?4:id>15?2:1,no=id=>(id-1)%15+1;
 const letters='ABCD', num=n=>String(n).padStart(2,'0');
 const modes={ordered:'顺序练习',random:'随机练习',wrong:'错题重练',marked:'收藏练习'};
 const units={
  1:{title:'Classical Wisdom',label:'Unit 1',sub:'Task 1.8',pages:'第 24–26 页',ids:questions.map(q=>q.id)},
  2:{title:'New Media',label:'Unit 2',sub:'Task 2.8',pages:'第 49–51 页',ids:set2.map(q=>q.id)},
- 3:{title:'Mixed Practice',label:'两单元混练',sub:'Task 1.8 + 2.8',pages:'第 24–26、49–51 页',ids:all.map(q=>q.id)}
+ 4:{title:'Digital Technology',label:'Unit 4',sub:'Task 4.8',pages:'第 108–109 页',ids:set4.map(q=>q.id)},
+ 3:{title:'Mixed Practice',label:'三单元混练',sub:'Task 1.8 + 2.8 + 4.8',pages:'第 24–26、49–51、108–109 页',ids:all.map(q=>q.id)}
 };
 const shiftWord=w=>[...w.slice(0,6),w[6]+15];
 const u2words=newWords.map(shiftWord), supplemental=extras.map(shiftWord);
-const catalog=[null,glossary,u2words,Array.from(new Map([...glossary,...u2words].map(w=>[w[0],w])).values()).sort((a,b)=>a[0].localeCompare(b[0]))];
+const allEntries=[...glossary,...u2words,...u4words];
+const mixedWords=Array.from(new Map(allEntries.map(w=>[w[0],w])).values()).sort((a,b)=>a[0].localeCompare(b[0]));
+const catalog=[null,glossary,u2words,mixedWords,u4words];
+const hasExtras=()=>[2,3].includes(state.unit);
 const tabs=[['quiz','pen','答题练习'],['words','book','单元词表'],['wrong','errors','错题本'],['marked','star','收藏']];
 const dlg=$('#popup');
 let tab='quiz',storage=true,lastFocus=null;
@@ -961,17 +1747,27 @@ function validRound(round,allowed){
 function readStore(k){
  try{return JSON.parse(localStorage.getItem(k))}catch(e){if(e.name!=='SyntaxError')storage=false;return null}
 }
+function extendMix(round){
+ // Append only to a full old round. Wrong and marked subsets stay as they were.
+ if(round.order.length===30 && round.order.every(id=>id<=30) && ['ordered','random'].includes(round.mode)){
+  const tail=fresh(round.mode,units[4].ids);
+  round.order.push(...tail.order);
+  Object.assign(round.opts,tail.opts);
+ }
+ return round;
+}
 function loadState(){
  const data=readStore(key)||{};
  const rounds={};
- for(const n of [1,2,3]){
+ for(const n of [1,2,3,4]){
    const saved=data.rounds?.[n];
    rounds[n]=validRound(saved,units[n].ids)?saved:fresh(n===3?'random':'ordered',units[n].ids);
  }
  const marked=all.filter(q=>Array.isArray(data.marked)&&data.marked.includes(q.id)).map(q=>q.id);
  const missed={};
  for(const {id} of all)if([1,2,3,4].includes(data.missed?.[id]))missed[id]=data.missed[id];
- return {unit:[1,2,3].includes(data.unit)?data.unit:1,rounds,marked,missed};
+ extendMix(rounds[3]);
+ return {unit:[1,2,3,4].includes(data.unit)?data.unit:1,rounds,marked,missed};
 }
 const state=loadState();
 try{
@@ -1023,7 +1819,7 @@ function fav(id){
  const active=marked(id);
  return action('fav',icon('star',17)+(active?'已收藏':'收藏'),'fav',`data-id="${id}" aria-pressed="${active}" aria-label="收藏${qlabel(id)}"`);
 }
-function answerText(q){return q.en.replace('a(n) ___','an ___').replace('___',`<mark>${q.key}</mark>`)}
+function answerText(q){return q.en.replace('a(n) ___',q.id===35?'a ___':'an ___').replace('___',`<mark>${q.key}</mark>`)}
 function prompt(q){return q.en.replace('___','<span class="blank"><span class="sr">空格</span></span>')}
 function score(){
  const n=r.order.length, count=r.order.filter(done).length, hit=r.order.filter(right).length;
@@ -1066,7 +1862,7 @@ function render(){
  $('#board').innerHTML=tab==='quiz'?quiz():tab==='words'?wordShelf():collection();
 }
 function wordShelf(){
- return `<section class="panel shelf"><div class="toolbar"><h2>单元词表 <span class="subtle"> · ${catalog[state.unit].length} 词${state.unit===1?'':' + 3 个易混词'}</span></h2><input id="search" type="search" aria-label="搜索词汇" placeholder="搜索单词、中文或搭配"></div><div class="listing" id="list">${wordRows('')}</div></section>`;
+ return `<section class="panel shelf"><div class="toolbar"><h2>单元词表 <span class="subtle"> · ${catalog[state.unit].length} 词${hasExtras()?' + 3 个易混词':''}</span></h2><input id="search" type="search" aria-label="搜索词汇" placeholder="搜索单词、中文或搭配"></div><div class="listing" id="list">${wordRows('')}</div></section>`;
 }
 function wordRows(query){
 
@@ -1077,7 +1873,7 @@ function wordRows(query){
     return action('word',`<span class="subtle">${num(i+1)}</span><span><b>${w}</b><i>${pos}</i></span><span class="meaning">${meaning}</span><span class="example">${pairs.split('|')[0]}</span>${icon('chevron')}`,'entry',`data-word="${w}"`);
   }).join('');
  }
- const extra=state.unit===1?'':rows(supplemental);
+ const extra=hasExtras()?rows(supplemental):'';
  return rows(catalog[state.unit])+(extra?'<div class="supp-label">易混词补充 · Unit 2</div>'+extra:'')||'<p class="empty">没有匹配的词条。</p>';
 }
 function collection(){
@@ -1110,7 +1906,7 @@ function wordCard(w,source=words){
 }
 function wordDetail(w){
 
- const source=state.unit===3?[...glossary,...u2words,...supplemental]:[...catalog[state.unit],...supplemental];
+ const source=state.unit===3?[...allEntries,...supplemental]:[...catalog[state.unit],...supplemental];
  const refs=source.filter(x=>x[0]===w).map(x=>byId(x[6]));
  const detail=refs.map(q=>`<div class="wordref"><h3>${qlabel(q.id)} · ${w===q.word?'答案用法':'关联辨析'}</h3><p class="sentence" lang="en">${answerText(q)}</p><p class="trans">${q.zh}</p>
  ${action('read','查看整题解析'+icon('right',16),'textbtn',`data-id="${q.id}" data-word="${w}"`)}</div>`).join('');
@@ -1120,7 +1916,7 @@ function analysis(q,active,fromWord=''){
  const order=active?r.opts[q.id]:[0,1,2,3],v=active?r.answers[q.id]:tab==='wrong'?state.missed[q.id]-1:undefined;
  const ci=correctIndex(q),correct=v===ci,has=Number.isInteger(v);
  const orderForWords=q.related.slice();
- const source=new Map([...(unitOf(q.id)===1?glossary:u2words),...supplemental].map(w=>[w[0],w]));
+ const source=new Map([...catalog[unitOf(q.id)],...supplemental].map(w=>[w[0],w]));
  const chosen=has?q.choices[v].toLowerCase():'';
  const choiceWord=has?chosen.replace(/ies$/,'y').replace(/s$/,''):'';
  const picked=q.related.find(w=>w===choiceWord||w===chosen||chosen===w+'d'||chosen===w+'ed'||(w==='interpretation'&&choiceWord==='interpret'));
@@ -1235,27 +2031,29 @@ function progressCode(){
    bytes.push(Object.keys(modes).indexOf(round.mode),round.pos,round.order.length);
    for(const id of round.order)bytes.push(id,round.answers[id]??4,round.opts[id].reduce((a,v)=>4*a+v,0));
  }
- return 'YY12-'+btoa(String.fromCharCode(...bytes));
+ return 'YY124-'+btoa(String.fromCharCode(...bytes));
 }
 function readCode(str){
  const check=b=>{if(!b)throw Error('invalid')};
  const code=str.replace(/\s/g,'');
- check(/^YY12-[a-zA-Z0-9+/]{1,320}={0,2}$/.test(code));
- const bytes=atob(code.slice(5));
+ const match=/^(YY12|YY124)-([a-zA-Z0-9+/]{1,440}={0,2})$/.exec(code);
+ check(match);
+ const old=match[1]==='YY12', total=old?30:45, scopes=old?3:4;
+ const bytes=atob(match[2]);
  let i=0;
  const read=max=>{const x=bytes.charCodeAt(i++);check(x<=max);return x};
- const out={unit:read(3),marked:[],missed:{},rounds:{}};
+ const out={unit:read(scopes),marked:[],missed:{},rounds:{}};
  check(out.unit>0);
- for(const {id} of all){
+ for(let id=1;id<=total;id++){
   const x=read(12);check((x&7)<=4);
   if(x&8)out.marked.push(id);
   if(x&7)out.missed[id]=x&7;
  }
- for(let n=1;n<=3;n++){
-  const mode=Object.keys(modes)[read(3)],pos=read(29),len=read(units[n].ids.length);
+ for(let n=1;n<=scopes;n++){
+  const mode=Object.keys(modes)[read(3)],pos=read(total-1),len=read(Math.min(total,units[n].ids.length));
   const round={mode,pos,order:[],answers:{},opts:{}};
   for(let j=0;j<len;j++){
-    const id=read(30),answer=read(4),opts=read(255);
+    const id=read(total),answer=read(4),opts=read(255);
     round.order.push(id);
     if(answer!==4)round.answers[id]=answer;
     round.opts[id]=[6,4,2,0].map(bit=>(opts>>bit)&3);
@@ -1264,11 +2062,18 @@ function readCode(str){
   out.rounds[n]=round;
  }
  check(i===bytes.length);
+ if(old){
+  // A two-unit backup has no authority to erase separate Unit 4 records.
+  out.rounds[4]=state.rounds[4];
+  out.marked.push(...state.marked.filter(id=>id>30));
+  for(const id of units[4].ids)if(state.missed[id])out.missed[id]=state.missed[id];
+  extendMix(out.rounds[3]);
+ }
  return out;
 }
 function progressPanel(importing=false){
  const note=importing?'粘贴之前保存的进度码。核对后再确认是否替换这台设备上的答题记录。':'进度码包含作答、错题和收藏。请复制到自己的备忘录，换设备或从微信切到浏览器后，在「导入进度」里粘贴。请勿发到群里。';
- show(importing?'导入进度':'备份进度',storageNote()+'<p class="info">'+note+'</p><textarea id="backup" rows="5" aria-label="个人进度码" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="600" '+(importing?'placeholder="YY12-…"':'readonly')+'></textarea><p role="status" id="backupNote"></p>',
+ show(importing?'导入进度':'备份进度',storageNote()+'<p class="info">'+note+'</p><textarea id="backup" rows="5" aria-label="个人进度码" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="600" '+(importing?'placeholder="YY124-… 或 YY12-…"':'readonly')+'></textarea><p role="status" id="backupNote"></p>',
  importing?action('export','返回','outline')+action('verify','核对进度','primary'):action('import','导入进度','outline')+action('copy','复制进度码','primary'),true);
  if(!importing)$('#backup').value=progressCode();
 }
@@ -1285,7 +2090,8 @@ function verifyProgress(){
  let data;
  try{data=readCode($('#backup').value)}catch{$('#backupNote').textContent='进度码有误或不完整，请重新复制。原进度已保留。';return}
  const counts=Object.values(data.rounds).map(round=>Object.keys(round.answers).length);
- show('确认导入进度？','<p>Unit 1 已答 '+counts[0]+' 题，Unit 2 已答 '+counts[1]+' 题，混练已答 '+counts[2]+' 题。</p><p>错题 '+Object.keys(data.missed).length+' 道，收藏 '+data.marked.length+' 道。</p><p class="info">导入会覆盖当前浏览器里这三个练习范围的进度、错题和收藏。需要保留原记录时，请先取消并备份。</p>',action('close','取消','outline')+'<button id="restore" class="primary">确认替换</button>',true);
+ const warning=$('#backup').value.replace(/\s/g,'').startsWith('YY12-')?'旧版进度码会替换第一、二单元和混练。第四单元独立练习、错题和收藏会保留。':'导入将替换全部单元及混练的进度、错题和收藏。';
+ show('确认导入进度？','<p>Unit 1 已答 '+counts[0]+' 题，Unit 2 已答 '+counts[1]+' 题，Unit 4 已答 '+counts[3]+' 题，混练已答 '+counts[2]+' 题。</p><p>错题 '+Object.keys(data.missed).length+' 道，收藏 '+data.marked.length+' 道。</p><p class="info">'+warning+'需要保留原记录时，请先取消并备份。</p>',action('close','取消','outline')+'<button id="restore" class="primary">确认替换</button>',true);
  $('#restore').addEventListener('click',()=>{
   close();Object.assign(state,data);tab='quiz';selectUnit(state.unit);save();render();scrollBoard();
   $('#ann').textContent='已恢复进度';
@@ -1331,9 +2137,9 @@ function cacheInfo(){
 window.addEventListener('online',prepareOffline);
 window.addEventListener('offline',cacheLabel);
 function info(){
- show('练习说明',`<h3>两个单元，三种练习范围</h3><p class="info">《研究生学术英语综合教程》Task 1.8 在印刷页 24–26（PDF 第 37–39 页），Task 2.8 在印刷页 49–51（PDF 第 62–64 页）。每单元 15 题、20 个备选词。混练包含 30 题，词表合并重复的 define 和 perspective 后共 38 词。另有 3 个易混词。</p>
+ show('练习说明',`<h3>三个单元，四种练习范围</h3><p class="info">《研究生学术英语综合教程》Task 1.8 在印刷页 24–26（PDF 第 37–39 页），Task 2.8 在印刷页 49–51（PDF 第 62–64 页），Task 4.8 在印刷页 108–109（PDF 第 121–122 页）。每单元 15 题、20 个备选词。混练包含 45 题，合并重复词条后有 ${mixedWords.length} 词。另有 3 个易混词。</p>
  <h3>答题卡与进度</h3><p class="info">单元与混练分别保留进度，收藏和错题按原题共享。混练答题卡里的 2·05 表示第二单元第 5 题。</p>
- <h3>选项与讲解</h3><p class="info">原练习为选词填空，单选选项、参考答案和解析依据课本整理，未与教师版答案核对。第一单元第 12 题在原填空中也可用 insight。第二单元第 5 题按教材保留原文，解析另附规范表达。第 8 题的插入语用加长破折号标示。易混词读音参考剑桥词典。</p>
+ <h3>选项与讲解</h3><p class="info">原练习为选词填空，单选选项、参考答案和解析依据课本整理，未与教师版答案核对。第一单元第 12 题在原填空中也可用 insight。第二单元第 5 题按教材保留原文，解析另附规范表达。第二单元第 8 题的插入语用加长破折号标示。第四单元第 8 题在解析中比较了 consequence 和 significance。易混词读音参考剑桥词典。</p>
  <h3>练习与复习</h3><p class="info">按 A–D 或点选即可查看解析。按 Esc 关闭弹窗，左右方向键换题。每题只记录本轮的第一次选择，再点选项可以重看解析。新一轮会替换本轮进度，答错的题保留到下一次答对为止。</p>
  <h3>离线保存</h3><p class="info">无需登录。练习页只在本机判断设备类型，用于显示提示。答题、收藏和错题保存在当前浏览器，不会上传。同一浏览器中的同一网页共用一份记录。微信、其他浏览器和离线文件的记录可能不同。清除网站数据或移动文件可能导致记录丢失。换设备前，可在页底「备份与导入」复制自己的进度码。转发链接或原文件不会带上答题记录。</p>`,action('close','知道了','primary'),true);
 }
@@ -1379,6 +2185,14 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='ArrowRight'&&r.pos<r.order.length-1)go(r.pos+1);
 });
 $('#new').innerHTML=icon('undo',17)+'新一轮';
+// A direct lesson link opens that unit once. Later refreshes resume local progress.
+const entryURL=new URL(location.href);
+const lesson=Number(entryURL.searchParams.get('unit'));
+if([1,2,4].includes(lesson)){
+ state.unit=lesson;
+ entryURL.searchParams.delete('unit');
+ try{history.replaceState(null,'',entryURL.href)}catch{}
+}
 selectUnit(state.unit);
 render();
 if(typeof dlg.showModal==="function"){
@@ -1387,7 +2201,7 @@ if(typeof dlg.showModal==="function"){
  prepareOffline();
 }
 </script>
-<main id="basic"><div class="intro"><strong>研英词汇 · 简易版</strong><h2>Unit 1 &amp; 2</h2><p>共 30 题。点选答案后，展开「查看解析」核对。简易版不保存进度。如无法点选，请把文件下载到本机，用支持网页脚本的浏览器打开。</p><a href="#unit1">Unit 1</a><a href="#unit2">Unit 2</a></div><h2 id="unit1">Unit 1 · Classical Wisdom</h2><article><b>Task 1.8　·　第 1 / 15 题</b><p lang="en" class="question">By utilizing our new algorithm, image analysis and recognition applications using the higher orders of moments <span class="blank"><span class="sr">空格</span></span> in a rectangular region in the range of milliseconds will be possible.</p><label><input type="radio" name="q1"><span class="incorrect">A. promoted</span></label><label><input type="radio" name="q1"><span class="incorrect">B. reinforced</span></label><label><input type="radio" name="q1"><span class="correct">C. defined</span></label><label><input type="radio" name="q1"><span class="incorrect">D. comprised</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>C. defined</b></div>
+<main id="basic"><div class="intro"><strong>研英词汇 · 简易版</strong><h2>Unit 1, 2 &amp; 4</h2><p>共 45 题。点选答案后，展开「查看解析」核对。简易版不保存进度。如无法点选，请把文件下载到本机，用支持网页脚本的浏览器打开。</p><a href="#unit1">Unit 1</a><a href="#unit2">Unit 2</a><a href="#unit4">Unit 4</a></div><h2 id="unit1">Unit 1 · Classical Wisdom</h2><article><b>Task 1.8　·　第 1 / 15 题</b><p lang="en" class="question">By utilizing our new algorithm, image analysis and recognition applications using the higher orders of moments <span class="blank"><span class="sr">空格</span></span> in a rectangular region in the range of milliseconds will be possible.</p><label><input type="radio" name="q1"><span class="incorrect">A. promoted</span></label><label><input type="radio" name="q1"><span class="incorrect">B. reinforced</span></label><label><input type="radio" name="q1"><span class="correct">C. defined</span></label><label><input type="radio" name="q1"><span class="incorrect">D. comprised</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>C. defined</b></div>
  <div class="cue">先找到 moments，再问这些“矩”是在哪里定义的。in a rectangular region 给出的正是定义的范围。</div>
  <p class="sentence" lang="en">By utilizing our new algorithm, image analysis and recognition applications using the higher orders of moments <mark>defined</mark> in a rectangular region in the range of milliseconds will be possible.</p><p class="trans">利用我们的新算法，有望在毫秒级时间内，使用定义在矩形区域内的高阶矩完成图像分析与识别。</p>
  <h3>顺着英文读</h3>
@@ -1945,6 +2759,280 @@ if(typeof dlg.showModal==="function"){
  <div class="pairs"><div><span lang="en">diverse backgrounds</span><small>多样的背景</small></div><div><span lang="en">diverse perspectives</span><small>不同的视角</small></div><div><span lang="en">diverse content</span><small>多样的内容</small></div></div>
  <p>diversity 多样性；diversify 使多样化；diversification 多样化。形近的 divide 表示划分，derive from 表示源于。</p></div>
  <h3>题干词汇与搭配</h3><div class="terms"><div><b>the number of</b><span>……的数量，谓语通常用单数</span></div><div><b>a number of</b><span>许多，接复数名词和复数谓语</span></div><div><b>partly</b><span>部分地</span></div><div><b>because of</b><span>由于，后接名词性成分</span></div><div><b>widely</b><span>广泛地</span></div><div><b>content</b><span>内容</span></div></div>
- <span class="source">教材印刷页 51 · Task 2.8 第 15 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article></main>
+ <span class="source">教材印刷页 51 · Task 2.8 第 15 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><h2 id="unit4">Unit 4 · Digital Technology</h2><article><b>Task 4.8　·　第 1 / 15 题</b><p lang="en" class="question">The data are supportive of identity <span class="blank"><span class="sr">空格</span></span>, indicating the more the use of digital technologies is compatible with the academic identity, the more comfortable respondents are with using these technologies.</p><label><input type="radio" name="q31"><span class="incorrect">A. diversity</span></label><label><input type="radio" name="q31"><span class="correct">B. theory</span></label><label><input type="radio" name="q31"><span class="incorrect">C. consequence</span></label><label><input type="radio" name="q31"><span class="incorrect">D. component</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>B. theory</b></div>
+ <div class="cue">先把 indicating 后面的长句放一放。数据支持某种解释，最顺的搭配是 support a theory。后半句给出的正是这种理论要解释的关系。</div>
+ <p class="sentence" lang="en">The data are supportive of identity <mark>theory</mark>, indicating the more the use of digital technologies is compatible with the academic identity, the more comfortable respondents are with using these technologies.</p><p class="trans">这些数据支持身份认同理论，表明数字技术的使用越符合受访者的学术身份，他们使用这些技术时就越自在。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">The data are supportive of identity theory,</b><p>数据支持身份认同理论。are supportive of 相当于 support。</p></div><div><b lang="en">indicating</b><p>这表明，后面给出数据揭示的规律。</p></div><div><b lang="en">the more the use of digital technologies is compatible with the academic identity,</b><p>数字技术的使用越符合学术身份，the use 才是这一部分的主语。</p></div><div><b lang="en">the more comfortable respondents are with using these technologies.</b><p>受访者使用这些技术时就越自在。be comfortable with 后可接动名词。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>diversity</b><small></small><p>多样性要看对象之间有哪些差异。后文讨论的是两个程度的关系。</p></div></div><div class="reason yes"><span class="letter">B</span><div><b>theory</b><small>参考答案</small><p>identity theory 是身份认同理论，符合数据支持某种解释的语境。</p></div></div><div class="reason "><span class="letter">C</span><div><b>consequence</b><small></small><p>consequence 可指某事造成的后果。此处没有在给某个后果命名。</p></div></div><div class="reason "><span class="letter">D</span><div><b>component</b><small></small><p>component 是组成部分，后文没有在拆分身份的构成。</p></div></div></div>
+ <div class="extra"><h4>长句抓两处 the more</h4><p>先读 the more …, the more … 为“越……，就越……”。再把前半句还原为 the use of digital technologies is compatible with the academic identity，就能看清前后比较的内容。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">theory<small>n.</small></h4><b>理论，学说</b></div><p>用来解释一类现象或关系的体系。数据可以支持某个理论，也可能与理论预测不一致。</p>
+ <div class="pairs"><div><span lang="en">identity theory</span><small>身份认同理论</small></div><div><span lang="en">support a theory</span><small>支持一种理论</small></div><div><span lang="en">in theory</span><small>在理论上</small></div></div>
+ <p>theoretical 理论的，theoretically 理论上。hypothesis 常指一条待检验的具体假设。</p></div><div class="wordcard"><div class="row"><h4 lang="en">diversity<small>n.</small></h4><b>多样性，差异性</b></div><p>一个群体由背景各异的人组成，可以说它具有 diversity。关注成员之间的差异，区别于只计算成员多少。</p>
+ <div class="pairs"><div><span lang="en">cultural diversity</span><small>文化多样性</small></div><div><span lang="en">diversity of opinions</span><small>观点的多样性</small></div><div><span lang="en">species diversity</span><small>物种多样性</small></div></div>
+ <p>diverse 多样的，diversify 使多样化，diversification 多样化，biodiversity 生物多样性。</p></div><div class="wordcard"><div class="row"><h4 lang="en">consequence<small>n.</small></h4><b>结果，后果，重要性</b></div><p>表示一件事造成的结果时可数。be of consequence 中表示重要性，通常不可数。遇到 of 先看完整结构。</p>
+ <div class="pairs"><div><span lang="en">as a consequence of</span><small>由于……</small></div><div><span lang="en">unintended consequences</span><small>意外后果</small></div><div><span lang="en">be of little consequence</span><small>无足轻重</small></div></div>
+ <p>consequently 因此。A is a consequence of B 可顺读成“A 的出现是 B 造成的”。consequential 可表示影响重大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">component<small>n.</small></h4><b>组成部分，零部件，组分</b></div><p>把一个整体拆开来看，每个构成部分都可称为 component。谈混合物时可译为“组分”。</p>
+ <div class="pairs"><div><span lang="en">a key component of</span><small>……的关键组成部分</small></div><div><span lang="en">electronic components</span><small>电子元件</small></div><div><span lang="en">components of a mixture</span><small>混合物的各组分</small></div></div>
+ <p>component 是构件，complement 是补充或补足，compliment 是赞美。complement each other 指相互补充。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>be supportive of</b><span>支持</span></div><div><b>indicate</b><span>表明</span></div><div><b>be compatible with</b><span>与……相符、兼容</span></div><div><b>respondent</b><span>受访者</span></div><div><b>be comfortable with doing</b><span>做某事感到自在</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 1 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 2 / 15 题</b><p lang="en" class="question">Although the achievers had enjoyed creative <span class="blank"><span class="sr">空格</span></span> in their childhoods, this began to fall off as they reached 18 years old.</p><label><input type="radio" name="q32"><span class="incorrect">A. consequences</span></label><label><input type="radio" name="q32"><span class="incorrect">B. circumstances</span></label><label><input type="radio" name="q32"><span class="correct">C. endeavours</span></label><label><input type="radio" name="q32"><span class="incorrect">D. components</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>C. endeavours</b></div>
+ <div class="cue">读到 enjoyed creative，想一想他们小时候喜欢做什么。endeavours 可以指投入心力去做的事，在此译为“创作活动”。</div>
+ <p class="sentence" lang="en">Although the achievers had enjoyed creative <mark>endeavours</mark> in their childhoods, this began to fall off as they reached 18 years old.</p><p class="trans">虽然这些取得成就的人小时候曾喜欢从事创作活动，但到十八岁时，这种兴趣开始减退。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Although the achievers</b><p>尽管这些取得成就的人……</p></div><div><b lang="en">had enjoyed creative endeavours in their childhoods,</b><p>小时候曾喜欢从事创作活动。had enjoyed 表示发生在后面所说的年龄之前。</p></div><div><b lang="en">this began to fall off</b><p>这种兴趣开始减弱。this 回指前面的情况。</p></div><div><b lang="en">as they reached 18 years old.</b><p>当他们到了十八岁时。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>consequences</b><small></small><p>consequences 是行为造成的结果，没有表达从事的活动。</p></div></div><div class="reason "><span class="letter">B</span><div><b>circumstances</b><small></small><p>circumstances 是所处条件。比较第 15 题的 under what circumstances。</p></div></div><div class="reason yes"><span class="letter">C</span><div><b>endeavours</b><small>参考答案</small><p>creative endeavours 指创作活动。英式拼写比美式 endeavors 多一个 u。</p></div></div><div class="reason "><span class="letter">D</span><div><b>components</b><small></small><p>components 是构成整体的各个部分，这里没有要拆分的整体。</p></div></div></div>
+ <div class="extra"><h4>fall off 也可以表示下降</h4><p>从车上摔下来是 fall off a bicycle。主语是销量、兴趣或参与程度时，fall off 常指减少、减弱。achieve 是取得，achievement 是成就，achiever 是取得成就的人。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">endeavour<small>n / v.</small></h4><b>努力，尝试，事业，活动</b></div><p>英式 endeavour，美式 endeavor。作可数名词时可以指投入心力去做的事，谈 creative endeavours 时译成“创作活动”更自然。</p>
+ <div class="pairs"><div><span lang="en">creative endeavours</span><small>创作活动</small></div><div><span lang="en">scientific endeavours</span><small>科学探索</small></div><div><span lang="en">endeavour to do sth.</span><small>努力做某事</small></div></div>
+ <p>作动词时接 to do。effort 强调用了多少力气，endeavour 也能指所从事的具体事业。</p></div><div class="wordcard"><div class="row"><h4 lang="en">consequence<small>n.</small></h4><b>结果，后果，重要性</b></div><p>表示一件事造成的结果时可数。be of consequence 中表示重要性，通常不可数。遇到 of 先看完整结构。</p>
+ <div class="pairs"><div><span lang="en">as a consequence of</span><small>由于……</small></div><div><span lang="en">unintended consequences</span><small>意外后果</small></div><div><span lang="en">be of little consequence</span><small>无足轻重</small></div></div>
+ <p>consequently 因此。A is a consequence of B 可顺读成“A 的出现是 B 造成的”。consequential 可表示影响重大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">circumstance<small>n.</small></h4><b>情况，条件，境遇</b></div><p>谈影响判断的外在条件，常用复数 circumstances。具体实验条件常说 reaction conditions，整体局面常用 situation。</p>
+ <div class="pairs"><div><span lang="en">under what circumstances</span><small>在什么情况下</small></div><div><span lang="en">under normal circumstances</span><small>在正常情况下</small></div><div><span lang="en">under no circumstances</span><small>在任何情况下都不能</small></div></div>
+ <p>under no circumstances 放句首，主句通常部分倒装。circumstantial evidence 指间接证据。</p></div><div class="wordcard"><div class="row"><h4 lang="en">component<small>n.</small></h4><b>组成部分，零部件，组分</b></div><p>把一个整体拆开来看，每个构成部分都可称为 component。谈混合物时可译为“组分”。</p>
+ <div class="pairs"><div><span lang="en">a key component of</span><small>……的关键组成部分</small></div><div><span lang="en">electronic components</span><small>电子元件</small></div><div><span lang="en">components of a mixture</span><small>混合物的各组分</small></div></div>
+ <p>component 是构件，complement 是补充或补足，compliment 是赞美。complement each other 指相互补充。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>achiever</b><span>有成就的人</span></div><div><b>creative</b><span>有创造性的</span></div><div><b>childhood</b><span>童年</span></div><div><b>fall off</b><span>减少，减退</span></div><div><b>reach the age of 18</b><span>年满十八岁</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 2 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 3 / 15 题</b><p lang="en" class="question">As the use of digital technologies is more integrated into the <span class="blank"><span class="sr">空格</span></span> role identity, respondents reported higher levels of use of those digital technologies.</p><label><input type="radio" name="q33"><span class="incorrect">A. visual</span></label><label><input type="radio" name="q33"><span class="incorrect">B. optimal</span></label><label><input type="radio" name="q33"><span class="incorrect">C. significant</span></label><label><input type="radio" name="q33"><span class="correct">D. academic</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>D. academic</b></div>
+ <div class="cue">回看第 1 题的 academic identity。这里加了 role，说的是研究人员如何理解自己所承担的学术角色。</div>
+ <p class="sentence" lang="en">As the use of digital technologies is more integrated into the <mark>academic</mark> role identity, respondents reported higher levels of use of those digital technologies.</p><p class="trans">随着数字技术的使用更深入地融入学术角色认同，受访者表示他们使用这些技术的程度也更高。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">As the use of digital technologies</b><p>随着数字技术的使用……</p></div><div><b lang="en">is more integrated into the academic role identity,</b><p>更深入地融入学术角色认同。be integrated into 后接融入的整体。</p></div><div><b lang="en">respondents reported</b><p>受访者表示……</p></div><div><b lang="en">higher levels of use of those digital technologies.</b><p>他们使用这些数字技术的程度更高。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>visual</b><small></small><p>visual identity 可以指品牌视觉形象。这里谈研究人员的角色认同。</p></div></div><div class="reason "><span class="letter">B</span><div><b>optimal</b><small></small><p>optimal 表示最佳，没有在多个角色中求最优。</p></div></div><div class="reason "><span class="letter">C</span><div><b>significant</b><small></small><p>significant 只强调重要程度，不能点明这里的角色类型。</p></div></div><div class="reason yes"><span class="letter">D</span><div><b>academic</b><small>参考答案</small><p>academic role identity 指学术角色认同，呼应第 1 题。</p></div></div></div>
+ <div class="extra"><h4>顺着读 integrate</h4><p>A is integrated into B 可以顺读为“A 融入 B”。第 10 题换成主动形式，先读动作 integrate，再找 into 引出的整体。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">academic<small>adj.</small></h4><b>学术的，学业的</b></div><p>academic identity 指对自己学术身份的认识。academic performance 谈学习成绩，academic writing 谈学术写作。</p>
+ <div class="pairs"><div><span lang="en">academic research</span><small>学术研究</small></div><div><span lang="en">academic role identity</span><small>学术角色认同</small></div><div><span lang="en">academic integrity</span><small>学术诚信</small></div></div>
+ <p>academic 也可作名词，指高校教师或研究人员。academically 表示在学业或学术上。</p></div><div class="wordcard"><div class="row"><h4 lang="en">visual<small>adj.</small></h4><b>视觉的，图像的</b></div><p>与眼睛所见、图像呈现有关。3D imaging 指三维成像，直接改变的是人看到的画面。</p>
+ <div class="pairs"><div><span lang="en">visual experience</span><small>视觉体验</small></div><div><span lang="en">visual effects</span><small>视觉效果</small></div><div><span lang="en">visual perception</span><small>视觉感知</small></div></div>
+ <p>vision 视力、愿景，visualize 使形象化，visualization 可视化。virtual 虚拟的，vital 至关重要的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">optimal<small>adj.</small></h4><b>最佳的，最优的</b></div><p>针对某个目标，综合条件后最合适的选择。最优反应温度未必是设备允许的最高温度。</p>
+ <div class="pairs"><div><span lang="en">optimal conditions</span><small>最佳条件</small></div><div><span lang="en">optimal experience</span><small>最佳体验</small></div><div><span lang="en">optimal solution</span><small>最优解</small></div></div>
+ <p>optimum 最佳状态，optimize 优化，optimization 优化，suboptimal 未达最优。maximum 表示最大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">significant<small>adj.</small></h4><b>重要的，显著的</b></div><p>描述影响时可以表示重大。只有在统计检验等相应语境中，才把 significant 译为有统计学显著性。</p>
+ <div class="pairs"><div><span lang="en">significant progress</span><small>显著进展</small></div><div><span lang="en">a significant impact</span><small>重大影响</small></div><div><span lang="en">statistically significant</span><small>有统计学显著性</small></div></div>
+ <p>significance 重要性、意义，significantly 显著地，insignificant 微不足道的。be of great significance 表示意义重大。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>role identity</b><span>角色认同</span></div><div><b>integrate into</b><span>融入</span></div><div><b>respondent</b><span>受访者</span></div><div><b>report</b><span>报告，表示</span></div><div><b>higher levels of use</b><span>更高的使用程度</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 3 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 4 / 15 题</b><p lang="en" class="question">Digital models enable art historians to change the <span class="blank"><span class="sr">空格</span></span> from which they view the statue, a task that might otherwise be impractical.</p><label><input type="radio" name="q34"><span class="incorrect">A. circumstance</span></label><label><input type="radio" name="q34"><span class="correct">B. perspective</span></label><label><input type="radio" name="q34"><span class="incorrect">C. integrity</span></label><label><input type="radio" name="q34"><span class="incorrect">D. consequence</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>B. perspective</b></div>
+ <div class="cue">想象在屏幕上旋转雕像模型，从正面转到背面，再从上方俯视。雕像没有变，变化的是观察者的视角。</div>
+ <p class="sentence" lang="en">Digital models enable art historians to change the <mark>perspective</mark> from which they view the statue, a task that might otherwise be impractical.</p><p class="trans">数字模型使艺术史学家能够改变观察雕像的角度，而没有这些模型，这件事可能很难做到。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Digital models enable art historians to change</b><p>数字模型使艺术史学家能够改变……</p></div><div><b lang="en">the perspective from which they view the statue,</b><p>他们观察雕像的角度。from which 中的 which 指 perspective。</p></div><div><b lang="en">a task that might otherwise be impractical.</b><p>这件事若没有数字模型就可能很难实现。a task 概括前面的整个动作。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>circumstance</b><small></small><p>circumstance 是外在情况。表示在某种情况下常用 under。</p></div></div><div class="reason yes"><span class="letter">B</span><div><b>perspective</b><small>参考答案</small><p>view the statue from this perspective 表示从这个视角看雕像，和 from which 对上了。</p></div></div><div class="reason "><span class="letter">C</span><div><b>integrity</b><small></small><p>integrity 可指雕像的完整性。改变观看角度并不会改变雕像本身。</p></div></div><div class="reason "><span class="letter">D</span><div><b>consequence</b><small></small><p>consequence 是结果。from which 指从哪里看，无法理解成从某个后果看。</p></div></div></div>
+ <div class="extra"><h4>遇到 from which 怎么读</h4><p>把关系从句还原为 They view the statue from this perspective. 这里是实际观察角度，from an economic perspective 才是抽象的经济学视角。statue 是雕像，status 是状态或地位，statute 是法规。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">perspective<small>n.</small></h4><b>视角，角度，观点</b></div><p>既可以是实际观察物体的位置和角度，也可以是思考问题时采用的立场。看 statue 时先考虑真实的观察视角。</p>
+ <div class="pairs"><div><span lang="en">change the perspective</span><small>改变视角</small></div><div><span lang="en">from a historical perspective</span><small>从历史角度来看</small></div><div><span lang="en">a different perspective</span><small>不同的观点</small></div></div>
+ <p>perspective 是视角。prospective 表示未来可能成为的，如 prospective students 有意申请入学的学生。</p></div><div class="wordcard"><div class="row"><h4 lang="en">circumstance<small>n.</small></h4><b>情况，条件，境遇</b></div><p>谈影响判断的外在条件，常用复数 circumstances。具体实验条件常说 reaction conditions，整体局面常用 situation。</p>
+ <div class="pairs"><div><span lang="en">under what circumstances</span><small>在什么情况下</small></div><div><span lang="en">under normal circumstances</span><small>在正常情况下</small></div><div><span lang="en">under no circumstances</span><small>在任何情况下都不能</small></div></div>
+ <p>under no circumstances 放句首，主句通常部分倒装。circumstantial evidence 指间接证据。</p></div><div class="wordcard"><div class="row"><h4 lang="en">integrity<small>n.</small></h4><b>完整性，正直，诚信</b></div><p>谈数据时关注内容是否保持完整，谈学术活动时关注诚实和行为准则。</p>
+ <div class="pairs"><div><span lang="en">data integrity</span><small>数据完整性</small></div><div><span lang="en">academic integrity</span><small>学术诚信</small></div><div><span lang="en">structural integrity</span><small>结构完整性</small></div></div>
+ <p>integrate 是整合的动作，integration 是整合的过程，integrity 可指整体保持完好的状态。</p></div><div class="wordcard"><div class="row"><h4 lang="en">consequence<small>n.</small></h4><b>结果，后果，重要性</b></div><p>表示一件事造成的结果时可数。be of consequence 中表示重要性，通常不可数。遇到 of 先看完整结构。</p>
+ <div class="pairs"><div><span lang="en">as a consequence of</span><small>由于……</small></div><div><span lang="en">unintended consequences</span><small>意外后果</small></div><div><span lang="en">be of little consequence</span><small>无足轻重</small></div></div>
+ <p>consequently 因此。A is a consequence of B 可顺读成“A 的出现是 B 造成的”。consequential 可表示影响重大的。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>enable sb. to do</b><span>使某人能够做</span></div><div><b>art historian</b><span>艺术史学家</span></div><div><b>statue</b><span>雕像</span></div><div><b>otherwise</b><span>否则，若非如此</span></div><div><b>impractical</b><span>难以实行的</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 4 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 5 / 15 题</b><p lang="en" class="question">Digital technology presents a(n) <span class="blank"><span class="sr">空格</span></span> transformative force for growth, value and success.</p><label><input type="radio" name="q35"><span class="incorrect">A. visual</span></label><label><input type="radio" name="q35"><span class="incorrect">B. academic</span></label><label><input type="radio" name="q35"><span class="incorrect">C. optimal</span></label><label><input type="radio" name="q35"><span class="correct">D. significant</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>D. significant</b></div>
+ <div class="cue">先找中心词 force。transformative 说明它能带来变革，空格还要说这种力量有多大分量。</div>
+ <p class="sentence" lang="en">Digital technology presents a <mark>significant</mark> transformative force for growth, value and success.</p><p class="trans">数字技术是推动增长、价值创造和成功的一股重要变革力量。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Digital technology presents</b><p>数字技术构成了……</p></div><div><b lang="en">a significant transformative force</b><p>一股重要的变革力量。两个形容词一起修饰 force。</p></div><div><b lang="en">for growth, value and success.</b><p>推动增长、价值创造和成功。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>visual</b><small></small><p>visual 强调视觉，本句没有涉及图像或观看。</p></div></div><div class="reason "><span class="letter">B</span><div><b>academic</b><small></small><p>academic 把范围限定在学术领域，后面谈的范围更广。</p></div></div><div class="reason "><span class="letter">C</span><div><b>optimal</b><small></small><p>optimal 表示给定目标下最优，此处没有比较候选方案。</p></div></div><div class="reason yes"><span class="letter">D</span><div><b>significant</b><small>参考答案</small><p>significant 表示重大的，强调数字技术变革作用的重要程度。</p></div></div></div>
+ <div class="extra"><h4>注意冠词和词性</h4><p>填回原句要读 a significant transformative force。significant 修饰名词，significantly 修饰动词或形容词。第 8 题的 be of … 后面则需要名词。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">significant<small>adj.</small></h4><b>重要的，显著的</b></div><p>描述影响时可以表示重大。只有在统计检验等相应语境中，才把 significant 译为有统计学显著性。</p>
+ <div class="pairs"><div><span lang="en">significant progress</span><small>显著进展</small></div><div><span lang="en">a significant impact</span><small>重大影响</small></div><div><span lang="en">statistically significant</span><small>有统计学显著性</small></div></div>
+ <p>significance 重要性、意义，significantly 显著地，insignificant 微不足道的。be of great significance 表示意义重大。</p></div><div class="wordcard"><div class="row"><h4 lang="en">visual<small>adj.</small></h4><b>视觉的，图像的</b></div><p>与眼睛所见、图像呈现有关。3D imaging 指三维成像，直接改变的是人看到的画面。</p>
+ <div class="pairs"><div><span lang="en">visual experience</span><small>视觉体验</small></div><div><span lang="en">visual effects</span><small>视觉效果</small></div><div><span lang="en">visual perception</span><small>视觉感知</small></div></div>
+ <p>vision 视力、愿景，visualize 使形象化，visualization 可视化。virtual 虚拟的，vital 至关重要的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">academic<small>adj.</small></h4><b>学术的，学业的</b></div><p>academic identity 指对自己学术身份的认识。academic performance 谈学习成绩，academic writing 谈学术写作。</p>
+ <div class="pairs"><div><span lang="en">academic research</span><small>学术研究</small></div><div><span lang="en">academic role identity</span><small>学术角色认同</small></div><div><span lang="en">academic integrity</span><small>学术诚信</small></div></div>
+ <p>academic 也可作名词，指高校教师或研究人员。academically 表示在学业或学术上。</p></div><div class="wordcard"><div class="row"><h4 lang="en">optimal<small>adj.</small></h4><b>最佳的，最优的</b></div><p>针对某个目标，综合条件后最合适的选择。最优反应温度未必是设备允许的最高温度。</p>
+ <div class="pairs"><div><span lang="en">optimal conditions</span><small>最佳条件</small></div><div><span lang="en">optimal experience</span><small>最佳体验</small></div><div><span lang="en">optimal solution</span><small>最优解</small></div></div>
+ <p>optimum 最佳状态，optimize 优化，optimization 优化，suboptimal 未达最优。maximum 表示最大的。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>transform</b><span>使发生根本转变</span></div><div><b>transformation</b><span>变革</span></div><div><b>transformative force</b><span>变革力量</span></div><div><b>growth</b><span>增长</span></div><div><b>value</b><span>价值</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 5 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 6 / 15 题</b><p lang="en" class="question">Mastering digital technology has become a key <span class="blank"><span class="sr">空格</span></span> of what it means to fully participate in society.</p><label><input type="radio" name="q36"><span class="correct">A. component</span></label><label><input type="radio" name="q36"><span class="incorrect">B. consequence</span></label><label><input type="radio" name="q36"><span class="incorrect">C. endeavour</span></label><label><input type="radio" name="q36"><span class="incorrect">D. survey</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>A. component</b></div>
+ <div class="cue">先读 a key ___ of。题目把掌握技术看作充分参与社会生活需要具备的一项能力，整体与部分的关系最清楚。</div>
+ <p class="sentence" lang="en">Mastering digital technology has become a key <mark>component</mark> of what it means to fully participate in society.</p><p class="trans">掌握数字技术已经成为充分参与社会生活的一个关键组成部分。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Mastering digital technology</b><p>掌握数字技术。整个动名词短语作主语。</p></div><div><b lang="en">has become a key component of</b><p>已经成为……的一个关键组成部分。主语是一件事，所以用 has。</p></div><div><b lang="en">what it means to fully participate in society.</b><p>充分参与社会生活意味着什么，也就是充分参与社会生活所包含的内容。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason yes"><span class="letter">A</span><div><b>component</b><small>参考答案</small><p>a key component of 表示一个整体里的关键部分。</p></div></div><div class="reason "><span class="letter">B</span><div><b>consequence</b><small></small><p>consequence 会把方向读成“参与社会生活导致掌握技术”，偏离了这里的构成关系。</p></div></div><div class="reason "><span class="letter">C</span><div><b>endeavour</b><small></small><p>endeavour 指投入努力的事，不能自然地放在 a key … of what it means 中表达构成关系。</p></div></div><div class="reason "><span class="letter">D</span><div><b>survey</b><small></small><p>survey 是调查，句中没有搜集答复或综述资料的意思。</p></div></div></div>
+ <div class="extra"><h4>抓住 what it means to do</h4><p>what it means to be a scientist 可以读成“成为科学家意味着什么”。前面加 a component of，中文可以压缩成“……的一部分”。化学中的组分也用 component，如 components of a mixture。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">component<small>n.</small></h4><b>组成部分，零部件，组分</b></div><p>把一个整体拆开来看，每个构成部分都可称为 component。谈混合物时可译为“组分”。</p>
+ <div class="pairs"><div><span lang="en">a key component of</span><small>……的关键组成部分</small></div><div><span lang="en">electronic components</span><small>电子元件</small></div><div><span lang="en">components of a mixture</span><small>混合物的各组分</small></div></div>
+ <p>component 是构件，complement 是补充或补足，compliment 是赞美。complement each other 指相互补充。</p></div><div class="wordcard"><div class="row"><h4 lang="en">consequence<small>n.</small></h4><b>结果，后果，重要性</b></div><p>表示一件事造成的结果时可数。be of consequence 中表示重要性，通常不可数。遇到 of 先看完整结构。</p>
+ <div class="pairs"><div><span lang="en">as a consequence of</span><small>由于……</small></div><div><span lang="en">unintended consequences</span><small>意外后果</small></div><div><span lang="en">be of little consequence</span><small>无足轻重</small></div></div>
+ <p>consequently 因此。A is a consequence of B 可顺读成“A 的出现是 B 造成的”。consequential 可表示影响重大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">endeavour<small>n / v.</small></h4><b>努力，尝试，事业，活动</b></div><p>英式 endeavour，美式 endeavor。作可数名词时可以指投入心力去做的事，谈 creative endeavours 时译成“创作活动”更自然。</p>
+ <div class="pairs"><div><span lang="en">creative endeavours</span><small>创作活动</small></div><div><span lang="en">scientific endeavours</span><small>科学探索</small></div><div><span lang="en">endeavour to do sth.</span><small>努力做某事</small></div></div>
+ <p>作动词时接 to do。effort 强调用了多少力气，endeavour 也能指所从事的具体事业。</p></div><div class="wordcard"><div class="row"><h4 lang="en">survey<small>n / v.</small></h4><b>调查，概述，审视</b></div><p>survey 作名词可指调查。调查中给出答复的人叫 respondents。作动词时可以指调查一组人，或综述某个领域。</p>
+ <div class="pairs"><div><span lang="en">conduct a survey</span><small>开展调查</small></div><div><span lang="en">survey responses</span><small>调查答复</small></div><div><span lang="en">survey the literature</span><small>综述文献</small></div></div>
+ <p>a survey of students 是对学生的调查，a survey of a field 也可能是某领域的概述。questionnaire 是调查问卷。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>master</b><span>掌握，精通</span></div><div><b>key</b><span>关键的</span></div><div><b>participate in</b><span>参与</span></div><div><b>fully</b><span>充分地</span></div><div><b>what it means to do</b><span>做某事意味着什么</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 6 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 7 / 15 题</b><p lang="en" class="question">Members of digital service teams often follow trends closely to <span class="blank"><span class="sr">空格</span></span> new ways of delivering effective customer service or improving everyday practices.</p><label><input type="radio" name="q37"><span class="incorrect">A. integrate</span></label><label><input type="radio" name="q37"><span class="incorrect">B. confirm</span></label><label><input type="radio" name="q37"><span class="correct">C. identify</span></label><label><input type="radio" name="q37"><span class="incorrect">D. undermine</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>C. identify</b></div>
+ <div class="cue">紧跟趋势是为了找到新的做法。identify 的宾语是 new ways，顺着读成“找到新方法”即可。</div>
+ <p class="sentence" lang="en">Members of digital service teams often follow trends closely to <mark>identify</mark> new ways of delivering effective customer service or improving everyday practices.</p><p class="trans">数字服务团队的成员经常密切关注趋势，以寻找提供优质客户服务或改进日常工作方式的新办法。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Members of digital service teams</b><p>数字服务团队的成员……</p></div><div><b lang="en">often follow trends closely</b><p>经常密切关注发展趋势。closely 修饰 follow。</p></div><div><b lang="en">to identify new ways of</b><p>目的是找到新的方法。</p></div><div><b lang="en">delivering effective customer service or improving everyday practices.</b><p>一是提供有效的客户服务，二是改进日常做法。delivering 和 improving 并列。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>integrate</b><small></small><p>integrate 强调把已有部分组合起来，这里还在寻找方法。</p></div></div><div class="reason "><span class="letter">B</span><div><b>confirm</b><small></small><p>confirm 通常核实已有判断，句中还没有一个待核实的结论。</p></div></div><div class="reason yes"><span class="letter">C</span><div><b>identify</b><small>参考答案</small><p>identify new ways 先找出有哪些新办法。</p></div></div><div class="reason "><span class="letter">D</span><div><b>undermine</b><small></small><p>undermine 表示削弱，跟团队改进服务的目标相反。</p></div></div></div>
+ <div class="extra"><h4>同一个 deliver，换宾语换译法</h4><p>deliver a package 是递送包裹，deliver a speech 是发表演讲，deliver a service 是提供服务。closely 是密切地，联系 Unit 2 的 close personal relationships 一起记。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">identify<small>v.</small></h4><b>识别，找出，确定</b></div><p>identify a person 是辨认某人，identify a cause 是查明原因。后面接 new ways 时可顺读成“找到新的办法”。</p>
+ <div class="pairs"><div><span lang="en">identify problems</span><small>找出问题</small></div><div><span lang="en">identify reaction pathways</span><small>确定反应路径</small></div><div><span lang="en">identify key factors</span><small>找出关键因素</small></div></div>
+ <p>identity 身份、认同，identification 识别、鉴定，identical 完全相同的，identifiable 可以识别的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">integrate<small>v.</small></h4><b>融入，整合</b></div><p>读 integrate A into B，先抓住被整合的 A，再读它进入的整体 B。被动形式是 A is integrated into B。</p>
+ <div class="pairs"><div><span lang="en">integrate A into B</span><small>将 A 融入 B</small></div><div><span lang="en">integrate A with B</span><small>把 A 与 B 结合</small></div><div><span lang="en">integrated circuits</span><small>集成电路</small></div></div>
+ <p>integration 融合，integrated 综合的、一体化的。integrity 是完整性或正直。</p></div><div class="wordcard"><div class="row"><h4 lang="en">confirm<small>v.</small></h4><b>确认，证实</b></div><p>先有一个判断，再用证据核实。confirm that 后面接要核实的完整陈述。</p>
+ <div class="pairs"><div><span lang="en">confirm the results</span><small>证实结果</small></div><div><span lang="en">confirm a hypothesis</span><small>证实假设</small></div><div><span lang="en">confirm a reservation</span><small>确认预订</small></div></div>
+ <p>confirmation 确认。identify 找出对象，verify 核查是否正确，validate 可指验证模型是否适用于预期用途。</p></div><div class="wordcard"><div class="row"><h4 lang="en">undermine<small>v.</small></h4><b>削弱，损害</b></div><p>逐渐削弱原有的力量、信任或稳定性，后面常接信心、权威、努力等名词。</p>
+ <div class="pairs"><div><span lang="en">undermine confidence</span><small>削弱信心</small></div><div><span lang="en">undermine trust</span><small>损害信任</small></div><div><span lang="en">undermine efforts</span><small>使努力打折扣</small></div></div>
+ <p>weaken 泛指削弱。undermine 常带有从基础上损害的意思，与 strengthen 加强、reinforce 强化方向相反。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>follow trends closely</b><span>密切关注趋势</span></div><div><b>new ways of doing</b><span>做某事的新方法</span></div><div><b>deliver a service</b><span>提供服务</span></div><div><b>effective</b><span>有效的</span></div><div><b>everyday practices</b><span>日常做法</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 7 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 8 / 15 题</b><p lang="en" class="question">Modern digital technology can be of enormous <span class="blank"><span class="sr">空格</span></span> for this entire enterprise.</p><label><input type="radio" name="q38"><span class="incorrect">A. diversity</span></label><label><input type="radio" name="q38"><span class="incorrect">B. integrity</span></label><label><input type="radio" name="q38"><span class="incorrect">C. perspective</span></label><label><input type="radio" name="q38"><span class="correct">D. consequence</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>D. consequence</b></div>
+ <div class="cue">看清 be of enormous ___。这里说明分量有多重。be of consequence 是“有重要性”，enormous 把程度提高到了“极其重大”。</div>
+ <p class="sentence" lang="en">Modern digital technology can be of enormous <mark>consequence</mark> for this entire enterprise.</p><p class="trans">现代数字技术可能对这项事业产生极其重大的影响。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Modern digital technology</b><p>现代数字技术……</p></div><div><b lang="en">can be of enormous consequence</b><p>可能具有极其重大的影响。</p></div><div><b lang="en">for this entire enterprise.</b><p>对这整项事业而言。enterprise 也可指企业，具体所指要看上文。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>diversity</b><small></small><p>diversity 表多样性，此处没有对技术种类进行说明。</p></div></div><div class="reason "><span class="letter">B</span><div><b>integrity</b><small></small><p>integrity 表完整性或正直，和 for this entire enterprise 连接不出这里的影响关系。</p></div></div><div class="reason "><span class="letter">C</span><div><b>perspective</b><small></small><p>perspective 指视角，常说 from a particular perspective。</p></div></div><div class="reason yes"><span class="letter">D</span><div><b>consequence</b><small>参考答案</small><p>of enormous consequence 表示影响重大。这里 consequence 表重要性，使用单数。</p></div></div></div>
+ <div class="extra"><h4>两种 consequence 都要会</h4><p>serious consequences 是严重后果。be of little consequence 是无足轻重。比较 be of great value 和 be very valuable。若自由填空，significance 也能表达重要性，本题在给定选项中选 consequence。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">consequence<small>n.</small></h4><b>结果，后果，重要性</b></div><p>表示一件事造成的结果时可数。be of consequence 中表示重要性，通常不可数。遇到 of 先看完整结构。</p>
+ <div class="pairs"><div><span lang="en">as a consequence of</span><small>由于……</small></div><div><span lang="en">unintended consequences</span><small>意外后果</small></div><div><span lang="en">be of little consequence</span><small>无足轻重</small></div></div>
+ <p>consequently 因此。A is a consequence of B 可顺读成“A 的出现是 B 造成的”。consequential 可表示影响重大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">diversity<small>n.</small></h4><b>多样性，差异性</b></div><p>一个群体由背景各异的人组成，可以说它具有 diversity。关注成员之间的差异，区别于只计算成员多少。</p>
+ <div class="pairs"><div><span lang="en">cultural diversity</span><small>文化多样性</small></div><div><span lang="en">diversity of opinions</span><small>观点的多样性</small></div><div><span lang="en">species diversity</span><small>物种多样性</small></div></div>
+ <p>diverse 多样的，diversify 使多样化，diversification 多样化，biodiversity 生物多样性。</p></div><div class="wordcard"><div class="row"><h4 lang="en">integrity<small>n.</small></h4><b>完整性，正直，诚信</b></div><p>谈数据时关注内容是否保持完整，谈学术活动时关注诚实和行为准则。</p>
+ <div class="pairs"><div><span lang="en">data integrity</span><small>数据完整性</small></div><div><span lang="en">academic integrity</span><small>学术诚信</small></div><div><span lang="en">structural integrity</span><small>结构完整性</small></div></div>
+ <p>integrate 是整合的动作，integration 是整合的过程，integrity 可指整体保持完好的状态。</p></div><div class="wordcard"><div class="row"><h4 lang="en">perspective<small>n.</small></h4><b>视角，角度，观点</b></div><p>既可以是实际观察物体的位置和角度，也可以是思考问题时采用的立场。看 statue 时先考虑真实的观察视角。</p>
+ <div class="pairs"><div><span lang="en">change the perspective</span><small>改变视角</small></div><div><span lang="en">from a historical perspective</span><small>从历史角度来看</small></div><div><span lang="en">a different perspective</span><small>不同的观点</small></div></div>
+ <p>perspective 是视角。prospective 表示未来可能成为的，如 prospective students 有意申请入学的学生。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>enormous</b><span>极大的</span></div><div><b>entire</b><span>整个的</span></div><div><b>enterprise</b><span>事业，企业</span></div><div><b>be of great importance</b><span>非常重要</span></div><div><b>be of no consequence</b><span>无关紧要</span></div></div>
+ <span class="source">教材印刷页 108 · Task 4.8 第 8 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 9 / 15 题</b><p lang="en" class="question">More programs should check digital signatures to <span class="blank"><span class="sr">空格</span></span> that transferred files and computer code come from a trusted source.</p><label><input type="radio" name="q39"><span class="correct">A. confirm</span></label><label><input type="radio" name="q39"><span class="incorrect">B. coordinate</span></label><label><input type="radio" name="q39"><span class="incorrect">C. revolutionize</span></label><label><input type="radio" name="q39"><span class="incorrect">D. integrate</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>A. confirm</b></div>
+ <div class="cue">顺着 check … to ___ that … 读，先检查，再确认后面的判断是否成立。that 后面是一个完整的陈述。</div>
+ <p class="sentence" lang="en">More programs should check digital signatures to <mark>confirm</mark> that transferred files and computer code come from a trusted source.</p><p class="trans">更多程序应该检查数字签名，以确认传输的文件和计算机代码来自可信来源。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">More programs should check digital signatures</b><p>更多程序应检查数字签名。</p></div><div><b lang="en">to confirm that</b><p>目的是确认下述情况。</p></div><div><b lang="en">transferred files and computer code</b><p>传输的文件和计算机代码……</p></div><div><b lang="en">come from a trusted source.</b><p>来自一个可信的来源。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason yes"><span class="letter">A</span><div><b>confirm</b><small>参考答案</small><p>confirm that 可以直接接待核实的陈述。</p></div></div><div class="reason "><span class="letter">B</span><div><b>coordinate</b><small></small><p>coordinate 表示协调行动，通常接活动、人或工作。</p></div></div><div class="reason "><span class="letter">C</span><div><b>revolutionize</b><small></small><p>revolutionize 指彻底改变某个领域，后面通常接名词。</p></div></div><div class="reason "><span class="letter">D</span><div><b>integrate</b><small></small><p>integrate 强调整合不同的部分，常见结构是 integrate A into B。</p></div></div></div>
+ <div class="extra"><h4>对照第 7 题</h4><p>先找到可能的来源可以说 identify the source。已有一个判断，再去核实，就可以说 confirm that …。signature 是签名，signal 是信号，significant 是重大的。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">confirm<small>v.</small></h4><b>确认，证实</b></div><p>先有一个判断，再用证据核实。confirm that 后面接要核实的完整陈述。</p>
+ <div class="pairs"><div><span lang="en">confirm the results</span><small>证实结果</small></div><div><span lang="en">confirm a hypothesis</span><small>证实假设</small></div><div><span lang="en">confirm a reservation</span><small>确认预订</small></div></div>
+ <p>confirmation 确认。identify 找出对象，verify 核查是否正确，validate 可指验证模型是否适用于预期用途。</p></div><div class="wordcard"><div class="row"><h4 lang="en">coordinate<small>v.</small></h4><b>协调，统筹</b></div><p>让不同的人或行动相互配合。coordinate with 后接合作方，coordinate efforts 强调协调各方努力。</p>
+ <div class="pairs"><div><span lang="en">coordinate activities</span><small>协调活动</small></div><div><span lang="en">coordinate with a team</span><small>与团队协调</small></div><div><span lang="en">coordinate efforts</span><small>统筹各方努力</small></div></div>
+ <p>coordination 协调，coordinator 协调员。coordinates 作名词常指坐标。integrate 强调将各部分整合起来。</p></div><div class="wordcard"><div class="row"><h4 lang="en">revolutionize<small>v.</small></h4><b>彻底改变，使发生变革</b></div><p>强调一种技术带来根本性变化，通常直接接受到改变的领域、做法或行业。</p>
+ <div class="pairs"><div><span lang="en">revolutionize education</span><small>彻底改变教育</small></div><div><span lang="en">revolutionize production</span><small>革新生产方式</small></div><div><span lang="en">revolutionize the way we work</span><small>彻底改变工作方式</small></div></div>
+ <p>revolution 变革、革命，revolutionary 革命性的。improve 只表示改善，语气较弱。</p></div><div class="wordcard"><div class="row"><h4 lang="en">integrate<small>v.</small></h4><b>融入，整合</b></div><p>读 integrate A into B，先抓住被整合的 A，再读它进入的整体 B。被动形式是 A is integrated into B。</p>
+ <div class="pairs"><div><span lang="en">integrate A into B</span><small>将 A 融入 B</small></div><div><span lang="en">integrate A with B</span><small>把 A 与 B 结合</small></div><div><span lang="en">integrated circuits</span><small>集成电路</small></div></div>
+ <p>integration 融合，integrated 综合的、一体化的。integrity 是完整性或正直。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>digital signature</b><span>数字签名</span></div><div><b>transfer</b><span>传输，转移</span></div><div><b>transferred files</b><span>传输的文件</span></div><div><b>computer code</b><span>计算机代码</span></div><div><b>a trusted source</b><span>可信来源</span></div></div>
+ <span class="source">教材印刷页 109 · Task 4.8 第 9 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 10 / 15 题</b><p lang="en" class="question">Mr. Wagener acknowledged that the technology company exemplified the challenge that automakers will have to overcome as they <span class="blank"><span class="sr">空格</span></span> ever more digital technology into their vehicles.</p><label><input type="radio" name="q40"><span class="incorrect">A. confirm</span></label><label><input type="radio" name="q40"><span class="correct">B. integrate</span></label><label><input type="radio" name="q40"><span class="incorrect">C. identify</span></label><label><input type="radio" name="q40"><span class="incorrect">D. highlight</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>B. integrate</b></div>
+ <div class="cue">长句先抓空格后面的 into their vehicles。中间的 ever more digital technology 是被融入的对象。把这两块连起来读，就是 integrate A into B。</div>
+ <p class="sentence" lang="en">Mr. Wagener acknowledged that the technology company exemplified the challenge that automakers will have to overcome as they <mark>integrate</mark> ever more digital technology into their vehicles.</p><p class="trans">瓦格纳先生承认，这家科技公司的情况典型地体现了汽车制造商在把越来越多的数字技术融入汽车时必须克服的挑战。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Mr. Wagener acknowledged that</b><p>瓦格纳先生承认……</p></div><div><b lang="en">the technology company exemplified the challenge</b><p>这家科技公司的情况体现了这样一种挑战。</p></div><div><b lang="en">that automakers will have to overcome</b><p>汽车制造商将不得不克服这一挑战。这里的 that 指前面的 challenge。</p></div><div><b lang="en">as they integrate ever more digital technology into their vehicles.</b><p>在他们把越来越多的数字技术融入汽车的过程中。ever more 表示越来越多的。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>confirm</b><small></small><p>confirm 可以确认某个判断，无法用 into their vehicles 表示技术进入汽车。</p></div></div><div class="reason yes"><span class="letter">B</span><div><b>integrate</b><small>参考答案</small><p>integrate 的宾语是技术，into 后面是容纳技术的汽车。</p></div></div><div class="reason "><span class="letter">C</span><div><b>identify</b><small></small><p>identify 可以识别某种技术，动作没有“融入”的意思。</p></div></div><div class="reason "><span class="letter">D</span><div><b>highlight</b><small></small><p>highlight 强调引起注意。要读“突出说明如何……”可以看第 14 题。</p></div></div></div>
+ <div class="extra"><h4>两个 that 各管哪一部分</h4><p>acknowledged that 后面交代承认的内容。the challenge that … 中的 that 引导定语从句，还原成 automakers will have to overcome the challenge。exemplify 和 example 一起记，意为本身就是一个典型例子。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">integrate<small>v.</small></h4><b>融入，整合</b></div><p>读 integrate A into B，先抓住被整合的 A，再读它进入的整体 B。被动形式是 A is integrated into B。</p>
+ <div class="pairs"><div><span lang="en">integrate A into B</span><small>将 A 融入 B</small></div><div><span lang="en">integrate A with B</span><small>把 A 与 B 结合</small></div><div><span lang="en">integrated circuits</span><small>集成电路</small></div></div>
+ <p>integration 融合，integrated 综合的、一体化的。integrity 是完整性或正直。</p></div><div class="wordcard"><div class="row"><h4 lang="en">confirm<small>v.</small></h4><b>确认，证实</b></div><p>先有一个判断，再用证据核实。confirm that 后面接要核实的完整陈述。</p>
+ <div class="pairs"><div><span lang="en">confirm the results</span><small>证实结果</small></div><div><span lang="en">confirm a hypothesis</span><small>证实假设</small></div><div><span lang="en">confirm a reservation</span><small>确认预订</small></div></div>
+ <p>confirmation 确认。identify 找出对象，verify 核查是否正确，validate 可指验证模型是否适用于预期用途。</p></div><div class="wordcard"><div class="row"><h4 lang="en">identify<small>v.</small></h4><b>识别，找出，确定</b></div><p>identify a person 是辨认某人，identify a cause 是查明原因。后面接 new ways 时可顺读成“找到新的办法”。</p>
+ <div class="pairs"><div><span lang="en">identify problems</span><small>找出问题</small></div><div><span lang="en">identify reaction pathways</span><small>确定反应路径</small></div><div><span lang="en">identify key factors</span><small>找出关键因素</small></div></div>
+ <p>identity 身份、认同，identification 识别、鉴定，identical 完全相同的，identifiable 可以识别的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">highlight<small>v / n.</small></h4><b>强调，突出说明，亮点</b></div><p>像用荧光笔把一段话标出来。后面可接名词，也可接 how 引导的从句，指出读者应当关注的过程。</p>
+ <div class="pairs"><div><span lang="en">highlight the need for</span><small>强调……的必要性</small></div><div><span lang="en">highlight how</span><small>突出说明如何……</small></div><div><span lang="en">research highlights</span><small>研究亮点</small></div></div>
+ <p>illustrate 常借实例来说明，exemplify 指本身就是典型例子，highlight 强调让某一点引人注意。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>acknowledge</b><span>承认，认可，致谢</span></div><div><b>exemplify</b><span>体现，是……的典型例子</span></div><div><b>automaker</b><span>汽车制造商</span></div><div><b>overcome a challenge</b><span>克服挑战</span></div><div><b>ever more</b><span>越来越多的</span></div><div><b>vehicle</b><span>车辆</span></div></div>
+ <span class="source">教材印刷页 109 · Task 4.8 第 10 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 11 / 15 题</b><p lang="en" class="question">The innovative 3D imaging technology provides a totally new <span class="blank"><span class="sr">空格</span></span> experience and holds promise in the enhanced preciseness of surgical operation.</p><label><input type="radio" name="q41"><span class="incorrect">A. academic</span></label><label><input type="radio" name="q41"><span class="incorrect">B. significant</span></label><label><input type="radio" name="q41"><span class="incorrect">C. optimal</span></label><label><input type="radio" name="q41"><span class="correct">D. visual</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>D. visual</b></div>
+ <div class="cue">抓住 3D imaging。三维成像直接改变了观察者看到的画面。totally new 说明体验是全新的，visual 点明体验的类型。</div>
+ <p class="sentence" lang="en">The innovative 3D imaging technology provides a totally new <mark>visual</mark> experience and holds promise in the enhanced preciseness of surgical operation.</p><p class="trans">这种创新的三维成像技术提供了全新的视觉体验，并有望提高手术的精确性。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">The innovative 3D imaging technology</b><p>这种创新的三维成像技术……</p></div><div><b lang="en">provides a totally new visual experience</b><p>提供了全新的视觉体验。</p></div><div><b lang="en">and holds promise in</b><p>并且有望在以下方面发挥作用。</p></div><div><b lang="en">the enhanced preciseness of surgical operation.</b><p>提高手术精确性。英文的名词短语在中文里可转为动词短语。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>academic</b><small></small><p>academic 指学术方面，句中没有学业或研究经历的线索。</p></div></div><div class="reason "><span class="letter">B</span><div><b>significant</b><small></small><p>significant 表示重要，但 3D imaging 提供了更具体的线索。</p></div></div><div class="reason "><span class="letter">C</span><div><b>optimal</b><small></small><p>optimal experience 本身成立，强调体验最佳。题干只说全新，没有提出最优标准。</p></div></div><div class="reason yes"><span class="letter">D</span><div><b>visual</b><small>参考答案</small><p>visual experience 和三维成像相呼应，指眼睛所获得的体验。</p></div></div></div>
+ <div class="extra"><h4>三个形近词放进搭配</h4><p>visual experience 是视觉体验，virtual reality 是虚拟现实，a vital role 是至关重要的作用。另记 hold promise for 表示在某方面有前景。科技论文中常用 improve surgical precision 表达提高手术精度。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">visual<small>adj.</small></h4><b>视觉的，图像的</b></div><p>与眼睛所见、图像呈现有关。3D imaging 指三维成像，直接改变的是人看到的画面。</p>
+ <div class="pairs"><div><span lang="en">visual experience</span><small>视觉体验</small></div><div><span lang="en">visual effects</span><small>视觉效果</small></div><div><span lang="en">visual perception</span><small>视觉感知</small></div></div>
+ <p>vision 视力、愿景，visualize 使形象化，visualization 可视化。virtual 虚拟的，vital 至关重要的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">academic<small>adj.</small></h4><b>学术的，学业的</b></div><p>academic identity 指对自己学术身份的认识。academic performance 谈学习成绩，academic writing 谈学术写作。</p>
+ <div class="pairs"><div><span lang="en">academic research</span><small>学术研究</small></div><div><span lang="en">academic role identity</span><small>学术角色认同</small></div><div><span lang="en">academic integrity</span><small>学术诚信</small></div></div>
+ <p>academic 也可作名词，指高校教师或研究人员。academically 表示在学业或学术上。</p></div><div class="wordcard"><div class="row"><h4 lang="en">significant<small>adj.</small></h4><b>重要的，显著的</b></div><p>描述影响时可以表示重大。只有在统计检验等相应语境中，才把 significant 译为有统计学显著性。</p>
+ <div class="pairs"><div><span lang="en">significant progress</span><small>显著进展</small></div><div><span lang="en">a significant impact</span><small>重大影响</small></div><div><span lang="en">statistically significant</span><small>有统计学显著性</small></div></div>
+ <p>significance 重要性、意义，significantly 显著地，insignificant 微不足道的。be of great significance 表示意义重大。</p></div><div class="wordcard"><div class="row"><h4 lang="en">optimal<small>adj.</small></h4><b>最佳的，最优的</b></div><p>针对某个目标，综合条件后最合适的选择。最优反应温度未必是设备允许的最高温度。</p>
+ <div class="pairs"><div><span lang="en">optimal conditions</span><small>最佳条件</small></div><div><span lang="en">optimal experience</span><small>最佳体验</small></div><div><span lang="en">optimal solution</span><small>最优解</small></div></div>
+ <p>optimum 最佳状态，optimize 优化，optimization 优化，suboptimal 未达最优。maximum 表示最大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">virtual<small>adj.</small></h4><b>虚拟的，线上的，近乎实际的</b></div><p>英 /ˈvɜː.tʃu.əl/，美 /ˈvɝː.tʃu.əl/。重音在第一音节，中间听到 /tʃ/。用 VR 的全称 virtual reality 记忆。描述聚会地点时表示线上；放在 certainty 前则表示近乎。</p>
+ <div class="pairs"><div><span lang="en">virtual gathering place</span><small>线上聚会场所</small></div><div><span lang="en">virtual environment</span><small>虚拟环境</small></div><div><span lang="en">a virtual certainty</span><small>几乎确定的事</small></div></div>
+ <p>virtually 几乎、实际上、通过网络；virtualization 虚拟化。virtually identical 指几乎完全一样。</p></div><div class="wordcard"><div class="row"><h4 lang="en">vital<small>adj.</small></h4><b>至关重要的，维持生命所必需的</b></div><p>英 /ˈvaɪ.təl/，美 /ˈvaɪ.t̬əl/。重音在第一音节，先听 /vaɪ/。与 virtual 拼写相近。在第 5 题中，vital 可以替换 crucial 来修饰 marketing tool。</p>
+ <div class="pairs"><div><span lang="en">vital signs</span><small>生命体征</small></div><div><span lang="en">vital organs</span><small>维持生命的器官</small></div><div><span lang="en">play a vital role in …</span><small>在……中发挥关键作用</small></div></div>
+ <p>vitality 活力；vitally important 极其重要；revitalize 使恢复活力。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>innovative</b><span>创新的</span></div><div><b>3D imaging</b><span>三维成像</span></div><div><b>hold promise</b><span>有前景，有希望</span></div><div><b>enhance</b><span>增强，提高</span></div><div><b>preciseness</b><span>精确性</span></div><div><b>surgical operation</b><span>外科手术</span></div></div>
+ <span class="source">教材印刷页 109 · Task 4.8 第 11 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 12 / 15 题</b><p lang="en" class="question">The relentless pursuit of pieces can interfere with the attainment of a(n) <span class="blank"><span class="sr">空格</span></span> experience for students when performing.</p><label><input type="radio" name="q42"><span class="correct">A. optimal</span></label><label><input type="radio" name="q42"><span class="incorrect">B. significant</span></label><label><input type="radio" name="q42"><span class="incorrect">C. visual</span></label><label><input type="radio" name="q42"><span class="incorrect">D. academic</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>A. optimal</b></div>
+ <div class="cue">先把 interfere with the attainment of 压缩成“妨碍获得”。结合 when performing，这里谈的是学生能否在表演时达到理想的体验状态。</div>
+ <p class="sentence" lang="en">The relentless pursuit of pieces can interfere with the attainment of an <mark>optimal</mark> experience for students when performing.</p><p class="trans">一味追求演奏曲目，可能会妨碍学生在表演中获得最佳体验。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">The relentless pursuit of pieces</b><p>一味地追求曲目。结合 performing，pieces 可理解为表演作品或曲目。</p></div><div><b lang="en">can interfere with</b><p>可能妨碍……</p></div><div><b lang="en">the attainment of an optimal experience</b><p>获得最佳体验。填入 optimal 后冠词读 an。</p></div><div><b lang="en">for students when performing.</b><p>对正在表演的学生而言。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason yes"><span class="letter">A</span><div><b>optimal</b><small>参考答案</small><p>optimal 指在给定条件下最理想的，搭配 attainment 表达达到最佳体验。</p></div></div><div class="reason "><span class="letter">B</span><div><b>significant</b><small></small><p>significant 可以说某段经历意义重大，但这里关注的是能否达到理想的表演状态。</p></div></div><div class="reason "><span class="letter">C</span><div><b>visual</b><small></small><p>visual 强调视觉，题中没有成像或观看的线索。</p></div></div><div class="reason "><span class="letter">D</span><div><b>academic</b><small></small><p>academic 强调学业经历，这里具体谈的是表演当下的体验。</p></div></div></div>
+ <div class="extra"><h4>最优与最大</h4><p>optimal temperature 指最合适的温度，maximum temperature 指最高温度。实际实验中，温度最高时未必效果最好。relentless 既能赞扬不懈努力，也能像这里一样带有过度追求的意味。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">optimal<small>adj.</small></h4><b>最佳的，最优的</b></div><p>针对某个目标，综合条件后最合适的选择。最优反应温度未必是设备允许的最高温度。</p>
+ <div class="pairs"><div><span lang="en">optimal conditions</span><small>最佳条件</small></div><div><span lang="en">optimal experience</span><small>最佳体验</small></div><div><span lang="en">optimal solution</span><small>最优解</small></div></div>
+ <p>optimum 最佳状态，optimize 优化，optimization 优化，suboptimal 未达最优。maximum 表示最大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">significant<small>adj.</small></h4><b>重要的，显著的</b></div><p>描述影响时可以表示重大。只有在统计检验等相应语境中，才把 significant 译为有统计学显著性。</p>
+ <div class="pairs"><div><span lang="en">significant progress</span><small>显著进展</small></div><div><span lang="en">a significant impact</span><small>重大影响</small></div><div><span lang="en">statistically significant</span><small>有统计学显著性</small></div></div>
+ <p>significance 重要性、意义，significantly 显著地，insignificant 微不足道的。be of great significance 表示意义重大。</p></div><div class="wordcard"><div class="row"><h4 lang="en">visual<small>adj.</small></h4><b>视觉的，图像的</b></div><p>与眼睛所见、图像呈现有关。3D imaging 指三维成像，直接改变的是人看到的画面。</p>
+ <div class="pairs"><div><span lang="en">visual experience</span><small>视觉体验</small></div><div><span lang="en">visual effects</span><small>视觉效果</small></div><div><span lang="en">visual perception</span><small>视觉感知</small></div></div>
+ <p>vision 视力、愿景，visualize 使形象化，visualization 可视化。virtual 虚拟的，vital 至关重要的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">academic<small>adj.</small></h4><b>学术的，学业的</b></div><p>academic identity 指对自己学术身份的认识。academic performance 谈学习成绩，academic writing 谈学术写作。</p>
+ <div class="pairs"><div><span lang="en">academic research</span><small>学术研究</small></div><div><span lang="en">academic role identity</span><small>学术角色认同</small></div><div><span lang="en">academic integrity</span><small>学术诚信</small></div></div>
+ <p>academic 也可作名词，指高校教师或研究人员。academically 表示在学业或学术上。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>relentless</b><span>持续不懈的</span></div><div><b>pursue</b><span>追求</span></div><div><b>the pursuit of</b><span>对……的追求</span></div><div><b>interfere with</b><span>妨碍，干扰</span></div><div><b>attainment</b><span>获得，达到</span></div><div><b>perform</b><span>表演</span></div></div>
+ <span class="source">教材印刷页 109 · Task 4.8 第 12 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 13 / 15 题</b><p lang="en" class="question">The winners illustrate the <span class="blank"><span class="sr">空格</span></span> of the digital preservation community, including students, educators, media professionals, and state partners.</p><label><input type="radio" name="q43"><span class="incorrect">A. integrity</span></label><label><input type="radio" name="q43"><span class="correct">B. diversity</span></label><label><input type="radio" name="q43"><span class="incorrect">C. consequence</span></label><label><input type="radio" name="q43"><span class="incorrect">D. component</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>B. diversity</b></div>
+ <div class="cue">读到 including 就看后面的名单。学生、教师、媒体人士和政府伙伴背景各异，他们共同体现了群体的多样性。</div>
+ <p class="sentence" lang="en">The winners illustrate the <mark>diversity</mark> of the digital preservation community, including students, educators, media professionals, and state partners.</p><p class="trans">这些获奖者体现了数字保存领域参与者的多样性，其中包括学生、教育工作者、媒体专业人士和政府合作伙伴。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">The winners illustrate the diversity</b><p>获奖者体现了多样性。illustrate 可以通过具体实例说明某个特点。</p></div><div><b lang="en">of the digital preservation community,</b><p>这种多样性属于数字保存领域的群体。</p></div><div><b lang="en">including students, educators,</b><p>其中包括学生、教育工作者……</p></div><div><b lang="en">media professionals, and state partners.</b><p>媒体专业人士和政府合作伙伴。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>integrity</b><small></small><p>integrity 指完整性或诚信，人员类别多不能证明这一点。</p></div></div><div class="reason yes"><span class="letter">B</span><div><b>diversity</b><small>参考答案</small><p>diversity 概括后面列举的不同身份和职业。</p></div></div><div class="reason "><span class="letter">C</span><div><b>consequence</b><small></small><p>consequence 表结果或重要性，后面没有在列举影响。</p></div></div><div class="reason "><span class="letter">D</span><div><b>component</b><small></small><p>这些人的确都是群体成员，但 the component 只指某个组成部分，无法概括整份名单体现的特征。</p></div></div></div>
+ <div class="extra"><h4>component 和 diversity 怎么分</h4><p>问“由哪些部分构成”可以说 the components of a system。问“不同部分体现了什么特征”，背景差异突出时用 diversity。第 6 题 a key component of 说的正是一项具体构成。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">diversity<small>n.</small></h4><b>多样性，差异性</b></div><p>一个群体由背景各异的人组成，可以说它具有 diversity。关注成员之间的差异，区别于只计算成员多少。</p>
+ <div class="pairs"><div><span lang="en">cultural diversity</span><small>文化多样性</small></div><div><span lang="en">diversity of opinions</span><small>观点的多样性</small></div><div><span lang="en">species diversity</span><small>物种多样性</small></div></div>
+ <p>diverse 多样的，diversify 使多样化，diversification 多样化，biodiversity 生物多样性。</p></div><div class="wordcard"><div class="row"><h4 lang="en">integrity<small>n.</small></h4><b>完整性，正直，诚信</b></div><p>谈数据时关注内容是否保持完整，谈学术活动时关注诚实和行为准则。</p>
+ <div class="pairs"><div><span lang="en">data integrity</span><small>数据完整性</small></div><div><span lang="en">academic integrity</span><small>学术诚信</small></div><div><span lang="en">structural integrity</span><small>结构完整性</small></div></div>
+ <p>integrate 是整合的动作，integration 是整合的过程，integrity 可指整体保持完好的状态。</p></div><div class="wordcard"><div class="row"><h4 lang="en">consequence<small>n.</small></h4><b>结果，后果，重要性</b></div><p>表示一件事造成的结果时可数。be of consequence 中表示重要性，通常不可数。遇到 of 先看完整结构。</p>
+ <div class="pairs"><div><span lang="en">as a consequence of</span><small>由于……</small></div><div><span lang="en">unintended consequences</span><small>意外后果</small></div><div><span lang="en">be of little consequence</span><small>无足轻重</small></div></div>
+ <p>consequently 因此。A is a consequence of B 可顺读成“A 的出现是 B 造成的”。consequential 可表示影响重大的。</p></div><div class="wordcard"><div class="row"><h4 lang="en">component<small>n.</small></h4><b>组成部分，零部件，组分</b></div><p>把一个整体拆开来看，每个构成部分都可称为 component。谈混合物时可译为“组分”。</p>
+ <div class="pairs"><div><span lang="en">a key component of</span><small>……的关键组成部分</small></div><div><span lang="en">electronic components</span><small>电子元件</small></div><div><span lang="en">components of a mixture</span><small>混合物的各组分</small></div></div>
+ <p>component 是构件，complement 是补充或补足，compliment 是赞美。complement each other 指相互补充。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>illustrate</b><span>说明，体现</span></div><div><b>digital preservation</b><span>数字保存</span></div><div><b>community</b><span>群体，社群</span></div><div><b>educator</b><span>教育工作者</span></div><div><b>media professional</b><span>媒体专业人士</span></div><div><b>state partner</b><span>政府合作伙伴</span></div></div>
+ <span class="source">教材印刷页 109 · Task 4.8 第 13 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 14 / 15 题</b><p lang="en" class="question">To <span class="blank"><span class="sr">空格</span></span> how designed environments foster motivation and digital literacy, we focus specifically on two project-based DIY sites, Figment.com and Scratch.mit.edu.</p><label><input type="radio" name="q44"><span class="incorrect">A. coordinate</span></label><label><input type="radio" name="q44"><span class="incorrect">B. confirm</span></label><label><input type="radio" name="q44"><span class="correct">C. highlight</span></label><label><input type="radio" name="q44"><span class="incorrect">D. integrate</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>C. highlight</b></div>
+ <div class="cue">前半句给出目的，后半句选出两个具体网站来说明问题。highlight how … 可顺读为“突出说明……是如何……的”。</div>
+ <p class="sentence" lang="en">To <mark>highlight</mark> how designed environments foster motivation and digital literacy, we focus specifically on two project-based DIY sites, Figment.com and Scratch.mit.edu.</p><p class="trans">为突出说明经过设计的环境如何激发动力、培养数字素养，我们重点关注两个以项目为基础的 DIY 网站，即 Figment.com 和 Scratch.mit.edu。</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">To highlight how designed environments</b><p>为了突出说明经过设计的环境如何……</p></div><div><b lang="en">foster motivation and digital literacy,</b><p>激发动力并培养数字素养。一个 foster 在中文里按两个宾语分别处理。</p></div><div><b lang="en">we focus specifically on</b><p>我们特别关注……</p></div><div><b lang="en">two project-based DIY sites, Figment.com and Scratch.mit.edu.</b><p>两个以项目为基础的 DIY 网站，后面的名称是对 sites 的补充说明。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason "><span class="letter">A</span><div><b>coordinate</b><small></small><p>coordinate 通常表示协调人员或行动，此处是在说明一个过程。</p></div></div><div class="reason "><span class="letter">B</span><div><b>confirm</b><small></small><p>confirm how 在语法上可行，但更强调核实过程。本句用两个网站作案例，突出说明更贴切。</p></div></div><div class="reason yes"><span class="letter">C</span><div><b>highlight</b><small>参考答案</small><p>highlight how 把要说明的过程放在读者面前，与 focus specifically on 呼应。</p></div></div><div class="reason "><span class="letter">D</span><div><b>integrate</b><small></small><p>integrate 表示把不同部分结合成整体，本句没有说明把什么整合到哪里。</p></div></div></div>
+ <div class="extra"><h4>foster 和 literacy</h4><p>foster creativity 可译成培养创造力，foster cooperation 译成促进合作。literacy 从读写能力引申为某方面的素养。literature 是文学或文献，literary 表示文学的，literal 表示字面上的。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">highlight<small>v / n.</small></h4><b>强调，突出说明，亮点</b></div><p>像用荧光笔把一段话标出来。后面可接名词，也可接 how 引导的从句，指出读者应当关注的过程。</p>
+ <div class="pairs"><div><span lang="en">highlight the need for</span><small>强调……的必要性</small></div><div><span lang="en">highlight how</span><small>突出说明如何……</small></div><div><span lang="en">research highlights</span><small>研究亮点</small></div></div>
+ <p>illustrate 常借实例来说明，exemplify 指本身就是典型例子，highlight 强调让某一点引人注意。</p></div><div class="wordcard"><div class="row"><h4 lang="en">coordinate<small>v.</small></h4><b>协调，统筹</b></div><p>让不同的人或行动相互配合。coordinate with 后接合作方，coordinate efforts 强调协调各方努力。</p>
+ <div class="pairs"><div><span lang="en">coordinate activities</span><small>协调活动</small></div><div><span lang="en">coordinate with a team</span><small>与团队协调</small></div><div><span lang="en">coordinate efforts</span><small>统筹各方努力</small></div></div>
+ <p>coordination 协调，coordinator 协调员。coordinates 作名词常指坐标。integrate 强调将各部分整合起来。</p></div><div class="wordcard"><div class="row"><h4 lang="en">confirm<small>v.</small></h4><b>确认，证实</b></div><p>先有一个判断，再用证据核实。confirm that 后面接要核实的完整陈述。</p>
+ <div class="pairs"><div><span lang="en">confirm the results</span><small>证实结果</small></div><div><span lang="en">confirm a hypothesis</span><small>证实假设</small></div><div><span lang="en">confirm a reservation</span><small>确认预订</small></div></div>
+ <p>confirmation 确认。identify 找出对象，verify 核查是否正确，validate 可指验证模型是否适用于预期用途。</p></div><div class="wordcard"><div class="row"><h4 lang="en">integrate<small>v.</small></h4><b>融入，整合</b></div><p>读 integrate A into B，先抓住被整合的 A，再读它进入的整体 B。被动形式是 A is integrated into B。</p>
+ <div class="pairs"><div><span lang="en">integrate A into B</span><small>将 A 融入 B</small></div><div><span lang="en">integrate A with B</span><small>把 A 与 B 结合</small></div><div><span lang="en">integrated circuits</span><small>集成电路</small></div></div>
+ <p>integration 融合，integrated 综合的、一体化的。integrity 是完整性或正直。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>designed environment</b><span>经过设计的环境</span></div><div><b>foster</b><span>促进，培养</span></div><div><b>motivation</b><span>动力，动机</span></div><div><b>digital literacy</b><span>数字素养</span></div><div><b>focus on</b><span>重点关注</span></div><div><b>project-based</b><span>以项目为基础的</span></div></div>
+ <span class="source">教材印刷页 109 · Task 4.8 第 14 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article><article><b>Task 4.8　·　第 15 / 15 题</b><p lang="en" class="question">Under what <span class="blank"><span class="sr">空格</span></span> is a digital marketing agency considered better?</p><label><input type="radio" name="q45"><span class="correct">A. circumstances</span></label><label><input type="radio" name="q45"><span class="incorrect">B. perspectives</span></label><label><input type="radio" name="q45"><span class="incorrect">C. theories</span></label><label><input type="radio" name="q45"><span class="incorrect">D. components</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>A. circumstances</b></div>
+ <div class="cue">开头的 Under what 已经给出了搭配线索。把问句换成陈述句，可以说 under these circumstances，即“在这些情况下”。</div>
+ <p class="sentence" lang="en">Under what <mark>circumstances</mark> is a digital marketing agency considered better?</p><p class="trans">在什么情况下，一家数字营销机构会被认为更优秀？</p>
+ <h3>顺着英文读</h3>
+ <div class="breakdown"><div><b lang="en">Under what circumstances</b><p>在什么情况下？问的是影响判断的外部条件。</p></div><div><b lang="en">is a digital marketing agency</b><p>一家数字营销机构……疑问句把 is 提到了主语前。</p></div><div><b lang="en">considered better?</b><p>会被认为更好？be considered 后可直接跟形容词。</p></div></div>
+ <h3>四个选项怎么区分</h3>
+ <div class="reasons"><div class="reason yes"><span class="letter">A</span><div><b>circumstances</b><small>参考答案</small><p>under what circumstances 是询问情况或条件的常见表达，通常使用复数。</p></div></div><div class="reason "><span class="letter">B</span><div><b>perspectives</b><small></small><p>询问从哪个角度看，通常说 from what perspective。</p></div></div><div class="reason "><span class="letter">C</span><div><b>theories</b><small></small><p>theories 是学说，句中问的是判断机构优劣的具体情况。</p></div></div><div class="reason "><span class="letter">D</span><div><b>components</b><small></small><p>components 是组成部分，无法与 under what 组成所需的条件表达。</p></div></div></div>
+ <div class="extra"><h4>三个容易都译成“情况”的词</h4><p>circumstances 侧重外在背景，conditions 可指具体条件，如 reaction conditions。situation 是整体局面，如 the current situation。把第 2 题的 creative endeavours 和这里的 under what circumstances 一起对照。</p></div>
+ <h3>重点词与易混词</h3><div class="wordcard"><div class="row"><h4 lang="en">circumstance<small>n.</small></h4><b>情况，条件，境遇</b></div><p>谈影响判断的外在条件，常用复数 circumstances。具体实验条件常说 reaction conditions，整体局面常用 situation。</p>
+ <div class="pairs"><div><span lang="en">under what circumstances</span><small>在什么情况下</small></div><div><span lang="en">under normal circumstances</span><small>在正常情况下</small></div><div><span lang="en">under no circumstances</span><small>在任何情况下都不能</small></div></div>
+ <p>under no circumstances 放句首，主句通常部分倒装。circumstantial evidence 指间接证据。</p></div><div class="wordcard"><div class="row"><h4 lang="en">perspective<small>n.</small></h4><b>视角，角度，观点</b></div><p>既可以是实际观察物体的位置和角度，也可以是思考问题时采用的立场。看 statue 时先考虑真实的观察视角。</p>
+ <div class="pairs"><div><span lang="en">change the perspective</span><small>改变视角</small></div><div><span lang="en">from a historical perspective</span><small>从历史角度来看</small></div><div><span lang="en">a different perspective</span><small>不同的观点</small></div></div>
+ <p>perspective 是视角。prospective 表示未来可能成为的，如 prospective students 有意申请入学的学生。</p></div><div class="wordcard"><div class="row"><h4 lang="en">theory<small>n.</small></h4><b>理论，学说</b></div><p>用来解释一类现象或关系的体系。数据可以支持某个理论，也可能与理论预测不一致。</p>
+ <div class="pairs"><div><span lang="en">identity theory</span><small>身份认同理论</small></div><div><span lang="en">support a theory</span><small>支持一种理论</small></div><div><span lang="en">in theory</span><small>在理论上</small></div></div>
+ <p>theoretical 理论的，theoretically 理论上。hypothesis 常指一条待检验的具体假设。</p></div><div class="wordcard"><div class="row"><h4 lang="en">component<small>n.</small></h4><b>组成部分，零部件，组分</b></div><p>把一个整体拆开来看，每个构成部分都可称为 component。谈混合物时可译为“组分”。</p>
+ <div class="pairs"><div><span lang="en">a key component of</span><small>……的关键组成部分</small></div><div><span lang="en">electronic components</span><small>电子元件</small></div><div><span lang="en">components of a mixture</span><small>混合物的各组分</small></div></div>
+ <p>component 是构件，complement 是补充或补足，compliment 是赞美。complement each other 指相互补充。</p></div>
+ <h3>题干词汇与搭配</h3><div class="terms"><div><b>under what circumstances</b><span>在什么情况下</span></div><div><b>digital marketing</b><span>数字营销</span></div><div><b>agency</b><span>机构，代理公司</span></div><div><b>be considered</b><span>被认为</span></div><div><b>better</b><span>更好，更出色</span></div></div>
+ <span class="source">教材印刷页 109 · Task 4.8 第 15 题 · 选项与解析为复习整理</span></details><a href="#basic">回到顶部 ↑</a></article></main>
 </body>
 </html>

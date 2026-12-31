@@ -2,7 +2,7 @@
 
 **[打开答题网页](https://hyhml.github.io/graduate-english/)**
 
-免登录练习。当前包含 Unit 1 和 Unit 2 共 30 道词汇题，支持逐题解析、词表、混练、错题重练和收藏。
+免登录练习。当前包含 Unit 1、Unit 2 和 [Unit 4](https://hyhml.github.io/graduate-english/?unit=4) 共 45 道词汇题，支持逐题解析、词表、混练、错题重练和收藏。
 
 ## 第一次使用
 
