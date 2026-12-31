@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="graduate-english-page" content="1">
+<meta name="theme-color" content="#155d4c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="研究生英语词汇复习，30 道题配逐句解析、易混词辨析和错题重练。">
@@ -247,6 +249,13 @@ input[type=search],#backup{font-size:16px}
 #saveHint{border-bottom:1px dotted currentColor}
 .localNote{display:flex;gap:10px;padding:13px 14px;border-radius:12px;color:var(--green);background:var(--soft);margin-bottom:14px;font-size:14px}
 .localNote svg{margin-top:3px}.localNote p{margin-top:3px;color:var(--ink)}
+.offline-note{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);padding:12px 0 0;flex-wrap:wrap}
+.offline-note[hidden]{display:none}
+.offline-note i{width:8px;height:8px;border-radius:50%;background:#a0aba3}
+.offline-note[data-state=ready] i{background:#298164}
+.offline-note[data-state=offline] i{background:#bc8035}
+.offline-note button{min-height:39px;color:var(--green);font-weight:600;padding:0 6px}
+.offline-note+footer{margin-top:6px}
 </style>
 </head>
 <body>
@@ -300,6 +309,10 @@ input[type=search],#backup{font-size:16px}
     <div id="temple" aria-hidden="true"></div>
   </section>
   <div id="board"></div>
+  <div id="offlineNote" class="offline-note" hidden>
+    <i aria-hidden="true"></i><span id="cacheStatus" role="status"></span>
+    <button type="button" data-do="cacheInfo">离线与更新</button>
+  </div>
   <footer><span>《研究生学术英语综合教程》 · Unit 1 & 2</span><button data-do="export">备份与导入</button><button data-do="info" id="info">练习说明</button></footer>
 </main>
 <dialog id="popup" aria-labelledby="popTitle"></dialog>
@@ -1279,6 +1292,44 @@ function verifyProgress(){
  },{once:true});
 }
 
+// Only the hosted page needs a service worker. A downloaded HTML file works by itself.
+const offlineNote=$('#offlineNote');
+let offlineReady=false;
+function cacheLabel(){
+ const connected=navigator.onLine;
+ offlineNote.dataset.state=!connected?'offline':offlineReady?'ready':'unsupported';
+ $('#cacheStatus').textContent=!connected?(offlineReady?'当前离线 · 可继续练习':'当前离线 · 请保留本页'):
+  offlineReady?'已缓存 · 可离线打开':'离线缓存暂不可用';
+}
+async function prepareOffline(){
+ if(location.protocol==='file:')return;
+ offlineNote.hidden=false;
+ $('#cacheStatus').textContent='正在准备离线练习…';
+ if(!('serviceWorker' in navigator)||!window.isSecureContext){cacheLabel();return}
+ try{
+  const url=new URL('./',location.href);
+  const existing=await navigator.serviceWorker.getRegistration(url.href);
+  const cached=async()=>!!(await caches.match(url.href,{cacheName:'graduate-english:page:v1'}));
+  if(existing?.active&&existing.scope===url.href&&await cached()){
+   offlineReady=true;
+   cacheLabel();
+   if(!navigator.onLine)return;
+  }
+  const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  if(reg.scope!==url.href)throw Error('scope');
+  if(!reg.active){
+   await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,10000))]);
+  }
+  offlineReady=await cached();
+ }catch{/* Some in-app browsers only support the online version. */}
+ cacheLabel();
+}
+function cacheInfo(){
+ const status=offlineReady?'本浏览器已保存完整题库。下次断网时，用同一浏览器打开收藏的网址即可练习。':'当前尚未确认离线副本。请联网后在系统浏览器中重新打开，等到页底显示「已缓存」。';
+ show('离线练习与更新','<p class="info">'+status+'</p><h3>获取新题</h3><p class="info">联网打开或刷新时会优先加载新版。如果网络较慢，会先显示已有版本。正在答题时不会自动刷新。</p><h3>保留进度</h3><p class="info">题库和答题记录分开保存。浏览器清理网站数据可能会删除两者。换设备或从旧网址迁移时，在原页面复制进度码，再到这里导入。</p>',action('export','备份与导入','outline')+action('refreshPage','刷新网页','primary',storage&&navigator.onLine?'':'disabled'),true);
+}
+window.addEventListener('online',prepareOffline);
+window.addEventListener('offline',cacheLabel);
 function info(){
  show('练习说明',`<h3>两个单元，三种练习范围</h3><p class="info">《研究生学术英语综合教程》Task 1.8 在印刷页 24–26（PDF 第 37–39 页），Task 2.8 在印刷页 49–51（PDF 第 62–64 页）。每单元 15 题、20 个备选词。混练包含 30 题，词表合并重复的 define 和 perspective 后共 38 词。另有 3 个易混词。</p>
  <h3>答题卡与进度</h3><p class="info">单元与混练分别保留进度，收藏和错题按原题共享。混练答题卡里的 2·05 表示第二单元第 5 题。</p>
@@ -1304,7 +1355,9 @@ document.addEventListener('click',e=>{
   case 'analysis':analysis(current(),true);break;
   case 'read':analysis(byId(+d.id),false,d.word);break;
   case 'summary':summary();break;
-  case 'export':progressPanel();break;case 'import':progressPanel(true);break;case 'copy':copyProgress();break;case 'verify':verifyProgress();break;case 'info':info();break;
+  case 'export':progressPanel();break;case 'import':progressPanel(true);break;case 'copy':copyProgress();break;case 'verify':verifyProgress();break;case 'cacheInfo':cacheInfo();break;
+  case 'refreshPage':if(storage&&navigator.onLine)location.reload();break;
+  case 'info':info();break;
   case 'setup':setup();break;
   case 'start':start(d.mode);break;
   case 'begin':begin(d.mode);break;
@@ -1331,6 +1384,7 @@ render();
 if(typeof dlg.showModal==="function"){
  document.documentElement.classList.add("ready");
  document.getElementById("interactive").hidden=false;
+ prepareOffline();
 }
 </script>
 <main id="basic"><div class="intro"><strong>研英词汇 · 简易版</strong><h2>Unit 1 &amp; 2</h2><p>共 30 题。点选答案后，展开「查看解析」核对。简易版不保存进度。如无法点选，请把文件下载到本机，用支持网页脚本的浏览器打开。</p><a href="#unit1">Unit 1</a><a href="#unit2">Unit 2</a></div><h2 id="unit1">Unit 1 · Classical Wisdom</h2><article><b>Task 1.8　·　第 1 / 15 题</b><p lang="en" class="question">By utilizing our new algorithm, image analysis and recognition applications using the higher orders of moments <span class="blank"><span class="sr">空格</span></span> in a rectangular region in the range of milliseconds will be possible.</p><label><input type="radio" name="q1"><span class="incorrect">A. promoted</span></label><label><input type="radio" name="q1"><span class="incorrect">B. reinforced</span></label><label><input type="radio" name="q1"><span class="correct">C. defined</span></label><label><input type="radio" name="q1"><span class="incorrect">D. comprised</span></label><details><summary>查看解析与词汇</summary><div class="resultline"><span class="subtle">参考答案</span><b>C. defined</b></div>
