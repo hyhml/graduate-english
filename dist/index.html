@@ -243,6 +243,10 @@ input[type=search],#backup{font-size:16px}
 #basic h3{margin:22px 0 10px}
 
 
+.save{width:100%;flex-wrap:wrap;gap:5px;line-height:1.6}
+#saveHint{border-bottom:1px dotted currentColor}
+.localNote{display:flex;gap:10px;padding:13px 14px;border-radius:12px;color:var(--green);background:var(--soft);margin-bottom:14px;font-size:14px}
+.localNote svg{margin-top:3px}.localNote p{margin-top:3px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -915,6 +919,26 @@ const tabs=[['quiz','pen','答题练习'],['words','book','单元词表'],['wron
 const dlg=$('#popup');
 let tab='quiz',storage=true,lastFocus=null;
 const key='yan-ying.share.units1-2.v1';
+// A display hint only. Never use device type as a storage key or user identifier.
+function deviceHint(nav){
+ const ua=nav.userAgent||'';
+ if(/iPad|Tablet|PlayBook|Silk\//i.test(ua)||(/Macintosh/i.test(ua)&&nav.maxTouchPoints>1))return '平板';
+ if(/iPhone|iPod|Windows Phone|Mobile/i.test(ua)||nav.userAgentData?.mobile)return '手机';
+ if(/Android/i.test(ua))return '平板';
+ if(/Windows|Macintosh|X11|CrOS|Linux/i.test(ua))return '电脑';
+ return '设备';
+}
+const device=deviceHint(navigator);
+const inWechat=/MicroMessenger/i.test(navigator.userAgent);
+const touchUI=matchMedia('(pointer: coarse)').matches;
+function storageHint(){
+ return storage?'本机自动保存 · '+device:'无法保存 · 请备份';
+}
+function storageNote(){
+ const where=inWechat?'微信内置浏览器':location.protocol==='file:'?'离线文件':'当前浏览器';
+ const detail=storage?'进度只存在此浏览器。清除网站数据前请备份。':'浏览器无法保存进度。离开前请复制进度码。';
+ return '<div class="localNote">'+icon('save',18)+'<div><strong>'+device+' · '+where+'</strong><p>'+detail+'</p></div></div>';
+}
 function validRound(round,allowed){
  const order=round?.order;
  return Array.isArray(order)&&order.length>0&&new Set(order).size===order.length&&Number.isInteger(round.pos)&&order[round.pos]&&
@@ -937,9 +961,16 @@ function loadState(){
  return {unit:[1,2,3].includes(data.unit)?data.unit:1,rounds,marked,missed};
 }
 const state=loadState();
+try{
+ const probe=key+'.probe';
+ localStorage.setItem(probe,'1');
+ localStorage.removeItem(probe);
+}catch{storage=false}
 let r,ids,words;
 function save(){
  try{localStorage.setItem(key,JSON.stringify(state));storage=true}catch(e){storage=false}
+ const hint=$('#saveHint');
+ if(hint)hint.textContent=storageHint();
 }
 function selectUnit(n){
  state.unit=n;
@@ -1007,7 +1038,7 @@ function quiz(){
  <p class="question" lang="en">${answered?answerText(q):prompt(q)}</p>
  <div class="options">${opts}</div>
  <div class="footbar">${action('prev',icon('left',16)+'上一题','outline',r.pos===0?'disabled':'')}
- ${answered?action('analysis',icon('book',16)+'查看解析','textbtn'):'<span class="tip">'+icon('keyboard',17)+'按 A – D 选择答案</span>'}
+ ${answered?action('analysis',icon('book',16)+'查看解析','textbtn'):'<span class="tip">'+(touchUI?'点选答案查看解析':icon('keyboard',17)+'按 A – D 选择答案')+'</span>'}
  ${stepButton()}</div></article>
  <aside><div class="panel side">
  <div class="row"><h2>答题卡</h2><span class="nums">${count} <i>/ ${n} 已答</i></span></div>
@@ -1015,7 +1046,7 @@ function quiz(){
  <div class="tiles">${tiles}</div>
  <div class="legend"><span><i class="dot"></i>答对 ${hit}</span><span><i class="dot lost"></i>答错 ${miss}</span><span><i class="dot waiting"></i>未答 ${n-count}</span></div>
  <div class="sidebottom"><div><div class="subtle">本轮正确率</div><strong>${rate}</strong></div>${action('summary',icon('chart',16)+'本轮统计','outline')}</div>
- </div><div class="save">${icon('save',15)}${modes[r.mode]} · ${storage?'进度自动保存在本机':'当前浏览器无法保存进度'}</div></aside></div>`;
+ </div><button class="save" data-do="export" aria-label="查看本机保存状态，备份与导入">${icon('save',15)}${modes[r.mode]} · <span id="saveHint">${storageHint()}</span></button></aside></div>`;
 }
 function render(){
  $('#tabs').innerHTML=tabs.map(([name,k,label])=>action('tab',icon(k,17)+label,'',`data-tab="${name}" ${tab===name?'aria-current="page"':''}`)).join('');
@@ -1223,8 +1254,8 @@ function readCode(str){
  return out;
 }
 function progressPanel(importing=false){
- const note=importing?'粘贴之前保存的进度码。核对后再确认是否替换这台设备上的答题记录。':'进度码包含两个单元和混练的作答、错题与收藏。请复制到自己的备忘录，换设备后在「导入进度」里粘贴。请勿把进度码发到群里。';
- show(importing?'导入进度':'备份进度','<p class="info">'+note+'</p><textarea id="backup" rows="5" aria-label="个人进度码" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="600" '+(importing?'placeholder="YY12-…"':'readonly')+'></textarea><p role="status" id="backupNote"></p>',
+ const note=importing?'粘贴之前保存的进度码。核对后再确认是否替换这台设备上的答题记录。':'进度码包含作答、错题和收藏。请复制到自己的备忘录，换设备或从微信切到浏览器后，在「导入进度」里粘贴。请勿发到群里。';
+ show(importing?'导入进度':'备份进度',storageNote()+'<p class="info">'+note+'</p><textarea id="backup" rows="5" aria-label="个人进度码" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="600" '+(importing?'placeholder="YY12-…"':'readonly')+'></textarea><p role="status" id="backupNote"></p>',
  importing?action('export','返回','outline')+action('verify','核对进度','primary'):action('import','导入进度','outline')+action('copy','复制进度码','primary'),true);
  if(!importing)$('#backup').value=progressCode();
 }
@@ -1253,7 +1284,7 @@ function info(){
  <h3>答题卡与进度</h3><p class="info">单元与混练分别保留进度，收藏和错题按原题共享。混练答题卡里的 2·05 表示第二单元第 5 题。</p>
  <h3>选项与讲解</h3><p class="info">原练习为选词填空，单选选项、参考答案和解析依据课本整理，未与教师版答案核对。第一单元第 12 题在原填空中也可用 insight。第二单元第 5 题按教材保留原文，解析另附规范表达。第 8 题的插入语用加长破折号标示。易混词读音参考剑桥词典。</p>
  <h3>练习与复习</h3><p class="info">按 A–D 或点选即可查看解析。按 Esc 关闭弹窗，左右方向键换题。每题只记录本轮的第一次选择，再点选项可以重看解析。新一轮会替换本轮进度，答错的题保留到下一次答对为止。</p>
- <h3>离线保存</h3><p class="info">进度、收藏和错题仅存于当前浏览器。换文件位置、换浏览器或清理本地数据可能导致记录不可用。换设备前，可在页底「备份与导入」复制自己的进度码。转发链接或原文件不会带上答题记录。</p>`,action('close','知道了','primary'),true);
+ <h3>离线保存</h3><p class="info">无需登录。练习页只在本机判断设备类型，用于显示提示。答题、收藏和错题保存在当前浏览器，不会上传。同一浏览器中的同一网页共用一份记录。微信、其他浏览器和离线文件的记录可能不同。清除网站数据或移动文件可能导致记录丢失。换设备前，可在页底「备份与导入」复制自己的进度码。转发链接或原文件不会带上答题记录。</p>`,action('close','知道了','primary'),true);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
