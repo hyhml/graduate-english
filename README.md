@@ -2,15 +2,15 @@
 
 **[打开答题网页](https://hyhml.github.io/graduate-english/)**
 
-免登录练习。第 1、2、4、6、9 单元各有 20 个备选词、15 道题，合计 75 题。可单独学习或五单元混练。
+免登录练习。第 1、2、4、6、9 单元各有 20 个备选词，第 10 单元有 15 个。每单元 15 题，合计 90 题。可单独学习或六单元混练。
 
 ## 三个学习板块
 
-- [学前预习](https://hyhml.github.io/graduate-english/?unit=9&view=pre)按语义分组，点词卡看音标、英文释义、用法和易混点。
-- [答题练习](https://hyhml.github.io/graduate-english/?unit=9&view=quiz)选完即看解析。顶部可在答案、顺读、句法、选项、词汇和搭配之间切换。
-- [学后总结](https://hyhml.github.io/graduate-english/?unit=9&view=review)可隐藏中文自测，查词组、固定搭配、易混词、句法与学术改写。点题号不会改变作答记录。个人复习显示本轮统计和最近错选。
+- [学前预习](https://hyhml.github.io/graduate-english/?unit=10&view=pre)按语义分组，点词卡看音标、英文释义、用法和易混点。
+- [答题练习](https://hyhml.github.io/graduate-english/?unit=10&view=quiz)选完即看解析。顶部可在答案、顺读、句法、选项、词汇和搭配之间切换。
+- [学后总结](https://hyhml.github.io/graduate-english/?unit=10&view=review)可隐藏中文自测，查词组、固定搭配、易混词、句法与学术改写。点题号不会改变作答记录。个人复习显示本轮统计和最近错选。
 
-链接中的单元号可换为 1、2、4、6 或 9。三个板块均可直接进入。教材为选词填空，单选选项、参考答案和讲解为复习整理，未与教师版答案核对。
+链接中的单元号可换为 1、2、4、6、9 或 10。三个板块均可直接进入。教材为选词填空，单选选项、参考答案和讲解为复习整理，未与教师版答案核对。
 
 ## 第一次使用
 
