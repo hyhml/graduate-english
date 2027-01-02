@@ -4,6 +4,23 @@
 
 免登录练习。第 1、2、4、6、9 单元各有 20 个备选词，第 10 单元有 15 个。每单元 15 题，合计 90 题。可单独学习或六单元混练。
 
+## 综合复习
+
+打开[六单元综合复习](https://hyhml.github.io/graduate-english/?unit=3&view=quiz)，可继续上一次混练。首次练习默认打乱题目和选项。已有一轮练习时，查阅资料不改变本轮进度。
+
+| 入口 | 内容 |
+|---|---|
+| [词汇精讲](https://hyhml.github.io/graduate-english/?view=lex) | 458 条，包括 98 个教材核心词、题干及选项补充和易混词。重复出现的词保留各题用法。 |
+| [词组搭配](https://hyhml.github.io/graduate-english/?view=phrases) | 659 条，含重点搭配、名词组合、词卡例子和拓展句型。 |
+| [句法精讲](https://hyhml.github.io/graduate-english/?view=grammar) | 90 道题按结构分类，可以对照主干、分块顺读和教材原句。 |
+| [易混辨析](https://hyhml.github.io/graduate-english/?view=compare) | 32 组表达对照，比较语义、词形、逻辑与用法。 |
+| [学术表达](https://hyhml.github.io/graduate-english/?view=writing) | 26 组自拟改写，按研究空白、研究目的、证据等功能组织。 |
+
+- 搜索会同时查五个板块。可以试试 result、attribute A to B、主谓一致。词条旁的题号指向关联题目，部分拓展表达没有直接出现在题干里。
+- 手机用主题下拉框，平板和电脑可使用左侧目录。按字母、单元或学习状态查看时可跨主题浏览。隐藏中文后可展开自测。
+- 卡片可单独收藏，也可以标记为待复习或已掌握。「全部收藏」汇总知识点，顶部「收藏」保留原来的题目收藏。
+- 新备份码带有知识点记录时，导入会替换这些记录。不带知识点记录的旧备份会保留设备上已有的知识点标记。
+
 ## 三个学习板块
 
 - [学前预习](https://hyhml.github.io/graduate-english/?unit=10&view=pre)按语义分组，点词卡看音标、英文释义、用法和易混点。
@@ -26,7 +43,7 @@
 
 ## 维护与发布
 
-- 本项目的发布源为 GitHub Pages 的 `main` 分支与 `/docs` 目录。更新 `docs/index.html` 中的题库与讲解后，运行 `node build-basic.mjs` 生成简易版，再运行 `node build-basic.mjs --check` 和 `node test.mjs`，提交并推送到 `main` 后，GitHub Pages 会自动部署。可在仓库 Actions 页面检查部署结果。
+- 本项目的发布源为 GitHub Pages 的 `main` 分支与 `/docs` 目录。单元题库在 `docs/index.html`，综合复习的分组、补充讲解、索引和样式在 `library/`。运行 `node build-basic.mjs` 将综合复习内联到 HTML 并生成简易版，再运行 `node build-basic.mjs --check` 和 `node test.mjs`，提交并推送到 `main` 后，GitHub Pages 会自动部署。可在仓库 Actions 页面检查部署结果。
 - `docs/sw.js` 只缓存本项目公开的完整 HTML。普通题库更新无需更改缓存名称。页面不依赖外部脚本、字体或接口。
 - 保留已有题目 ID、选项顺序和存储键。新增单元时需要同步更新题库、简易版、进度编码与迁移测试，并确保可导入旧版进度码。
 - 仓库公开，提交前请检查变更。个人记录、进度码和开发凭据均不应提交。

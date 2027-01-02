@@ -2,10 +2,13 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const path=new URL('./docs/index.html',import.meta.url);
-const page=readFileSync(path,'utf8');
+const source=filename=>readFileSync(new URL('library/'+filename,import.meta.url),'utf8').trimEnd();
+const page=readFileSync(path,'utf8')
+ .replace(/\/\* library:start \*\/[\s\S]*?\/\* library:end \*\//,()=>['/* library:start */',source('view.css'),'/* library:end */'].join('\n'))
+ .replace(/\/\/ library:start[\s\S]*?\/\/ library:end/,()=>['// library:start',...['topics.js','classify.js','usage.js','context.js','index.js','view.js'].map(source),'// library:end'].join('\n'));
 const js=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 const {lessonUnits,units,byId,catalog,supplemental,profiles,lessons,senses,letters,no,all}=runInNewContext(
- js.slice(0,js.indexOf('const dlg='))+';({lessonUnits,units,byId,catalog,supplemental,profiles,lessons,senses,letters,no,all})',
+ js.slice(0,js.indexOf('// library:start'))+';({lessonUnits,units,byId,catalog,supplemental,profiles,lessons,senses,letters,no,all})',
  {document:{querySelector:()=>({})}});
 const each=(items,fn)=>items.map(fn).join('');
 function question(id,n){
@@ -36,5 +39,5 @@ const basic=each(lessonUnits,n=>{
 const html=`<main id="basic"><div class="intro"><strong>研英词汇 · 简易版</strong><h2>${lessonUnits.length} 个单元 · ${all.length} 题</h2><p>点选答案后展开解析。简易版不保存进度，完整功能请用支持脚本和弹窗的浏览器打开。</p>${menu}</div>${basic}</main>`;
 const output=page.replace(/<main id="basic">[\s\S]*?<\/main>|<!--FALLBACK-->/,()=>html);
 if(process.argv.includes('--check')){
- if(output!==page)throw Error('Run node build-basic.mjs to update the static copy.');
+ if(output!==readFileSync(path,'utf8'))throw Error('Run node build-basic.mjs to update the static copy.');
 }else writeFileSync(path,output);

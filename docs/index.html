@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#155d4c">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="研究生英语词汇复习，90 道题配学前预习、逐句解析、学后总结、易混词辨析和错题重练。">
+<meta name="description" content="研究生英语词汇复习，六个单元 90 道题，跨单元查词汇、词组搭配、句法、易混辨析和学术表达。">
 <meta name="color-scheme" content="light">
 <title>Unit 1, 2, 4, 6, 9 &amp; 10 ｜ 研英词汇</title>
 <style>
@@ -436,6 +436,81 @@ html:not([data-unit="10"]) #horizon,html[data-unit="10"] #temple{display:none}
  .unit-switch button{font-size:11px}
  .unit-switch .long-unit{display:none}
 }
+/* library:start */
+html[data-unit="3"] #steps{grid-template-columns:repeat(6,minmax(0,1fr))}
+.lib-head,.lib-controls,.lib-search,.lib-chips,.mix-more{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lib-head{gap:14px;margin-top:22px}
+.lib-head h2{font-size:22px;letter-spacing:.02em}
+.lib-head small{margin-left:5px}
+.lib-search{margin-left:auto;width:min(420px,100%);flex-wrap:nowrap}
+.lib-search input{min-width:0;flex:1;width:100%}
+.lib-controls{margin:12px 0 18px}
+.shelf-view select{font:inherit;font-size:14px;max-width:100%;border:1px solid #cbd9d0;min-height:41px;padding:6px 11px;border-radius:9px;background:#fff;color:var(--green);cursor:pointer}
+.lib-layout.grouped{display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px;align-items:start}
+.topic-list{border:1px solid var(--line);border-radius:15px;padding:10px;background:#fffefa;max-height:calc(100vh - 110px);position:sticky;top:74px;overflow:auto;scrollbar-width:thin}
+.topic-list h3{padding:5px 12px;font-size:14px;color:var(--muted);margin-bottom:6px}
+.topic-list button{width:100%;justify-content:space-between;font-size:14px;padding:9px 12px;min-height:42px;border-radius:8px}
+.topic-list button[aria-pressed=true],.topic-list button:hover{background:var(--soft);color:var(--green);font-weight:650}
+.lib-intro{padding:18px 23px;background:#e4efe6;border:1px solid #d6e4d7;border-radius:14px;margin-bottom:15px}
+.lib-intro h3{font-size:17px;color:var(--green)}
+.lib-intro h3::before{content:"";display:inline-block;background:#bb8738;width:14px;height:2px;margin:0 10px 5px 0}
+.lib-intro p{margin-top:6px;line-height:1.8}
+.lib-intro select{display:none}
+.lib-intro small{white-space:nowrap}
+.lib-intro .lib-chips{margin:10px 0 0}
+.lib-chips{margin:7px 0 15px;gap:6px}
+.lib-chips button,.mix-more button,.mix-more a,.dialog-links button{font-size:14px;text-decoration:none;padding:6px 11px;min-height:36px;border-radius:8px;color:var(--green);border:1px solid var(--line);background:#fafbf8;white-space:normal;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.lib-chips button:hover,.dialog-links button:hover{background:var(--soft)}
+.lib-chips button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.knowledge-item{position:relative;border-radius:13px;background:#fff;border:1px solid #dbe3d9;margin:10px 0;overflow:hidden}
+.knowledge-item summary{padding:13px 60px 13px 18px;line-height:1.5}
+.knowledge-item summary b,.knowledge-item summary small{display:block;margin:2px 0}
+.knowledge-item summary b[lang=zh]{font-weight:650;font-family:inherit;font-size:17px}
+.knowledge-item summary .stem{font:16px/1.5 var(--book)}
+.knowledge-item summary span span{font-size:14px;color:#51655f}
+.knowledge-item summary em{color:#92631e;font-style:normal}
+.lib-star{position:absolute;top:13px;right:11px;border-radius:9px;color:#617c72;border:1px solid var(--line);width:40px;height:40px}
+.lib-star[aria-pressed=true]{background:#faf0db;border-color:#e3cca1;color:#935e0e}
+.lib-star[aria-pressed=true] svg{fill:#e8bc68}
+.knowledge-item-body{padding:15px 45px 10px;line-height:1.85}
+.knowledge-item-body .wordcard{padding:4px 0 10px}
+.knowledge-item-body h4,.dialog-links strong{display:block;font-size:14px;font-weight:650;color:var(--green);margin:15px 0 6px}
+.knowledge-item-body p{margin:5px 0 9px}
+.knowledge-item-body .sample,.knowledge-item-body p.sentence{font:18px/1.65 var(--book);color:#265147}
+.knowledge-item-body .sample{border-left:2px solid #be9452;padding-left:12px}
+.knowledge-item-body .ref{margin-left:5px}
+.knowledge-item-body .lib-chips .ref{margin:0}
+.dialog-links button{margin:3px}
+.mix-more{margin:10px 0 16px}
+.mix-more button[aria-pressed=true]{background:var(--soft)}
+.mix-more .textbtn{border-color:transparent;background:transparent}
+@media(max-width:980px){
+ html[data-unit="3"] #steps button span{display:none}
+ .lib-layout.grouped{grid-template-columns:180px minmax(0,1fr);gap:13px}
+ .knowledge-item-body{padding:13px 20px}
+}
+@media(max-width:740px){
+ html[data-unit="3"] #steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-unit="3"] #steps button{min-height:37px;font-size:14px}
+ .lib-layout.grouped{display:block}
+ .topic-list{display:none}
+ .lib-intro select{display:block;width:auto;max-width:76%}
+ .grouped .lib-intro h3{display:none}
+ .lib-head{gap:7px;margin-top:12px}
+ .lib-head h2{font-size:19px}
+ .lib-controls{gap:6px;margin:10px 0}
+ .lib-controls select,.lib-controls button{padding-inline:6px;font-size:13px}
+ .lib-search{width:100%}
+ .lib-intro{padding:13px 14px}
+ .knowledge-item summary{padding:12px 47px 12px 9px;gap:6px}
+ .lib-star{width:35px;height:38px;top:10px;right:7px}
+ .knowledge-item-body{padding:12px 14px 6px}
+ .knowledge-item-body p.sentence{font-size:17px}
+ .mix-more{gap:5px}
+ .mix-more button{font-size:13px;padding:6px}
+ .lib-chips button{font-size:13px;padding:5px 9px}
+}
+/* library:end */
 </style>
 </head>
 <body>
@@ -448,7 +523,7 @@ html:not([data-unit="10"]) #horizon,html[data-unit="10"] #temple{display:none}
 <main class="wrap">
   <section class="mast">
     <div class="unit-switch" role="group" aria-label="选择单元">
-  <button data-do="unit" data-unit="1"><span>U<span class="long-unit">nit </span>1</span></button><button data-do="unit" data-unit="2"><span>U<span class="long-unit">nit </span>2</span></button><button data-do="unit" data-unit="4"><span>U<span class="long-unit">nit </span>4</span></button><button data-do="unit" data-unit="6"><span>U<span class="long-unit">nit </span>6</span></button><button data-do="unit" data-unit="9"><span>U<span class="long-unit">nit </span>9</span></button><button data-do="unit" data-unit="10"><span>U<span class="long-unit">nit </span>10</span></button><button data-do="unit" data-unit="3">综合混练</button>
+  <button data-do="unit" data-unit="1"><span>U<span class="long-unit">nit </span>1</span></button><button data-do="unit" data-unit="2"><span>U<span class="long-unit">nit </span>2</span></button><button data-do="unit" data-unit="4"><span>U<span class="long-unit">nit </span>4</span></button><button data-do="unit" data-unit="6"><span>U<span class="long-unit">nit </span>6</span></button><button data-do="unit" data-unit="9"><span>U<span class="long-unit">nit </span>9</span></button><button data-do="unit" data-unit="10"><span>U<span class="long-unit">nit </span>10</span></button><button data-do="unit" data-unit="3">综合复习</button>
 </div>
 <h1 lang="en">New Media</h1>
 <div class="subtitle">Task 2.8 <b>·</b> Academic Word Test</div>
@@ -3640,7 +3715,7 @@ const units={
  6:{title:'Educational Innovations',label:'Unit 6',sub:'Task 6.8',pages:'第 156–158 页',ids:set6.map(q=>q.id)},
  9:{title:'National Power',label:'Unit 9',sub:'Task 9.8',pages:'第 223–225 页',ids:set9.map(q=>q.id)},
  10:{title:'Human Destiny',label:'Unit 10',sub:'Task 10.8',pages:'第 249–250 页',ids:set10.map(q=>q.id)},
- 3:{title:'Mixed Practice',label:'六单元混练',sub:'Task 1.8 + 2.8 + 4.8 + 6.8 + 9.8 + 10.8',pages:'第 24–26、49–51、108–109、156–158、223–225、249–250 页',ids:all.map(q=>q.id)}
+ 3:{title:'Mixed Review',label:'综合复习',sub:'Task 1.8 + 2.8 + 4.8 + 6.8 + 9.8 + 10.8',pages:'第 24–26、49–51、108–109、156–158、223–225、249–250 页',ids:all.map(q=>q.id)}
 };
 // IDs in a backup must stay in this order, including legacy mixed scope 3.
 const scopeOrder=Object.keys(units).map(Number);
@@ -3653,7 +3728,3100 @@ const mixedWords=Array.from(new Map(allEntries.map(w=>[w[0],w])).values()).sort(
 const catalog={1:glossary,2:u2words,3:mixedWords,4:u4words,6:u6words,9:u9words,10:u10words};
 const hasExtras=()=>[2,3].includes(state.unit);
 const tabs=[['wrong','errors','错题本'],['marked','star','收藏']];
+// library:start
+// Each row starts with a reading cue. A word or a sentence may have several tags.
+const wordTopics=[
+ ['构成与整合','先找整体和部分。comprise 描述组成，incorporate 关注纳入的动作，integrate 还常关注各部分如何协同。','comprise incorporate integrate integration component constituent integrity'],
+ ['原因与结果','outcome 是事情最后的结果。consequence 常把结果连回起因，implication 还可以指由此能推知什么。','attribute consequence outcome implication generate respond'],
+ ['变化与转变','evolve 看逐步演变，transform 看前后形态的变化，transition 看过渡阶段。','evolve evolution transform transition emerging revolutionize radically'],
+ ['研究与方法','先分研究动作、资料收集和分析。survey 可以是一次调查，methodology 还涉及方法的选择和依据。','investigate survey analysis interpretation methodology academic design technological'],
+ ['论证与判断','先找作者承认了什么、依据是什么。acknowledge 承认一个事实，justify 给出理由，confirm 表示证据支持原判断。','evidence confirm acknowledge justify assumption theory principle undeniable'],
+ ['强调与重要性','highlight 把信息提到读者眼前，emphasis 是强调的重点。significant 是否表示统计显著，要看有没有统计语境。','highlight emphasis crucial significant significantly ultimate'],
+ ['推动与阻碍','facilitate 降低做事的难度，promote 推动发展，reinforce 加强已有作用，undermine 削弱基础。','facilitate promote reinforce undermine intervention challenge motivation'],
+ ['能力与条件','capacity 关注能做多少或能做什么，adequacy 要对照要求看是否够用，expertise 来自专业训练或经验。','capacity expertise adequacy flexibility functional optimal circumstance context relevance'],
+ ['理解与视角','perspective 是观察问题的位置，insight 是深入理解后得到的见解，vision 可指对未来的设想。','concept conceive insight perspective vision visual phenomenon identify identity'],
+ ['程度与范围','scope 界定纳入哪些内容，overall 着眼全局。primarily 指首要方面，predominantly 强调大部分。','scope overall primarily predominantly percentage global dominance maximize'],
+ ['区分与选择','从许多项目中找共同点可形成 category，指出边界是 distinction，看到内部差异则谈 diversity。','distinction diverse diversity alternative category define'],
+ ['计划与执行','framework 组织思路，strategy 规定路径，implementation 把计划落实。pursue 强调持续追求。','strategy framework implementation pursue endeavour maintain coordinate'],
+ ['社会与协作','community 强调共同身份或活动，partnership 强调合作关系，convention 指群体中约定俗成的做法。','community partnership convention identity intrinsic'],
+ ['方式与逻辑','读副词先找它修饰的词。potentially 限定可能性，periodically 说明频率，precisely 限定精确性。','potentially periodically precisely significantly radically via whereby whereas'],
+ ['易混词补充','先看读音、拼写，再看被修饰的名词。virtual reality 讲虚拟环境，vital signs 讲生命体征，close friends 讲关系。','virtual vital close']
+];
+const phraseTopics=[
+ ['原因与结果','从左向右读。A results in B 先给原因，B results from A 先给结果。看到 attribute 时还要保留判断者。',[26,66,72]],
+ ['构成与整合','看主语代表整体还是部分。A consists of B and C 从整体说起，B and C make up A 从部分说起。',[24,25,33,36,78,88]],
+ ['关系与范围','先标两个对象，再看连接方向。between 把双方并列，the impact of A on B 则有明确的方向。',[5,9,13,19,21,31,56,69,74,81]],
+ ['影响与作用','interfere with 后接受干扰的活动。be detrimental to 表达不利影响，play a role in 只说发挥作用。',[6,7,8,11,22,35,38,42,67,75]],
+ ['研究与论证','注意作者在做什么。提出观点用 argue，报告依据可用 evidence，讨论解释力可用 support。',[10,16,18,39,43,48,52,57,58,59,62,76,77,87]],
+ ['认识与发现','从提供者看，研究 offer insights into X。从理解者看，人可以 gain insight into X。',[12,44,73,83,90]],
+ ['变化与过程','from 标起点，into 标结果形态，to 也能标终点。留意动作是自然演变还是主动改变。',[20,32,64,80,85,86]],
+ ['目的与方法','by doing 交代手段，to do 常交代目的。via 后接渠道，再用 to 说明去向。',[1,14,23,34,37,46,55,60,65,70,71,79,82]],
+ ['背景与条件','先读时间、前提或背景，再等主句作出判断。given 可直接接名词短语。',[2,15,28,45,49,53,54,61]],
+ ['数量与程度','比较人数和数量本身。a number of students 指若干学生，the number of students 指学生总数。',[4,30,84]],
+ ['行动与能力','找出实际做动作的人。require someone to do 中 someone 执行 do，capacity to do 描述能做什么。',[3,17,27,29,40,41,47,50,51,63,68,89]]
+];
+// Syntax tags refer to the original stable question numbers, not the shuffled order.
+const syntaxTopics=[
+ ['主干与主谓一致','先圈中心名词，再找带时态的谓语。把 of 后的长修饰暂时拿开。The number of users has risen 看 number，A number of users have joined 看 users。',[1,8,15,17,30,36,41,46,52,57,67,77,84,87]],
+ ['名词性从句','先问从句能否整体换成一个名词。动词后常是宾语，assumption 后完整的 that 从句给出假设的内容。间接疑问用陈述语序。',[11,15,16,18,21,22,36,39,40,44,51,52,59,65,69,73,76,77,82,83,88]],
+ ['定语从句','找先行词，把它放回从句的空位。作宾语时关系词有时可省，作主语时通常要保留。逗号后的补充说明常用 who 或 which。',[3,25,34,40,66,74,75,81,86,88]],
+ ['条件、让步与比较','先判断两件事的关系。although 承认一个事实再转向主张，as long as 给出条件。比较时检查左右两项是否同类。',[2,19,31,32,56,61,63,65,67,76,78,80]],
+ ['分词与后置修饰','从分词向左找合适的名词。主动做动作常用 doing，承受动作常用过去分词。逗号后的分词还可能补充整件事的结果。',[1,4,9,12,22,48,49,53,54,62,64,70,72,76,81,83,87]],
+ ['不定式与动名词','先判断 to 是介词还是不定式标记。the path to 后可接名词或 doing，seek to 后接动词原形。再找谁执行动作。',[1,10,13,14,15,17,23,27,29,34,37,39,47,55,58,63,66,68,71,79,82,83,89,90]],
+ ['介词与附加信息','介词后先框出整个名词组。with users presenting … 中 users 发出 presenting 的动作。with a particular focus on … 只是补充关注点。',[5,6,9,16,23,29,33,38,42,45,53,60,71,74,78,89]],
+ ['并列与省略','从 and 向两侧找同层结构。试着把共享的主语、情态动词或介词分别补回去，检查两边能否独立读通。',[3,6,13,20,25,26,37,41,47,57,60,64,67,69,70,75,78,82,87]],
+ ['被动与客观陈述','找 be 的时态，再找过去分词。It is claimed that … 把报道内容放到后面，保留“有人声称”的证据强度。',[13,21,22,33,45,46,50,51,55,79,80,82,85]],
+ ['照应、插入与压缩','遇到代词或替代词，先向前找对应的人、事或动作。破折号和插入语可暂时拿掉读主干，再放回限定信息。',[2,7,23,24,28,35,43,48,49,54,69,84,90]],
+ ['多层长句','先划出主干，再逐层放回从句。对每个 that 分别判断它引出内容还是代替先行词。遇到长修饰语时，最近的名词未必就是修饰对象。',[1,15,31,40,53,65,70,72,74,81,83,88,89,90]]
+];
+const writingTopics=[
+ ['引入研究与证据','先写证据来自哪里，再写它支持什么。初步数据只表明关联时，用 suggests an association。',[18,22,76]],
+ ['揭示研究空白','已有工作很少用 relatively little research。已有研究但解释还不充分，可以直接指出哪一环 remain(s) poorly understood。',[15,90]],
+ ['陈述研究目的','先交代研究要解决的问题，再用 aims to 或 seeks to 引出具体动作。已有结果和预期目的要分开写。',[10,44,59,64,71,74,83,87]],
+ ['解释结果与意义','解释发现时用 offer insights into 或 shed light on。修饰语 some 可以限制结论的范围。',[12,35,56,73]],
+ ['客观语气与句子压缩','把动作的条件、证据或限制放在主语位置。保留原句的不确定性，避免把 may 改成 will。',[26,34,60,78]]
+];
+const extraWriting=[
+ ['揭示研究空白','Few studies have examined …','People haven’t looked at how these factors interact very much.','Relatively few studies have examined how these factors interact.','studies 可数，用 few。换成不可数的 research 时用 little。这个判断应有文献依据。',15],
+ ['陈述研究目的','To address this gap, …','We want to find out why these differences occur.','To address this gap, this study investigates why these differences occur.','this gap 要能指回上一句明确提出的空白。why 后保持主语在前。',90],
+ ['客观语气与句子压缩','It remains unclear whether …',"It’s still not clear if the two methods work equally well.",'It remains unclear whether the two methods are equally effective.','展开缩略形式，用 whether 引出尚未确定的问题。保留 equally，避免丢掉比较关系。',56],
+ ['客观语气与句子压缩','The findings suggest that …','We think the results show that the methods may differ.','The findings suggest that the methods may differ.','用证据作为主语，删去重复的立场表达。may 限定差异是否存在，不能随意删去。',18],
+ ['解释结果与意义','a substantial increase in …','There was a really big increase in the number of users.','The number of users increased substantially.','用动词承载变化。有确切数据时可写 increased by 20%。没有统计检验时谨慎使用 statistically significant。',30]
+];
+const contrastTopics=[
+ ['拼写与读音','比较发音和单词结尾，再看它修饰什么或在句中充当什么成分。',[20,29,54]],
+ ['词形与词族','先给空格判断词性。共同的词形可以提示语义联系，但还要看派生词是否形成了自己的用法。',[40,53,72]],
+ ['因果与推断','先判断作者在陈述结果、追溯起因，还是讨论由结果引出的含义。',[30,21,38,66]],
+ ['研究与判断','比较研究所处阶段。提出假设、收集证据和确认发现，用词各有侧重。',[6,2,39,58,65,87]],
+ ['范围与程度','分清观察的位置、覆盖的边界和作用的强弱。',[15,69,81,90]],
+ ['动作与组成','先标出谁做动作、什么发生变化，再看搭配中的介词。',[88,86,89]],
+ ['连接与逻辑','via 后常接名词，whereby 和 whereas 后可出现完整分句。',[70]]
+];
+const extraContrasts=[
+ [0,'affective · effective','affective 描述情绪情感，effective 看有没有达到目标。情感研究未必证明某项干预有效。','affective responses / an effective intervention',18],
+ [1,'diverse · diversity','diverse 直接修饰复数名词或集合名词，diversity 自己作名词中心，常用 the diversity of。','diverse challenges / the diversity of approaches',81],
+ [1,'significant · significantly','a significant increase 中要形容词。increased significantly 中修饰动词，换成副词。','a significant increase / increase significantly',30],
+ [2,'be associated with · lead to','associated with 只指存在联系。lead to 指向一个结果。把前者替换为后者需要更强的因果证据。','X is associated with Y. / X may lead to Y.',81],
+ [3,'suggest · indicate · demonstrate · confirm','suggest 提出一种解释，indicate 指向某个判断，demonstrate 强调展示依据，confirm 回应已有判断。不能仅凭语气把建议性结论升级成证实。','The data suggest a link. / The experiment confirmed the prediction.',39],
+ [4,'important · significant · crucial','important 泛指重要，significant 可说影响明显，crucial 强调某事对结果有决定性作用。统计显著也可能只有很小的实际影响。','an important topic / a significant change / a crucial step',35],
+ [5,'consist of · comprise · make up','先固定主语。整体 consists of 各部分，各部分 make up 整体。comprise 两个方向都有用法，读数量关系最可靠。','The model comprises three parts. / Three parts make up the model.',88],
+ [6,'because · because of · due to','because 后接原因从句，because of 和 due to 后接名词性成分。改写时保留原来的因果方向。','because data were missing / because of missing data',47]
+];
+phraseTopics.push(
+ ['社会与生活','先读最后的中心名词，再把领域或人群补回去。social welfare 的核心是 welfare。以下包括名词组合，搭配的固定程度不同。',[]],
+ ['技术与工程','从右向左确认设备、材料或物理量的名称，再顺读前置修饰。heat transfer medium 的中心是 medium。',[]],
+ ['健康与医学','先认出身体部位、症状或人群，再判断修饰词限定的是范围还是过程。',[]],
+ ['教育与学习','teaching 指教学活动，education 的范围更广。注意 education 作名词与 educational 作定语的差别。',[]],
+ ['连接与句型','看连接词两侧是词组还是分句。whereas 表对照，whereby 引出实现前述安排的方式。',[]],
+ ['合作与交流','区分动作涉及的参与者。与谁合作多用 with，双方关系可用 between A and B。',[]],
+ ['强调与重要性','看说话人是在突出信息，还是评价它对结果有多重要。place emphasis on 的重心是关注，be crucial to 的重心是作用。',[]],
+ ['时间与频率','区分某个时点、持续时段和动作重复的频率。periodically 描述频率，over a period 描述时间跨度。',[]],
+ ['能力与可行性','capacity to do 指能做什么。adequacy 还要看可供使用的量是否达到了要求。',[]],
+ ['分类与定义','define 说明含义或边界，distinguish 说区分，diversity 描述类别内部的多样性。',[]],
+ ['证据与推断','assumption 是论证前提，evidence 是判断依据。is widely acknowledged 强调认可范围，和证据强弱要分开。',[]]
+);
+wordTopics.push(
+ ['时间与频率','eventual 修饰最终出现的结果，eventually 修饰动作或句子。periodic 着眼于重复发生的时间间隔。',''],
+ ['人群与社会','区分研究中不同角色。respondent 是问卷作答者，expert 指领域专家，consultant 为他人提供建议。',''],
+ ['心理与判断','区分主观体验和可观察表现。affective 描述情绪层面，effective 关注是否达到目标。',''],
+ ['技术与工程','注意专业语境赋予普通词的含义。在材料和工程问题里，properties 常指性能，strength 可以是强度。',''],
+ ['信息与教育','literacy 由读写能力引申为运用某领域信息的能力。看前置修饰语就能判断具体领域。',''],
+ ['健康与环境','看清讨论对象的层次。lifespan 是生存年限，senescence 是衰老过程。',''],
+ ['社会与政策','先分行动主体与结果。hegemony 表支配地位，alliance 描述建立的联盟关系。','']
+);
+// Reusable patterns distinguish the core construction from a particular example.
+const patternGuide=[
+ ['attribute A to B','认为 A 的原因是 B',0,30,'attribute','研究者是判断者，A 先给出需要解释的现象，to B 再说研究者认定的原因。顺读 Researchers attribute the decline to heat loss 为“研究者认为，出现下降是因为热量损失”。'],
+ ['be attributed to','被认为是由……引起的',0,30,'attribute','把结果移到主语位置，判断者可以隐去。The decline was attributed to heat loss 仍然是对原因的解释，不能把 attributed 漏读。'],
+ ['result in','导致',0,66,'outcome','先读原因，再在 in 后找结果。Heat loss results in lower efficiency. 若后接动作，用动名词，如 result in losing data。'],
+ ['result from','源于',0,66,'outcome','Lower efficiency results from heat loss. 先读现象“效率下降”，from 后再接“原因是热量损失”。原题的 alliances that result 只说随之形成，没有明写 from。'],
+ ['lead to','导致',0,26,'potentially','lead to 表因果时 to 是介词。A may lead to B 比 A leads to B 保留更多不确定性。比较 lead someone to do，其中 to 后接原形。'],
+ ['have an impact on','对……产生影响',3,13,'impact','A has an impact on B 可以压缩为 the impact of A on B。名词化后 of 标出来源，on 仍标出受影响的一方。'],
+ ['make up','构成，占',1,88,'comprise','先说部分，再给出整体或比例。Women make up half the group. 与 The group consists of … 对照，留意主语指谁。'],
+ ['consist of','由……组成',1,25,'comprise','The model consists of three parts. 主语是整体，of 后列组成部分。表达同一关系也可用 is composed of，避免写 is consisted of。'],
+ ['be composed of …','由……组成',1,25,'comprise','The sample is composed of three groups. 这里 composed 与 be 搭配。改为 consists of 时删去 be，保留 of。'],
+ ['incorporate A into B','把 A 纳入 B',1,78,'incorporate','先有框架 B，再把 A 放进去。原句用 incorporate these factors in our analyses，in 也成立。into 更突出进入整体的过程。'],
+ ['integrate A into B','把 A 融入 B',1,33,'integrate','A 是新融入的部分，B 是原有体系。写成 integrate A with B 时，突出两个要素相互结合。'],
+ ['gain insight into','深入理解……',5,90,'insight','主语是理解者，into 后给出理解的对象。换成 offer insights into 时，主语常是研究或发现，强调提供有启发性的见解。'],
+ ['be associated with','与……有关',2,81,'associate','X is associated with Y 不指明因果方向。改为 challenges associated with development 时，过去分词短语后置，限定是哪类挑战。'],
+ ['be based on','以……为依据',8,53,'basis','The conclusion is based on the data. 若写成主动，用 We base the conclusion on the data，保留依据前的 on。'],
+ ['the number of','……的数量',9,30,'number','The number of users has increased. 先将 of users 暂时放到一边，主语核心 number 是单数。对照 A number of users have left.']
+];
+// Classify expressions by their own meaning, independently of the source question.
+const expressionTags={
+ "higher-order moments": 12,
+ "be ahead of": 2,
+ "willingness to do": 10,
+ "take risks": 10,
+ "magnetic resonance": 12,
+ "previous research": 4,
+ "positive relation": 2,
+ "relate to": 2,
+ "conventional wisdom": 5,
+ "information science": 14,
+ "net charge density": 12,
+ "as well as": 15,
+ "open paths for": 6,
+ "public health crisis": 13,
+ "science literacy": 14,
+ "impact on": 3,
+ "content analysis": 4,
+ "respond to": 10,
+ "seek to do": 10,
+ "present oneself": 11,
+ "pilot study": 4,
+ "pilot plant": 12,
+ "pilot-scale experiment": 4,
+ "resting state": 13,
+ "in a personal capacity": 11,
+ "production capacity": 19,
+ "capacity to learn": 19,
+ "out loud": 7,
+ "the public": 11,
+ "treat … the same": 10,
+ "evolve from A to B": 6,
+ "gathering place": 11,
+ "retail platform": 11,
+ "marketing tool": 12,
+ "virtual reality": 12,
+ "vital signs": 13,
+ "be closely related to": 2,
+ "social change": 6,
+ "an inevitable consequence": 0,
+ "spend time on": 10,
+ "detrimental to": 3,
+ "adversely affect": 3,
+ "rely on": 7,
+ "reliance on": 7,
+ "build community": 16,
+ "engage in": 10,
+ "engage with": 10,
+ "click on": 10,
+ "inner ear": 13,
+ "hearing loss": 13,
+ "recent advances": 6,
+ "advanced technology": 12,
+ "in advance": 18,
+ "travel to work": 10,
+ "life satisfaction": 19,
+ "satisfy the requirements": 10,
+ "the best path to": 7,
+ "close friends": 16,
+ "a number of": 9,
+ "because of": 0,
+ "be supportive of": 3,
+ "be comfortable with doing": 19,
+ "reach the age of 18": 18,
+ "role identity": 11,
+ "integrate into": 1,
+ "higher levels of use": 9,
+ "art historian": 11,
+ "transformative force": 3,
+ "participate in": 10,
+ "what it means to do": 15,
+ "follow trends closely": 10,
+ "deliver a service": 10,
+ "everyday practices": 10,
+ "be of no consequence": 17,
+ "digital signature": 12,
+ "transferred files": 12,
+ "computer code": 12,
+ "a trusted source": 21,
+ "ever more": 9,
+ "3D imaging": 12,
+ "surgical operation": 13,
+ "the pursuit of": 10,
+ "digital preservation": 12,
+ "media professional": 11,
+ "state partner": 16,
+ "designed environment": 14,
+ "digital literacy": 14,
+ "digital marketing": 11,
+ "be considered": 21,
+ "a mix of": 1,
+ "data analysis": 4,
+ "due to": 0,
+ "course schedule": 14,
+ "social interaction": 16,
+ "take responsibility": 10,
+ "research findings": 21,
+ "correct response": 14,
+ "higher education": 14,
+ "in the … context": 8,
+ "promote integration": 1,
+ "classroom practice": 14,
+ "educational policy": 14,
+ "have been done": 15,
+ "be designed to do": 7,
+ "educational market": 14,
+ "between regions": 2,
+ "human resources": 11,
+ "quite a number of": 9,
+ "collect data": 4,
+ "response to": 0,
+ "newly released": 18,
+ "curricular guideline": 14,
+ "a book entitled …": 15,
+ "be entitled to do": 10,
+ "distance education": 14,
+ "as it is today": 18,
+ "be developed to": 7,
+ "the sharing of": 16,
+ "educational resources": 14,
+ "facilitate communication": 3,
+ "gamified teaching": 14,
+ "as … as": 15,
+ "possible applications": 19,
+ "language teaching": 14,
+ "gamified classroom": 14,
+ "develop a framework": 4,
+ "social sciences": 14,
+ "be aware of": 5,
+ "academic integrity": 21,
+ "individual differences": 2,
+ "physical education": 14,
+ "cognitive evaluation theory": 4,
+ "switch to": 6,
+ "as long as": 8,
+ "feasibility study": 4,
+ "cross-sectional analysis": 4,
+ "derive A from B": 0,
+ "be derived from": 0,
+ "theoretical model": 4,
+ "over the period of": 18,
+ "be restricted by": 3,
+ "find ways to do": 7,
+ "incur sanctions": 0,
+ "incur costs": 0,
+ "power sector": 12,
+ "from a … perspective": 5,
+ "a lack of": 9,
+ "social welfare": 11,
+ "so … that": 0,
+ "result in": 0,
+ "use A to do B": 7,
+ "growing concern": 6,
+ "energy source": 12,
+ "fossil fuel": 12,
+ "cost more than": 9,
+ "in the process of": 18,
+ "a few": 9,
+ "retain control": 10,
+ "developed countries": 11,
+ "white paper": 11,
+ "sway public opinion": 3,
+ "rip current": 12,
+ "send alerts to": 10,
+ "take video of": 10,
+ "the role of A in B": 3,
+ "contribution to": 3,
+ "maintain public safety": 10,
+ "variation in": 6,
+ "trade integration": 1,
+ "estimate the impact of A on B": 3,
+ "at home": 8,
+ "ability to do": 19,
+ "military strength": 11,
+ "evolve with": 6,
+ "diplomatic relations": 16,
+ "be related to": 2,
+ "merger and acquisition": 11,
+ "interaction between A and B": 16,
+ "non-cooperative game": 4,
+ "climate impacts": 3,
+ "law reform": 11,
+ "either strategy alone": 2,
+ "the combination of A and B": 1,
+ "preliminary evidence": 21,
+ "generally accepted": 21,
+ "at least": 9,
+ "at most": 9,
+ "one in ten": 9,
+ "a tenth of": 9,
+ "screening program": 13,
+ "information on": 2,
+ "be unable to do": 19,
+ "on the spot": 18,
+ "on-the-spot questions": 4,
+ "interaction with": 16,
+ "interact with": 16,
+ "generate ideas": 5,
+ "prolong the service life of": 6,
+ "many of which": 15,
+ "potential challenges": 19,
+ "serve as": 10,
+ "pull A and B together": 1,
+ "establish a reputation as": 10,
+ "relevance feedback": 4,
+ "present A to B": 10,
+ "information gained": 5,
+ "maximize efficiency": 9,
+ "minimize uncertainty": 9,
+ "elderly patient": 13,
+ "be present in": 2,
+ "one of the largest": 9,
+ "doubling time": 18,
+ "on several occasions": 18,
+ "Industrial Revolution": 11,
+ "such as": 15,
+ "solar energy collector": 12,
+ "heat exchanger": 12,
+ "solar radiation": 12,
+ "internal energy": 12,
+ "transport medium": 12,
+ "heat transfer medium": 12,
+ "career information": 14,
+ "question the reliability of": 21,
+ "conflict resolution": 11,
+ "be an active part of": 1,
+ "make up": 1,
+ "account for": 1,
+ "be tied to": 2,
+ "a wide range of": 9,
+ "goods and services": 11,
+ "in parallel": 7,
+ "in sequence": 7,
+ "there is potential to do": 19,
+ "infectious agent": 13,
+ "make an assumption": 21,
+ "an underlying assumption": 21,
+ "be based on the assumption that …": 21,
+ "in competitive contexts": 8,
+ "in the context of …": 8,
+ "out of context": 8,
+ "bring forth several insights": 5,
+ "from a different perspective": 5,
+ "balance both perspectives": 5,
+ "a perspective on …": 5,
+ "the relevance of A to B": 2,
+ "practical relevance": 2,
+ "be relevant to …": 2,
+ "comprise several parts": 1,
+ "be composed of …": 1,
+ "define a concept": 20,
+ "define the scope of research": 2,
+ "be defined in a region": 20,
+ "interpretation of data": 5,
+ "a possible interpretation": 5,
+ "interpret the results": 5,
+ "precisely predictive": 9,
+ "precisely controlled": 9,
+ "more precisely": 15,
+ "develop a strategy": 7,
+ "implement a strategy": 7,
+ "strategies for doing …": 7,
+ "the concept of …": 20,
+ "key concepts": 20,
+ "introduce a concept": 20,
+ "market dominance": 11,
+ "maintain dominance": 10,
+ "research methodology": 4,
+ "adopt a methodology": 4,
+ "methodological limitations": 4,
+ "promote understanding": 3,
+ "promote health knowledge": 3,
+ "promote development": 3,
+ "ultimate strength": 12,
+ "ultimate goal": 10,
+ "ultimate tensile strength": 12,
+ "a major constituent of …": 1,
+ "chemical constituents": 1,
+ "constituent parts": 1,
+ "a curricular emphasis": 17,
+ "place emphasis on …": 17,
+ "give equal emphasis to …": 17,
+ "nursing outcomes": 0,
+ "learning outcomes": 0,
+ "achieve desirable outcomes": 0,
+ "reinforce a conclusion": 3,
+ "reinforce the importance of …": 3,
+ "reinforce a structure": 3,
+ "develop a clear vision": 5,
+ "a long-term vision": 5,
+ "vision of the future": 5,
+ "acknowledge the limitations": 21,
+ "acknowledge a contribution": 21,
+ "be widely acknowledged": 21,
+ "attribute success to effort": 0,
+ "be attributable to …": 0,
+ "personal attributes": 20,
+ "a category of …": 20,
+ "fall into a category": 20,
+ "divide … into categories": 20,
+ "online community": 16,
+ "the academic community": 16,
+ "maintain close relationships": 16,
+ "a crucial factor": 17,
+ "play a crucial role in …": 17,
+ "be crucial to …": 17,
+ "be defined as …": 20,
+ "define the scope": 2,
+ "draw a distinction between": 20,
+ "make a clear distinction": 20,
+ "diverse backgrounds": 20,
+ "diverse perspectives": 5,
+ "diverse content": 20,
+ "provide evidence of …": 21,
+ "Evidence suggests that …": 21,
+ "facilitate learning": 3,
+ "facilitate understanding": 3,
+ "offline identity": 11,
+ "cultural identity": 11,
+ "identity theft": 11,
+ "maintain a constant temperature": 10,
+ "maintain equipment": 10,
+ "maintain that …": 21,
+ "historical perspectives": 5,
+ "from a technical perspective": 5,
+ "a social phenomenon": 11,
+ "a widespread phenomenon": 9,
+ "physical phenomena": 12,
+ "potentially lead to …": 0,
+ "potentially useful": 19,
+ "potentially harmful": 3,
+ "respond to a post": 10,
+ "respond to changes": 10,
+ "in response to …": 0,
+ "a significant difference": 9,
+ "significant effects": 3,
+ "a significant increase": 6,
+ "increase significantly": 6,
+ "significantly higher": 9,
+ "significantly improved": 6,
+ "technological advances": 6,
+ "technological innovation": 6,
+ "technological change": 6,
+ "an undeniable fact": 21,
+ "undeniable evidence": 21,
+ "undeniably important": 17,
+ "academic research": 4,
+ "academic role identity": 11,
+ "under normal circumstances": 8,
+ "under no circumstances": 8,
+ "electronic components": 1,
+ "components of a mixture": 1,
+ "confirm the results": 21,
+ "confirm a hypothesis": 21,
+ "confirm a reservation": 10,
+ "as a consequence of": 0,
+ "unintended consequences": 0,
+ "be of little consequence": 17,
+ "coordinate activities": 16,
+ "coordinate with a team": 16,
+ "coordinate efforts": 16,
+ "cultural diversity": 20,
+ "diversity of opinions": 20,
+ "species diversity": 20,
+ "creative endeavours": 10,
+ "scientific endeavours": 10,
+ "endeavour to do sth.": 10,
+ "highlight the need for": 17,
+ "research highlights": 17,
+ "identify problems": 5,
+ "identify reaction pathways": 5,
+ "identify key factors": 5,
+ "integrate A with B": 1,
+ "integrated circuits": 12,
+ "data integrity": 4,
+ "structural integrity": 12,
+ "optimal conditions": 8,
+ "optimal experience": 19,
+ "optimal solution": 19,
+ "change the perspective": 5,
+ "from a historical perspective": 5,
+ "a different perspective": 5,
+ "revolutionize education": 6,
+ "revolutionize production": 6,
+ "revolutionize the way we work": 6,
+ "significant progress": 6,
+ "a significant impact": 3,
+ "statistically significant": 21,
+ "survey responses": 4,
+ "survey the literature": 4,
+ "identity theory": 4,
+ "support a theory": 21,
+ "in theory": 8,
+ "undermine confidence": 3,
+ "undermine trust": 3,
+ "undermine efforts": 3,
+ "visual experience": 5,
+ "visual effects": 5,
+ "visual perception": 5,
+ "quantitative analysis": 4,
+ "qualitative analysis": 4,
+ "conduct an analysis": 4,
+ "a basic concept": 20,
+ "a design concept": 20,
+ "the concept of digital twins": 20,
+ "design an experiment": 4,
+ "research design": 4,
+ "be designed for beginners": 7,
+ "the evolution of education": 6,
+ "evolve over time": 6,
+ "facilitate the exchange of information": 3,
+ "facilitate heat transfer": 3,
+ "flexibility in scheduling": 19,
+ "operational flexibility": 19,
+ "flexible working hours": 19,
+ "a theoretical framework": 4,
+ "use A as a framework": 7,
+ "functional groups": 12,
+ "a fully functional system": 19,
+ "functionally equivalent": 2,
+ "policy implementation": 10,
+ "implementation science": 4,
+ "implementation of an algorithm": 10,
+ "intrinsic properties": 20,
+ "intrinsic motivation": 19,
+ "intrinsically linked": 2,
+ "learning motivation": 19,
+ "foster motivation": 3,
+ "motivation to learn": 19,
+ "achieve a desired outcome": 0,
+ "predict an outcome": 0,
+ "overall performance": 9,
+ "overall efficiency": 9,
+ "overall trend": 9,
+ "form a partnership": 16,
+ "in partnership with": 16,
+ "industry–university partnerships": 16,
+ "a higher percentage of": 9,
+ "the percentage of students": 9,
+ "percentage point": 9,
+ "periodically check": 18,
+ "periodically update": 18,
+ "periodic maintenance": 18,
+ "primarily based on": 9,
+ "primarily used for": 9,
+ "primarily concerned with": 9,
+ "basic principles": 4,
+ "in principle": 8,
+ "working principle": 12,
+ "significant improvement": 6,
+ "a survey of students": 4,
+ "an alternative to doing A": 20,
+ "alternative energy": 12,
+ "alternative explanation": 20,
+ "conceive a plan": 5,
+ "conceive of A as B": 5,
+ "academic conventions": 4,
+ "sign a convention": 11,
+ "an annual convention": 11,
+ "global warming": 12,
+ "global optimization": 12,
+ "global minimum": 12,
+ "implications of a model": 0,
+ "implications for policy": 0,
+ "practical implications": 0,
+ "regional integration": 1,
+ "system integration": 1,
+ "trade intervention": 3,
+ "human intervention": 3,
+ "medical intervention": 3,
+ "investigate the cause": 4,
+ "investigate whether": 4,
+ "investigate the extent to which": 4,
+ "justify a decision": 21,
+ "justify doing something": 21,
+ "justify the cost": 21,
+ "maintain safety": 10,
+ "eventual outcome": 0,
+ "possible outcomes": 0,
+ "form a partnership with": 16,
+ "strategic partnership": 16,
+ "predominantly urban": 9,
+ "predominantly young": 9,
+ "pursue a degree": 10,
+ "pursue a goal": 10,
+ "within the scope of": 2,
+ "beyond the scope of": 2,
+ "scope for improvement": 2,
+ "transition from A to B": 6,
+ "transition pathway": 6,
+ "transition state": 6,
+ "via email": 7,
+ "via a network": 7,
+ "via Singapore": 7,
+ "A rises whereas B falls": 15,
+ "whereas A …, B …": 15,
+ "a system whereby …": 15,
+ "a process whereby …": 15,
+ "assess the adequacy of a model": 19,
+ "adequacy of evidence": 19,
+ "adequate for the task": 19,
+ "under the assumption that …": 21,
+ "question an assumption": 21,
+ "heat capacity": 12,
+ "face a challenge": 10,
+ "a challenge in doing something": 10,
+ "challenge an assumption": 21,
+ "The system comprises three units.": 1,
+ "Students comprise half the group.": 1,
+ "comprise 30% of the total": 1,
+ "a diverse group": 20,
+ "emerging technologies": 6,
+ "an emerging trend": 6,
+ "emerge from the data": 21,
+ "expertise in modelling": 19,
+ "technical expertise": 19,
+ "draw on someone’s expertise": 19,
+ "generate electricity": 12,
+ "generate data": 4,
+ "generate interest": 3,
+ "incorporate feedback in a plan": 1,
+ "be incorporated into the model": 1,
+ "gain insight into a mechanism": 5,
+ "a valuable insight": 5,
+ "maximize yield": 9,
+ "maximize the benefits of": 9,
+ "radically different": 9,
+ "radically alter": 6,
+ "radically improve": 6,
+ "transform an idea into reality": 6,
+ "transform the way we work": 6,
+ "a transition from A to B": 6,
+ "energy transition": 6,
+ "phase transition": 6,
+ "virtual gathering place": 11,
+ "virtual environment": 12,
+ "a virtual certainty": 9,
+ "vital organs": 13,
+ "play a vital role in …": 17,
+ "close personal relationships": 16,
+ "be close to …": 2,
+ "close the door": 10,
+ "close the gap": 6,
+ "rectangular region": 12
+};
+const wordTags={
+ "utilize": "研究与方法",
+ "algorithm": "研究与方法",
+ "recognition": "研究与方法",
+ "qualitative": "研究与方法",
+ "quantitative": "研究与方法",
+ "analytic": "研究与方法",
+ "abstraction": "研究与方法",
+ "predictive": "研究与方法",
+ "reliability": "研究与方法",
+ "trustworthiness": "研究与方法",
+ "trial": "研究与方法",
+ "observation": "研究与方法",
+ "review": "研究与方法",
+ "overview": "研究与方法",
+ "examine": "研究与方法",
+ "analyse": "研究与方法",
+ "detect": "研究与方法",
+ "indicate": "论证与判断",
+ "exemplify": "论证与判断",
+ "introduce": "论证与判断",
+ "explicit": "论证与判断",
+ "implicit": "论证与判断",
+ "uncover": "论证与判断",
+ "unsuspected": "论证与判断",
+ "reveal": "论证与判断",
+ "propose": "论证与判断",
+ "report": "论证与判断",
+ "claim": "论证与判断",
+ "affirm": "论证与判断",
+ "deny": "论证与判断",
+ "illustrate": "论证与判断",
+ "question": "论证与判断",
+ "confirmation": "论证与判断",
+ "conclusion": "论证与判断",
+ "recommendation": "论证与判断",
+ "theoretical": "论证与判断",
+ "literature": "论证与判断",
+ "preliminary": "论证与判断",
+ "guideline": "论证与判断",
+ "basis": "论证与判断",
+ "objective": "论证与判断",
+ "subjective": "论证与判断",
+ "uncertainty": "论证与判断",
+ "interpret": "论证与判断",
+ "ignore": "论证与判断",
+ "unexplored": "论证与判断",
+ "constitute": "构成与整合",
+ "form": "构成与整合",
+ "extension": "构成与整合",
+ "resulting": "原因与结果",
+ "response": "原因与结果",
+ "determinant": "原因与结果",
+ "incur": "原因与结果",
+ "digitalization": "变化与转变",
+ "innovation": "变化与转变",
+ "transformation": "变化与转变",
+ "growth": "变化与转变",
+ "adjustment": "变化与转变",
+ "adjust": "变化与转变",
+ "readjustment": "变化与转变",
+ "advance": "变化与转变",
+ "accelerate": "变化与转变",
+ "alter": "变化与转变",
+ "prolong": "变化与转变",
+ "relocation": "变化与转变",
+ "adaptation": "变化与转变",
+ "redistribution": "变化与转变",
+ "transfer": "变化与转变",
+ "key": "强调与重要性",
+ "heighten": "强调与重要性",
+ "enhance": "强调与重要性",
+ "foster": "强调与重要性",
+ "strengthen": "强调与重要性",
+ "mitigate": "强调与重要性",
+ "exacerbate": "强调与重要性",
+ "exogenous": "能力与条件",
+ "real-world": "能力与条件",
+ "feasible": "能力与条件",
+ "feasibility": "能力与条件",
+ "effective": "能力与条件",
+ "performance": "能力与条件",
+ "impractical": "能力与条件",
+ "availability": "能力与条件",
+ "accessibility": "能力与条件",
+ "adequate": "能力与条件",
+ "functioning": "能力与条件",
+ "adjustable": "能力与条件",
+ "complexity": "能力与条件",
+ "connectivity": "能力与条件",
+ "value": "能力与条件",
+ "strength": "能力与条件",
+ "trait": "能力与条件",
+ "choice": "区分与选择",
+ "conventional": "区分与选择",
+ "unconventional": "区分与选择",
+ "innovative": "区分与选择",
+ "match": "区分与选择",
+ "contrasting": "区分与选择",
+ "creative": "区分与选择",
+ "creativity": "区分与选择",
+ "imaginative": "区分与选择",
+ "substitute": "区分与选择",
+ "version": "区分与选择",
+ "specific": "区分与选择",
+ "properties": "区分与选择",
+ "extent": "程度与范围",
+ "entire": "程度与范围",
+ "relatively": "程度与范围",
+ "excessive": "程度与范围",
+ "excess": "程度与范围",
+ "enormous": "程度与范围",
+ "widely": "程度与范围",
+ "partly": "程度与范围",
+ "fully": "程度与范围",
+ "predominant": "程度与范围",
+ "generally": "程度与范围",
+ "particularly": "程度与范围",
+ "drastically": "程度与范围",
+ "better": "程度与范围",
+ "positively": "程度与范围",
+ "rightfully": "程度与范围",
+ "severity": "程度与范围",
+ "given": "方式与逻辑",
+ "thus": "方式与逻辑",
+ "otherwise": "方式与逻辑",
+ "regarding": "方式与逻辑",
+ "inevitably": "方式与逻辑",
+ "undeniably": "方式与逻辑",
+ "probably": "方式与逻辑",
+ "functionally": "方式与逻辑",
+ "intrinsically": "方式与逻辑",
+ "perform": "计划与执行",
+ "implement": "计划与执行",
+ "initiative": "计划与执行",
+ "adherence": "计划与执行",
+ "engagement": "计划与执行",
+ "commitment": "计划与执行",
+ "retain": "计划与执行",
+ "pathway": "计划与执行",
+ "program": "计划与执行",
+ "attainment": "计划与执行",
+ "persistence": "计划与执行",
+ "exploit": "计划与执行",
+ "master": "计划与执行",
+ "regulation": "计划与执行",
+ "delivery": "计划与执行",
+ "intervene": "计划与执行",
+ "relentless": "时间与频率",
+ "timely": "时间与频率",
+ "periodic": "时间与频率",
+ "era": "时间与频率",
+ "eventual": "时间与频率",
+ "eventually": "时间与频率",
+ "ever-changing": "时间与频率",
+ "transitional": "时间与频率",
+ "downtime": "时间与频率",
+ "generation": "时间与频率",
+ "childhood": "时间与频率",
+ "nearby": "时间与频率",
+ "post-lockdown": "时间与频率",
+ "achiever": "人群与社会",
+ "novice": "人群与社会",
+ "population": "人群与社会",
+ "personal": "人群与社会",
+ "personality": "人群与社会",
+ "personnel": "人群与社会",
+ "respondent": "人群与社会",
+ "experience": "人群与社会",
+ "experiences": "人群与社会",
+ "background": "人群与社会",
+ "psychologist": "人群与社会",
+ "educator": "人群与社会",
+ "undergraduate": "人群与社会",
+ "consultant": "人群与社会",
+ "expert": "人群与社会",
+ "migrant": "人群与社会",
+ "institution": "人群与社会",
+ "agency": "人群与社会",
+ "enterprise": "人群与社会",
+ "automaker": "人群与社会",
+ "parental": "人群与社会",
+ "behaviour": "人群与社会",
+ "immigration": "人群与社会",
+ "rural": "人群与社会",
+ "county": "人群与社会",
+ "humanity": "人群与社会",
+ "superpower": "人群与社会",
+ "perplexed": "心理与判断",
+ "tension": "心理与判断",
+ "emotional": "心理与判断",
+ "affective": "心理与判断",
+ "psychological": "心理与判断",
+ "awareness": "心理与判断",
+ "underestimate": "心理与判断",
+ "overestimate": "心理与判断",
+ "well-being": "心理与判断",
+ "overt": "心理与判断",
+ "self-regulation": "心理与判断",
+ "mechanism": "技术与工程",
+ "statue": "技术与工程",
+ "millisecond": "技术与工程",
+ "imaging": "技术与工程",
+ "neutralization": "技术与工程",
+ "polydispersity": "技术与工程",
+ "hull": "技术与工程",
+ "girder": "技术与工程",
+ "sagging": "技术与工程",
+ "hogging": "技术与工程",
+ "reflectin": "技术与工程",
+ "biophotonics": "技术与工程",
+ "tunable": "技术与工程",
+ "computing": "技术与工程",
+ "telecommunications": "技术与工程",
+ "vehicle": "技术与工程",
+ "preprocessing": "技术与工程",
+ "post-processing": "技术与工程",
+ "preciseness": "技术与工程",
+ "gamification": "技术与工程",
+ "pole-mounted": "技术与工程",
+ "sophisticated": "技术与工程",
+ "decarbonization": "技术与工程",
+ "renewable": "技术与工程",
+ "literacy": "信息与教育",
+ "curricular": "信息与教育",
+ "sociology": "信息与教育",
+ "content": "信息与教育",
+ "follow": "信息与教育",
+ "post": "信息与教育",
+ "share": "信息与教育",
+ "authentic": "信息与教育",
+ "personalization": "信息与教育",
+ "personalize": "信息与教育",
+ "self-assessment": "信息与教育",
+ "pedagogy": "信息与教育",
+ "project-based": "信息与教育",
+ "hazard": "健康与环境",
+ "hangover": "健康与环境",
+ "lockdown": "健康与环境",
+ "infect": "健康与环境",
+ "disability": "健康与环境",
+ "referral": "健康与环境",
+ "biochemical": "健康与环境",
+ "senescence": "健康与环境",
+ "lifespan": "健康与环境",
+ "sustainability": "健康与环境",
+ "species": "健康与环境",
+ "multimorbidity": "健康与环境",
+ "ecosystem": "健康与环境",
+ "outbreak": "健康与环境",
+ "crisis": "社会与政策",
+ "competition": "社会与政策",
+ "competitive": "社会与政策",
+ "geopolitical": "社会与政策",
+ "alliance": "社会与政策",
+ "hegemony": "社会与政策",
+ "ascendancy": "社会与政策",
+ "disinformation": "社会与政策",
+ "aggression": "社会与政策",
+ "propaganda": "社会与政策",
+ "distortion": "社会与政策",
+ "cross-border": "社会与政策",
+ "acquisition": "社会与政策",
+ "merger": "社会与政策",
+ "mitigation": "社会与政策",
+ "decentralization": "社会与政策",
+ "agricultural": "社会与政策",
+ "analysis / analyses": "研究与方法"
+};
+// Short usage notes for the textbook glossary and extensions.
+const termNotes={
+ "utilize": [
+  "utilize a tool 强调把工具派上用场，普通叙述用 use 即可"
+ ],
+ "algorithm": [
+  "an algorithm for recognition 说明算法用途",
+  "use an algorithm to do 点明算法用途"
+ ],
+ "recognition": [
+  "recognize → recognition。和 image 连用指识别，和 public 连用可指认可"
+ ],
+ "rectangular region": [
+  "rectangular 限定区域的形状，region 是中心词"
+ ],
+ "higher-order moments": [
+  "higher-order 整体限定 moments 的阶数，连字符把两词连成定语"
+ ],
+ "millisecond": [
+  "milli- 表千分之一。in milliseconds 交代所需时间"
+ ],
+ "given": [
+  "given + 名词先摆出判断前提，顺读为“考虑到”"
+ ],
+ "complexity": [
+  "the complexity of X 从 complex 转成名词，让复杂性本身成为讨论对象"
+ ],
+ "particularly": [
+  "限制后面的焦点，可换 especially"
+ ],
+ "novice": [
+  "a novice at doing sth. 指某项活动的新手"
+ ],
+ "perplexed": [
+  "人感到困惑用 perplexed，问题令人不解用 perplexing"
+ ],
+ "choice": [
+  "a choice between A and B 在两项之间选择"
+ ],
+ "era": [
+  "an era of change 用 of 说明时代的特征"
+ ],
+ "digitalization": [
+  "关注数字技术改变流程，digitization 常指将资料转成数字格式"
+ ],
+ "innovation": [
+  "an innovation 可指具体创举，encourage innovation 则泛指创新活动"
+ ],
+ "competition": [
+  "competition for resources 指争夺对象，competition between firms 指竞争双方"
+ ],
+ "be ahead of": [
+  "ahead of 后接参照对象，也能说 ahead of schedule"
+ ],
+ "willingness to do": [
+  "willingness 来自 willing，to do 交代愿意做的事"
+ ],
+ "take risks": [
+  "take a risk 指承担一次风险，复数泛指冒险"
+ ],
+ "functional": [
+  "functional 关注功能，和 imaging 连用关注活动状态"
+ ],
+ "magnetic resonance": [
+  "magnetic 修饰 resonance，整个组合还可以继续修饰 imaging"
+ ],
+ "imaging": [
+  "image 作名词指图像，imaging 强调生成图像的技术或过程"
+ ],
+ "score high on": [
+  "on 后接量表或测量维度，in 后常接科目或领域"
+ ],
+ "trait": [
+  "a personality trait 表示较稳定的特征"
+ ],
+ "perform": [
+  "perform a task 是执行任务，perform well 是表现好",
+  "perform well 是表现好，perform an operation 是实施手术"
+ ],
+ "competitive": [
+  "competitive environment 强调存在竞争，competitive prices 强调有竞争力"
+ ],
+ "previous research": [
+  "research 泛指研究时通常不可数，数具体研究用 previous studies"
+ ],
+ "indicate": [
+  "indicate that 后面给出迹象支持的判断",
+  "数据作主语时可用 indicate that 引出解释"
+ ],
+ "curricular": [
+  "curricular 修饰与课程有关的活动，对照 extracurricular 课外的"
+ ],
+ "positive relation": [
+  "positive 表同向变化，不能单凭它得出因果结论"
+ ],
+ "performance": [
+  "academic performance 看学业表现，system performance 看系统性能"
+ ],
+ "match": [
+  "match A with B 把两项配起来，A matches B 表示相符"
+ ],
+ "relate to": [
+  "relate A to B 建立联系，A relates to B 表示涉及"
+ ],
+ "be exposed to": [
+  "to 后是接触对象，可接风险、信息或语言环境"
+ ],
+ "specific": [
+  "specific to a group 意为该群体特有"
+ ],
+ "hazard": [
+  "a health hazard 是可能造成伤害的事物，risk 还涉及可能性"
+ ],
+ "reliability": [
+  "reliable → reliability 指结果能否稳定复现，validity 关注测量是否有效",
+  "rely 说依靠，reliability 说能否信赖"
+ ],
+ "response": [
+  "a response to 中 to 引出刺激或问题"
+ ],
+ "timely": [
+  "timely 表时机恰当，on time 强调按约定时间"
+ ],
+ "challenge": [
+  "challenge a view 质疑观点，face a challenge 面对难题"
+ ],
+ "conventional": [
+  "conventional methods 指惯常采用的方法"
+ ],
+ "conventional wisdom": [
+  "wisdom 在这里指公认看法，challenge conventional wisdom 即质疑成见"
+ ],
+ "unconventional": [
+  "un- 表否定，偏离惯例不自动意味着更优"
+ ],
+ "concept": [
+  "the concept of X 把 X 当作概念讨论"
+ ],
+ "key": [
+  "a key factor 中 key 是形容词，the key to 中则是名词",
+  "a key component 指一个关键组成部分"
+ ],
+ "play a key role in": [
+  "in 后接发挥作用的过程，可接 doing"
+ ],
+ "information science": [
+  "science 是学科中心词，information 限定研究对象"
+ ],
+ "sociology": [
+  "社会学学科用 sociology，作定语常换 sociological"
+ ],
+ "theoretical": [
+  "theory → theoretical。theoretical model 可与 empirical evidence 对读",
+  "theoretical framework 强调组织解释的理论依据"
+ ],
+ "uncover": [
+  "uncover a pattern 强调发现原先不明显的规律"
+ ],
+ "unsuspected": [
+  "an unsuspected link 表示此前未被怀疑存在的联系"
+ ],
+ "predictive": [
+  "predictive power 衡量能在多大程度上作出预测"
+ ],
+ "extent": [
+  "extent of 后接名词，extent to which 后接分句"
+ ],
+ "neutralization": [
+  "neutralize → neutralization 表示趋于中性的过程"
+ ],
+ "net charge density": [
+  "中心词 density，net 限定正负电荷抵消后的净值"
+ ],
+ "resulting": [
+  "the resulting change 指由上文过程带来的变化"
+ ],
+ "polydispersity": [
+  "poly- 提示多，术语描述分布的不均一程度"
+ ],
+ "objective": [
+  "the objective of the review 是综述目的，objective evidence 中是形容词",
+  "objective measures 强调外部可核对的指标"
+ ],
+ "review": [
+  "a review of the literature 整理评述已有研究"
+ ],
+ "overview": [
+  "an overview of X 先给出整体图景"
+ ],
+ "implement": [
+  "implement a strategy 指把方案变成行动"
+ ],
+ "guideline": [
+  "guidelines for doing sth. 说明如何操作"
+ ],
+ "adherence": [
+  "adherence to guidelines 指对指南的遵循，to 是介词"
+ ],
+ "as well as": [
+  "在 A as well as B 中 A 通常决定谓语单复数"
+ ],
+ "strength": [
+  "材料语境指承载能力，a strength 可指一个优点"
+ ],
+ "hull": [
+  "the hull of a ship 是船体"
+ ],
+ "girder": [
+  "girder 是承重梁，hull girder 把船体视作梁"
+ ],
+ "uncertainty": [
+  "uncertainty about X 表示对某事不确定"
+ ],
+ "sagging": [
+  "船体中部相对两端向下弯，对照 hogging"
+ ],
+ "hogging": [
+  "船体中部相对两端向上弯，对照 sagging"
+ ],
+ "basis": [
+  "on the basis of 表依据，form the basis for 表奠定基础"
+ ],
+ "reflectin": [
+  "生物材料语境中的蛋白名称，注意区别 reflection"
+ ],
+ "biophotonics": [
+  "bio- 限定光学研究所涉及的生命系统"
+ ],
+ "open paths for": [
+  "for 后接潜在用途，也常说 open the way for"
+ ],
+ "tunable": [
+  "tune 调节，-able 表可调节"
+ ],
+ "properties": [
+  "材料语境中 properties 多指性能，如 optical properties"
+ ],
+ "public health crisis": [
+  "public health 整体限定 crisis 的领域"
+ ],
+ "literacy": [
+  "从读写能力延伸到某领域理解和运用信息的能力"
+ ],
+ "science literacy": [
+  "science 限定素养领域，也常见 scientific literacy"
+ ],
+ "psychological": [
+  "psychology 的形容词，修饰 effects、factors 等"
+ ],
+ "impact on": [
+  "the impact of X on Y 先读影响来源，再读承受方"
+ ],
+ "population": [
+  "研究中的 population 是目标总体，sample 是从中抽取的样本"
+ ],
+ "strengthen": [
+  "strengthen a claim 是增强说服力，strength 是名词"
+ ],
+ "trustworthiness": [
+  "trustworthy → trustworthiness，讨论结果值得信赖的程度"
+ ],
+ "qualitative": [
+  "qualitative data 侧重性质、经验和意义",
+  "qualitative methods 侧重描述、意义或过程"
+ ],
+ "quantitative": [
+  "quantitative data 以数量、测量结果表达",
+  "quantitative methods 借助计数或测量"
+ ],
+ "content analysis": [
+  "分析对象为文本等内容，中心词 analysis"
+ ],
+ "abstraction": [
+  "abstract 作动词可指提炼，abstraction 关注抽取共性的过程"
+ ],
+ "analytic": [
+  "analytic 与 analytical 都能修饰 method，表示用于分析的"
+ ],
+ "respond to": [
+  "respond 是动词，respond to X 中 to 引出回应对象",
+  "接危机时表示作出应对，response to 为名词形式"
+ ],
+ "tension": [
+  "tension between A and B 指两种需求难以同时满足"
+ ],
+ "seek to do": [
+  "seek to explain 表示尝试解释，语气比 want to 正式",
+  "seek to examine 说明研究所追求的目标"
+ ],
+ "thus": [
+  "承接推论，常放在 be 之后或实义动词之前"
+ ],
+ "relatively": [
+  "暗含比较基准，常修饰形容词或副词",
+  "搭配 authentic 可减弱绝对程度"
+ ],
+ "unexplored": [
+  "unexplored 表尚未探索，underexplored 表探索仍不充分"
+ ],
+ "literature": [
+  "the literature on X 指围绕某主题已有的文献"
+ ],
+ "to date": [
+  "时间从过去延续至今，常与现在完成时搭配"
+ ],
+ "a body of research": [
+  "body 把多项研究看作整体，谓语常用单数"
+ ],
+ "contrasting": [
+  "contrasting views 表示并列看时存在差异"
+ ],
+ "constitute": [
+  "A constitutes B 表 A 构成或可视为 B，可直接接宾语"
+ ],
+ "extension": [
+  "an extension of X 是从 X 延伸出来的事物"
+ ],
+ "present oneself": [
+  "present oneself as X 指把自己呈现为某种形象"
+ ],
+ "authentic": [
+  "authentic 强调真实可信，authenticity 是名词"
+ ],
+ "version": [
+  "a version of oneself 指某一面自我"
+ ],
+ "allow time for": [
+  "allow time for adjustment 是为调整留出时间"
+ ],
+ "downtime": [
+  "系统语境指停机时间，人的日程里可指休息时间"
+ ],
+ "emotional": [
+  "emotion → emotional，emotional support 指情感支持"
+ ],
+ "adjust": [
+  "adjust to change 是适应，adjust a setting 是调节"
+ ],
+ "adjustment": [
+  "make an adjustment to a plan 表调整方案"
+ ],
+ "readjustment": [
+  "re- 表再次，如 readjustment to school life"
+ ],
+ "adjustable": [
+  "adjustable height 指高度可以调节"
+ ],
+ "pilot study": [
+  "pilot 在此修饰 study，先小规模试行检验可行性"
+ ],
+ "pilot plant": [
+  "plant 在工程语境中指装置或工厂"
+ ],
+ "pilot-scale experiment": [
+  "pilot-scale 整体修饰 experiment，说明试验规模"
+ ],
+ "affective": [
+  "affect 在心理学中可指情感，注意和 effective 的首字母"
+ ],
+ "effective": [
+  "effective in doing sth. 说明在哪件事上有效",
+  "有效用 effective，高效用 efficient"
+ ],
+ "functioning": [
+  "functioning 强调实际运作状况，function 常指功能本身"
+ ],
+ "resting state": [
+  "作定语时常写 resting-state，如 resting-state activity"
+ ],
+ "connectivity": [
+  "connectivity 侧重各部分之间的连接状况"
+ ],
+ "in a personal capacity": [
+  "personal 限定以什么身份行事，与代表机构行事对照"
+ ],
+ "production capacity": [
+  "capacity 看能达到的生产规模，output 是实际产量"
+ ],
+ "capacity to learn": [
+  "不定式说明是哪一种能力"
+ ],
+ "out loud": [
+  "read out loud 读出声音，强调能听见"
+ ],
+ "the public": [
+  "the public 整体指公众，public opinion 中 public 作定语"
+ ],
+ "real-world": [
+  "real-world data 指实际环境中获得的数据"
+ ],
+ "treat … the same": [
+  "treat A and B the same 中 the same 说明对待方式"
+ ],
+ "evolve from A to B": [
+  "从 A 发展到 B，into B 更突出变成什么"
+ ],
+ "generation": [
+  "一代人用 a generation，energy generation 中指产生"
+ ],
+ "gathering place": [
+  "gathering 表用途，中心词是 place"
+ ],
+ "retail platform": [
+  "retail 限定平台服务的商业环节"
+ ],
+ "marketing tool": [
+  "marketing 限定工具的用途"
+ ],
+ "virtual reality": [
+  "virtual 描述由技术模拟的环境"
+ ],
+ "vital signs": [
+  "vital 与生命活动有关，signs 是可观察指标"
+ ],
+ "be closely connected with": [
+  "closely 描述关联程度，with 后接另一方"
+ ],
+ "be closely related to": [
+  "related to 常表示存在关联或涉及同一主题"
+ ],
+ "be associated with": [
+  "associated with 说明相关，是否有因果关系还需证据"
+ ],
+ "social change": [
+  "change 泛指变迁，changes 可列举多项具体变化"
+ ],
+ "deny": [
+  "deny doing 或 deny that，避免 deny to do"
+ ],
+ "an inevitable consequence": [
+  "inevitable 表无法避免，undeniable 表无法否认"
+ ],
+ "generally": [
+  "generally accepted 表普遍认可，仍给例外留空间"
+ ],
+ "excessive": [
+  "excessive 修饰名词，强调超出合理程度"
+ ],
+ "excess": [
+  "in excess of 表超过，excess capacity 表过剩产能"
+ ],
+ "spend time on": [
+  "spend time on + 名词，也可直接说 spend time doing"
+ ],
+ "detrimental to": [
+  "对谁有害用 to 引出对象"
+ ],
+ "personality": [
+  "personality development 关注人格形成，对照 personal development",
+  "personality traits 指人格特征"
+ ],
+ "adversely affect": [
+  "adversely 修饰 affect，宾语直接接受影响的对象"
+ ],
+ "background": [
+  "a background in X 指学习或从业背景"
+ ],
+ "experience": [
+  "不可数时指积累的经验，experience in teaching",
+  "experience a change 中作动词，直接接经历的事情"
+ ],
+ "experiences": [
+  "可数复数强调一段段具体经历"
+ ],
+ "rely on": [
+  "on 后接所依靠的人或事物"
+ ],
+ "reliance on": [
+  "reliance 是名词，仍保留 on 引出依靠对象"
+ ],
+ "build community": [
+  "community 不加冠词时可突出群体归属感"
+ ],
+ "personal": [
+  "personal information 指个人信息"
+ ],
+ "personalize": [
+  "personalize content 根据个人偏好调整内容"
+ ],
+ "personalization": [
+  "personalization of services 把定制服务的过程名词化"
+ ],
+ "personnel": [
+  "personnel 指机构人员，重音在末音节"
+ ],
+ "recommendation": [
+  "make a recommendation 提出建议，系统也能推荐内容"
+ ],
+ "form": [
+  "form a category 中作动词，a form of 中作名词"
+ ],
+ "engagement": [
+  "engagement with a post 指互动程度"
+ ],
+ "engage in": [
+  "in 后是参与的活动",
+  "engage in learning 参与学习活动"
+ ],
+ "engage with": [
+  "with 后是互动的对象"
+ ],
+ "post": [
+  "a post 是一条帖子，post a comment 中是发布"
+ ],
+ "follow": [
+  "a follow 是一次关注，follow an account 中为动词"
+ ],
+ "share": [
+  "share a link 表转发链接，shares 可计转发次数"
+ ],
+ "consist of": [
+  "整体作主语，of 后列举组成部分"
+ ],
+ "click on": [
+  "on 引出点击对象，如 click on a link"
+ ],
+ "infect": [
+  "infect someone with a virus，受感染的人作直接宾语"
+ ],
+ "inner ear": [
+  "inner 标明耳的解剖部位"
+ ],
+ "lead to": [
+  "这里的 to 是介词，可接名词或 doing"
+ ],
+ "hearing loss": [
+  "loss 是中心词，hearing 说明失去的是哪种能力"
+ ],
+ "potentially": [
+  "只说明存在可能，保留不确定性"
+ ],
+ "inevitably": [
+  "强调结果难以避免，力度明显强于 potentially"
+ ],
+ "undeniably": [
+  "强调判断难以否认，关乎论断可信度"
+ ],
+ "computing": [
+  "computing power 是计算能力，computing 在此限定用途"
+ ],
+ "telecommunications": [
+  "学科或产业名称通常保留末尾 s"
+ ],
+ "advance": [
+  "an advance in X 表某领域的一项进步"
+ ],
+ "recent advances": [
+  "复数指近来多项发展，in 引出领域"
+ ],
+ "advanced technology": [
+  "advanced 修饰技术所达到的发展水平"
+ ],
+ "in advance": [
+  "表示提前，介词短语整体作时间状语"
+ ],
+ "travel to work": [
+  "to 后的 work 指工作地点，对照 work from home"
+ ],
+ "hangover": [
+  "a hangover from X 可比喻以前留下的影响"
+ ],
+ "lockdown": [
+  "during lockdown 交代封控期间"
+ ],
+ "post-lockdown": [
+  "post- 给出封控结束后的时间关系"
+ ],
+ "post-processing": [
+  "post- 指主要处理步骤之后的加工"
+ ],
+ "preprocessing": [
+  "pre- 指主体处理之前的准备"
+ ],
+ "probably": [
+  "probably 表可能性较大，比 possibly 更有把握"
+ ],
+ "subjective": [
+  "subjective judgment 取决于个人感受"
+ ],
+ "well-being": [
+  "well-being 涵盖身心状态，通常不可数",
+  "well-being 指整体福祉，of 后指明谁的福祉"
+ ],
+ "life satisfaction": [
+  "satisfaction with life 也可压缩成 life satisfaction"
+ ],
+ "satisfy the requirements": [
+  "satisfy 在这里表示达到标准，也可用 meet"
+ ],
+ "the best path to": [
+  "to 后接目标，可接名词或动名词"
+ ],
+ "close friends": [
+  "close 修饰关系亲近，词尾读清辅音 /s/"
+ ],
+ "the number of": [
+  "中心是 number，作主语通常接单数谓语",
+  "the 指向确定的总数，中心词是 number",
+  "中心是 number，of 后复数名词不改变它的单数形式"
+ ],
+ "a number of": [
+  "相当于 several，后接复数名词和复数谓语",
+  "表示若干，a number of patients 通常接复数谓语"
+ ],
+ "partly": [
+  "partly because of 只说明部分原因"
+ ],
+ "because of": [
+  "介词短语后接名词，because 后接分句"
+ ],
+ "widely": [
+  "widely 可说明覆盖面或范围，如 widely used"
+ ],
+ "content": [
+  "网络语境多指内容，通常不可数"
+ ],
+ "be supportive of": [
+  "supportive of a view 表支持某种看法"
+ ],
+ "be compatible with": [
+  "compatible with 表示能共存或协调运作"
+ ],
+ "respondent": [
+  "respondent 指作答者，response 指答复本身",
+  "调查研究中指提供回答的人"
+ ],
+ "be comfortable with doing": [
+  "with 是介词，后接 doing 描述能自在地做某事"
+ ],
+ "achiever": [
+  "a high achiever 是成绩突出的人"
+ ],
+ "creative": [
+  "creative 修饰人或想法，creativity 表创造力"
+ ],
+ "childhood": [
+  "in childhood 表儿童时期，childhood experiences 指童年经历"
+ ],
+ "fall off": [
+  "数值或水平作主语时指下降，注意和 fall off a bike 区分"
+ ],
+ "reach the age of 18": [
+  "reach 直接接年龄，也可以写 turn 18"
+ ],
+ "role identity": [
+  "role 限定身份认同的来源"
+ ],
+ "integrate into": [
+  "把 A 融入 B，主动式为 integrate A into B"
+ ],
+ "report": [
+  "report doing 描述本人报告的行为，report that 引出陈述"
+ ],
+ "higher levels of use": [
+  "先读更高水平，of use 说明比较的是使用程度"
+ ],
+ "enable sb. to do": [
+  "动作由 sb. 发出，被动写成 be enabled to do"
+ ],
+ "art historian": [
+  "art 指研究领域，historian 是研究者"
+ ],
+ "statue": [
+  "statue 是雕像，对照表示身份或状态的 status"
+ ],
+ "otherwise": [
+  "otherwise 指假如没有前述条件"
+ ],
+ "impractical": [
+  "表示实行起来不现实，未必在理论上不可能"
+ ],
+ "transform": [
+  "transform A into B 将 A 变成 B"
+ ],
+ "transformation": [
+  "the transformation of X 指 X 的转变过程"
+ ],
+ "transformative force": [
+  "transformative 修饰 force，表示有能力带来深刻改变"
+ ],
+ "growth": [
+  "growth in X 表 X 的增长，growth of X 可指事物发展"
+ ],
+ "value": [
+  "create value 表创造价值，values 也可指价值观"
+ ],
+ "master": [
+  "master a skill 是掌握技能"
+ ],
+ "participate in": [
+  "in 后接参与的活动"
+ ],
+ "fully": [
+  "fully participate 强调参与程度"
+ ],
+ "what it means to do": [
+  "what 引出所指的含义，to do 点明讨论的行为"
+ ],
+ "follow trends closely": [
+  "closely 指持续密切关注，修饰 follow"
+ ],
+ "new ways of doing": [
+  "of 后接 doing，也可用 ways to do"
+ ],
+ "deliver a service": [
+  "deliver 表提供服务，宾语常为 service 或 care"
+ ],
+ "everyday practices": [
+  "everyday 作形容词，every day 作时间状语"
+ ],
+ "enormous": [
+  "enormous 修饰程度或数量很大的事物"
+ ],
+ "entire": [
+  "the entire enterprise 从整体看待这项事业"
+ ],
+ "enterprise": [
+  "enterprise 可指公司，也可指规模较大的事业"
+ ],
+ "be of great importance": [
+  "of 加抽象名词，相当于 very important"
+ ],
+ "be of no consequence": [
+  "no 限定 consequence，整体意为无足轻重"
+ ],
+ "digital signature": [
+  "digital 修饰签名的形式"
+ ],
+ "transfer": [
+  "transfer A from B to C 关注转移路径"
+ ],
+ "transferred files": [
+  "过去分词放在名词前，说明文件已被传送"
+ ],
+ "computer code": [
+  "code 指程序代码时通常不可数"
+ ],
+ "a trusted source": [
+  "trusted 表受到信赖，trustworthy 强调值得信赖"
+ ],
+ "acknowledge": [
+  "acknowledge that 后接承认的事实"
+ ],
+ "exemplify": [
+  "用具体事例说明抽象问题，直接接被说明的对象"
+ ],
+ "automaker": [
+  "auto 与 maker 合成，指制造汽车的企业"
+ ],
+ "overcome a challenge": [
+  "overcome 的过去式是 overcame，过去分词仍为 overcome"
+ ],
+ "ever more": [
+  "ever 加强比较级，表示持续增加"
+ ],
+ "vehicle": [
+  "vehicle 可以指车辆，也可比喻传递观念的媒介"
+ ],
+ "innovative": [
+  "innovative 强调有新意，innovation 是名词"
+ ],
+ "3D imaging": [
+  "3D 限定成像的空间维度"
+ ],
+ "hold promise": [
+  "hold promise for 表对某用途有潜力，效果尚未确定"
+ ],
+ "enhance": [
+  "enhance accuracy 表提高准确性"
+ ],
+ "preciseness": [
+  "表示精确这一性质，技术写作也常用 precision"
+ ],
+ "surgical operation": [
+  "operation 与 surgical 搭配指外科手术"
+ ],
+ "relentless": [
+  "relentless 表持续不停，常修饰 pursuit 或 pressure"
+ ],
+ "pursue": [
+  "pursue a goal 持续追求某个目标"
+ ],
+ "the pursuit of": [
+  "pursue 转为名词后用 of 接目标"
+ ],
+ "interfere with": [
+  "with 后接受到妨碍的过程"
+ ],
+ "attainment": [
+  "attainment of a goal 关注目标的实现"
+ ],
+ "illustrate": [
+  "illustrate X with an example 用例子说明 X"
+ ],
+ "digital preservation": [
+  "digital 可限定保存对象或保存方式"
+ ],
+ "community": [
+  "a community of educators 指具有共同身份的群体"
+ ],
+ "educator": [
+  "educate 加 -or 指从事教育的人"
+ ],
+ "media professional": [
+  "professional 在此是名词，media 限定行业"
+ ],
+ "state partner": [
+  "state 修饰 partner，具体指州级还是国家层面取决于语境"
+ ],
+ "designed environment": [
+  "designed 作过去分词，说明环境经过人为设计"
+ ],
+ "foster": [
+  "foster motivation 指为动机发展创造条件"
+ ],
+ "motivation": [
+  "motivation to learn 用不定式点明行动"
+ ],
+ "digital literacy": [
+  "digital 限定素养所涉及的环境和技能"
+ ],
+ "focus on": [
+  "on 后接名词或动名词，指出注意力落在哪里"
+ ],
+ "project-based": [
+  "based 与前面的 project 连写成定语，如 project-based learning"
+ ],
+ "under what circumstances": [
+  "under 引出成立条件。嵌入句中通常用陈述语序"
+ ],
+ "digital marketing": [
+  "digital 标明营销所用渠道"
+ ],
+ "agency": [
+  "agency 可指服务机构，在社会科学中也可指能动性"
+ ],
+ "be considered": [
+  "be considered effective 后接评价，be considered a problem 后接名词"
+ ],
+ "better": [
+  "good 或 well 的比较级，比较对象可由上下文补全"
+ ],
+ "a mix of": [
+  "a mix of A and B 先说组合再列成分"
+ ],
+ "employ a method": [
+  "employ 在此意为采用，方法作主语可写 was employed"
+ ],
+ "data analysis": [
+  "analysis 是中心词，data 指分析对象"
+ ],
+ "due to": [
+  "due to 后接原因名词组，多个原因可共用 to"
+ ],
+ "course schedule": [
+  "schedule 是中心词，course 限定安排对象"
+ ],
+ "social interaction": [
+  "interaction with 强调互动对象，between 引出双方"
+ ],
+ "require sb. to do": [
+  "sb. 是 do 的执行者，被动式为 be required to do"
+ ],
+ "take responsibility": [
+  "for 后说明承担责任的事项"
+ ],
+ "self-regulation": [
+  "self- 表动作指向自身，如学习者管理自己的进度"
+ ],
+ "research findings": [
+  "findings 常用复数指研究得出的具体发现"
+ ],
+ "support a hypothesis": [
+  "support 表提供支持，不等于最终证明"
+ ],
+ "overt": [
+  "overt behaviour 是可外显观察的行为，对照 covert"
+ ],
+ "self-assessment": [
+  "self- 表评估者和评估对象是同一个人"
+ ],
+ "correct response": [
+  "correct 限定作答是否正确"
+ ],
+ "trial": [
+  "a trial 可指一次尝试或试验中的一轮"
+ ],
+ "in other words": [
+  "后面的句子换个说法重述前面的意思"
+ ],
+ "higher education": [
+  "higher 指教育阶段，整个词组作领域名称"
+ ],
+ "in the … context": [
+  "把范围放在 context 前或写成 in the context of X"
+ ],
+ "promote integration": [
+  "integration of A into B 说明将什么融入哪里"
+ ],
+ "classroom practice": [
+  "practice 指实际教学活动时常不可数"
+ ],
+ "educational policy": [
+  "policy 可指政策领域，policies 指具体政策"
+ ],
+ "have been done": [
+  "program 可指教育项目，语境决定是否为程序"
+ ],
+ "be designed to do": [
+  "to do 说明设计目标，不保证已达成"
+ ],
+ "cater to": [
+  "to 后接需求或人群，如 cater to different needs"
+ ],
+ "ever-changing": [
+  "ever- 表持续变化，整体放在名词前"
+ ],
+ "educational market": [
+  "market 指教育产品或服务的供需环境"
+ ],
+ "explicit": [
+  "explicit about X 表直接明确地说明 X"
+ ],
+ "implicit": [
+  "implicit in X 表某层意思隐含其中"
+ ],
+ "mechanism": [
+  "mechanism for doing 描述安排，mechanism of X 可讲运行机理"
+ ],
+ "between regions": [
+  "between 关注区域之间的移动或关系"
+ ],
+ "relocation": [
+  "relocation of X 指 X 的重新安置，to 标终点"
+ ],
+ "human resources": [
+  "常用复数，指人力资源这一整体"
+ ],
+ "quite a number of": [
+  "quite 加强 a number of 的数量意味，后接复数名词"
+ ],
+ "psychologist": [
+  "psychology 研究心理，psychologist 指研究者或从业者"
+ ],
+ "argue that": [
+  "argue 在学术语境中常指提出并论证观点",
+  "后面接作者论证的主张"
+ ],
+ "creativity": [
+  "creative 形容有创造力，creativity 指这种能力"
+ ],
+ "positively": [
+  "positively related 表正相关，不等于产生有益效果"
+ ],
+ "conclusion": [
+  "draw a conclusion from data 表根据数据作出推断"
+ ],
+ "be based on": [
+  "on 后引入判断的基础或证据"
+ ],
+ "collect data": [
+  "collect 是获取数据，analyse 是处理数据"
+ ],
+ "response to": [
+  "to 后接引发反应的事情"
+ ],
+ "newly released": [
+  "newly 修饰过去分词 released，合起来修饰名词"
+ ],
+ "curricular guideline": [
+  "curricular 指向课程领域，guideline 说明指导原则"
+ ],
+ "a book entitled …": [
+  "entitled 后接书名，相当于 that is entitled"
+ ],
+ "be entitled to do": [
+  "to do 接可享有的权利，注意区别于书名用法"
+ ],
+ "distance education": [
+  "distance 修饰教育方式"
+ ],
+ "as it is today": [
+  "as 指处于某种状态，it 回指前面的事物"
+ ],
+ "against the background of": [
+  "against 引出衬托当前讨论的历史或社会背景"
+ ],
+ "program": [
+  "教育语境中指课程或培养项目"
+ ],
+ "be developed to": [
+  "这里 to 引出开发目的，后接原形"
+ ],
+ "the sharing of": [
+  "将 share X 名词化为 the sharing of X"
+ ],
+ "educational resources": [
+  "resources 常用复数，educational 限定用途"
+ ],
+ "facilitate communication": [
+  "facilitate 直接接名词，强调让交流更顺畅"
+ ],
+ "reveal": [
+  "reveal that 常用数据或研究作主语"
+ ],
+ "gamification": [
+  "game 相关机制用于原本并非游戏的活动"
+ ],
+ "gamified teaching": [
+  "gamified 是过去分词作定语，表示教学加入了游戏机制"
+ ],
+ "pedagogy": [
+  "关注教学理念与方法，teaching 更侧重教学活动"
+ ],
+ "as … as": [
+  "中间用原级，第二个 as 后给比较对象"
+ ],
+ "in terms of": [
+  "限定比较角度，后接名词短语"
+ ],
+ "introduce": [
+  "introduce A to B 可指介绍，也可指引入新方法"
+ ],
+ "investigate": [
+  "直接接研究对象，或用 whether 引出待查问题"
+ ],
+ "possible applications": [
+  "application 在这里是用途，possible 表尚待验证"
+ ],
+ "language teaching": [
+  "language 指教授的对象"
+ ],
+ "gamified classroom": [
+  "gamified 修饰课堂活动的组织方式"
+ ],
+ "offer insights into": [
+  "从研究或发现的角度说它提供了哪些见解"
+ ],
+ "gain insight into": [
+  "从理解者角度说对现象有了更深认识"
+ ],
+ "develop a framework": [
+  "develop 后接所构建的对象，for 后接用途"
+ ],
+ "social sciences": [
+  "social 限定学科领域，学科群常用复数"
+ ],
+ "conduct a survey": [
+  "用 conduct 表实施调查，respond to 表回答调查"
+ ],
+ "undergraduate": [
+  "本科阶段的学生，作定语也可修饰 education"
+ ],
+ "be aware of": [
+  "of 接名词，接完整分句可以用 aware that"
+ ],
+ "awareness": [
+  "raise awareness of X 提高对 X 的认识"
+ ],
+ "regarding": [
+  "介词，直接接主题，意思接近 concerning"
+ ],
+ "academic integrity": [
+  "integrity 在此讲诚信，在 data integrity 中可指完整性"
+ ],
+ "examine": [
+  "examine how 后接完整陈述语序，说明考察的问题",
+  "examine 强调仔细考察，直接接对象"
+ ],
+ "individual differences": [
+  "individual differences in X 指不同人在 X 上的差异"
+ ],
+ "persistence": [
+  "persistence in doing 指坚持，persistence of X 指持续存在"
+ ],
+ "physical education": [
+  "physical education 常缩作 PE"
+ ],
+ "cognitive evaluation theory": [
+  "中心词 theory，前面说明理论名称"
+ ],
+ "use A as B": [
+  "A 是所用对象，B 是它扮演的角色"
+ ],
+ "switch to": [
+  "switch from A to B 标出更改前后的方案"
+ ],
+ "stick with": [
+  "with 后接继续采用的对象，常暗示有别的选择"
+ ],
+ "as long as": [
+  "条件从句可顺读成“只要……就……”，也能表示时间长度"
+ ],
+ "feasible": [
+  "feasible 强调现实条件允许，desirable 强调值得做"
+ ],
+ "feasibility": [
+  "assess the feasibility of doing 评估能否做成"
+ ],
+ "feasibility study": [
+  "feasibility 限定研究目的，先论证能否实行"
+ ],
+ "cross-sectional analysis": [
+  "cross-sectional 强调横向比较，对照追踪变化的 longitudinal"
+ ],
+ "preliminary": [
+  "preliminary findings 指仍需进一步检验的发现"
+ ],
+ "confirmation": [
+  "confirmation of X 指对 X 的证实，常搭配 provide"
+ ],
+ "derive A from B": [
+  "从已有依据 B 推导出 A，宾语 A 先出现"
+ ],
+ "be derived from": [
+  "主语是推导所得的结果，from 后才给出依据"
+ ],
+ "theoretical model": [
+  "model 组织假设，theoretical 限定其理论性质"
+ ],
+ "over the period of": [
+  "over 强调跨越的时间，也可写 over a ten-year period"
+ ],
+ "regulation": [
+  "regulations 可数时指具体规定，不可数时可指监管"
+ ],
+ "be restricted by": [
+  "by 引入施加限制的因素，to 可引出限定范围"
+ ],
+ "find ways to do": [
+  "ways 后的不定式点明要完成的事"
+ ],
+ "incur": [
+  "主语承担不利后果，直接接 costs 或 penalties"
+ ],
+ "incur sanctions": [
+  "受制裁的一方 incur sanctions，施加方 impose sanctions"
+ ],
+ "incur costs": [
+  "主语是承担费用的一方，costs 用复数表示各项开销"
+ ],
+ "imaginative": [
+  "imaginative 指有创意，imaginary 指想象出来的"
+ ],
+ "initiative": [
+  "an initiative to do 是为某目标提出的新举措"
+ ],
+ "accelerate": [
+  "accelerate a process 强调让进程加快"
+ ],
+ "power sector": [
+  "power 在此表示电力，sector 表行业"
+ ],
+ "decarbonization": [
+  "de- 表减少或移除，常与 accelerate 搭配"
+ ],
+ "from a … perspective": [
+  "from 标出从哪个角度来观察"
+ ],
+ "propose": [
+  "propose a plan 提出计划，propose doing 建议某做法"
+ ],
+ "pathway": [
+  "a pathway to X 把达到目标的过程比作路径"
+ ],
+ "rely on A to do B": [
+  "依靠 A 去做 B，A 也是后面动作的执行者"
+ ],
+ "a lack of": [
+  "of 后给出不足的东西，如 a lack of data"
+ ],
+ "commitment": [
+  "commitment to doing 中 to 是介词，表示投入或承诺"
+ ],
+ "decentralization": [
+  "关注权力从中心向各处下放，对照 centralization"
+ ],
+ "distortion": [
+  "distortion of X 指 X 被扭曲或偏离原状"
+ ],
+ "social welfare": [
+  "welfare 指整个社会的福祉，通常不可数"
+ ],
+ "so … that": [
+  "so 加形容词或副词，that 给出达到这一程度产生的结果"
+ ],
+ "sophisticated": [
+  "sophisticated algorithm 强调设计精巧复杂"
+ ],
+ "eventual": [
+  "eventual 修饰名词，表示经过过程后最终出现的"
+ ],
+ "eventually": [
+  "修饰动词或整句，如 eventually led to"
+ ],
+ "geopolitical": [
+  "geo- 表地理因素，political 指政治层面"
+ ],
+ "alliance": [
+  "form an alliance with X 与 X 结盟"
+ ],
+ "result in": [
+  "左边是起因，in 后出现结果，可接 doing"
+ ],
+ "result from": [
+  "先说结果，from 后追到起因"
+ ],
+ "use A to do B": [
+  "A 是工具，to 后说明要完成的动作"
+ ],
+ "growing concern": [
+  "growing 描述关注或担忧正在增强，about 引出对象"
+ ],
+ "heighten": [
+  "heighten interest 表使程度增强，height 是相关名词"
+ ],
+ "heighten interest in": [
+  "in 后接感兴趣的领域，heighten 说明程度增加"
+ ],
+ "renewable": [
+  "renewable energy 可以再生，对照 non-renewable"
+ ],
+ "energy source": [
+  "source 是中心词，如 solar power is an energy source"
+ ],
+ "fossil fuel": [
+  "fossil 修饰来源，列举煤、石油时常用 fossil fuels"
+ ],
+ "cost more than": [
+  "cost 的主语通常是要付出代价的事物，than 后给比较对象"
+ ],
+ "in the process of": [
+  "of 后接活动名词或动名词，强调正在进行"
+ ],
+ "a few": [
+  "修饰复数可数名词，a few 表有一些，few 表很少"
+ ],
+ "hegemony": [
+  "hegemony over X 表对某领域或群体的支配地位"
+ ],
+ "retain": [
+  "retain control 表保有已经取得的控制权"
+ ],
+ "ascendancy": [
+  "gain ascendancy 表取得优势，over 接所超越的对象"
+ ],
+ "retain control": [
+  "用 over 引出控制的对象"
+ ],
+ "developed countries": [
+  "developed 是已发展到的状态，developing 强调过程"
+ ],
+ "white paper": [
+  "固定文体名，指阐明政策或立场的文件"
+ ],
+ "underestimate": [
+  "under- 指估计偏低，常接 impact 或 risk"
+ ],
+ "aggression": [
+  "可指敌对行为或侵略，aggressive 是形容词"
+ ],
+ "propaganda": [
+  "propaganda 强调传播目的，形式上通常不可数"
+ ],
+ "disinformation": [
+  "disinformation 强调有意误导，misinformation 不一定故意"
+ ],
+ "sway public opinion": [
+  "sway 作动词，比喻使公众看法转向"
+ ],
+ "overestimate": [
+  "over- 指估计偏高，与 underestimate 对读"
+ ],
+ "pole-mounted": [
+  "还原为 mounted on a pole，合成定语放在名词前"
+ ],
+ "rip current": [
+  "rip 限定水流类型，current 在这里是水流"
+ ],
+ "identify": [
+  "identify 指认出是什么，常接人、对象或问题"
+ ],
+ "detect": [
+  "detect 指发现有某物存在，未必知道其身份"
+ ],
+ "send alerts to": [
+  "to 引出收到警报的人或设备"
+ ],
+ "nearby": [
+  "nearby 可修饰名词，也可作副词，如 live nearby"
+ ],
+ "take video of": [
+  "of 指镜头拍摄的对象，也可说 record a video of"
+ ],
+ "the role of A in B": [
+  "A 是发挥作用者，B 是发生作用的过程"
+ ],
+ "delivery": [
+  "event delivery 指活动的组织落实，service delivery 指提供服务"
+ ],
+ "with a particular focus on": [
+  "放在句末可收窄前文范围，on 后接关注对象"
+ ],
+ "contribution to": [
+  "to 是介词，可接 maintaining 等动名词"
+ ],
+ "maintain public safety": [
+  "maintain 强调让已有状态持续下去"
+ ],
+ "exploit": [
+  "exploit variation 指利用差异来研究问题，语气取决于宾语"
+ ],
+ "exogenous": [
+  "exogenous 表来自系统外部，对照 endogenous"
+ ],
+ "variation in": [
+  "in 后接发生变化或存在差异的量"
+ ],
+ "migrant": [
+  "migrant 泛指迁移者，immigrant 从迁入地角度命名"
+ ],
+ "be driven by": [
+  "by 引出推动变化的力量，driven 是 drive 的过去分词"
+ ],
+ "trade integration": [
+  "trade 限定一体化发生的领域"
+ ],
+ "estimate the impact of A on B": [
+  "先读估计 A 的影响，再看 on 后影响落到谁身上"
+ ],
+ "institution": [
+  "institution 可指机构，也可指社会制度，如 economic institutions"
+ ],
+ "at home": [
+  "和 abroad 对照时顺读为在本国"
+ ],
+ "shed light on": [
+  "light 比喻理解，on 后给出需要解释的问题"
+ ],
+ "superpower": [
+  "国际关系中指实力强大的国家"
+ ],
+ "ability to do": [
+  "不定式给出能做什么，比较 capacity for + 名词"
+ ],
+ "crisis": [
+  "复数是 crises，a crisis in X 指某领域的危机"
+ ],
+ "military strength": [
+  "strength 在此泛指力量或实力"
+ ],
+ "evolve with": [
+  "with 说明伴随变化的条件，into 强调演变后的形态"
+ ],
+ "the extent to which": [
+  "先读程度，再顺着 which 后的完整主谓读出被衡量的关系"
+ ],
+ "diplomatic relations": [
+  "relations 用复数指正式的国家间往来"
+ ],
+ "be related to": [
+  "to 后接相关对象，表达相关未必表因果",
+  "related to relevance feedback 整体可以后置修饰 question"
+ ],
+ "cross-border": [
+  "cross-border 作前置定语，作状语可以写 across borders"
+ ],
+ "merger": [
+  "a merger between A and B 强调双方合并"
+ ],
+ "acquisition": [
+  "the acquisition of B by A 中 B 是被收购方"
+ ],
+ "merger and acquisition": [
+  "并称通常用复数 mergers and acquisitions，缩写 M&A"
+ ],
+ "interaction between A and B": [
+  "between 把互动双方置于并列位置"
+ ],
+ "mitigation": [
+  "mitigate → mitigation，减轻问题的成因或影响"
+ ],
+ "adaptation": [
+  "adaptation to X 表适应已有或预期的变化"
+ ],
+ "non-cooperative game": [
+  "non- 否定 cooperative，这里指博弈论中的非合作博弈"
+ ],
+ "substitute": [
+  "substitute A for B 是用 A 替换 B，a substitute for B 是替代品"
+ ],
+ "protect against": [
+  "against 后接需要防范的风险或损害"
+ ],
+ "climate impacts": [
+  "impacts 用复数指气候带来的多种具体影响"
+ ],
+ "law reform": [
+  "law 限定改革领域，reform 既可指过程也可指举措"
+ ],
+ "parental": [
+  "parental attitude 指父母的态度，区别于 parent 作名词"
+ ],
+ "behaviour": [
+  "英式拼写 behaviour，美式拼写 behavior"
+ ],
+ "either strategy alone": [
+  "either 加单数名词，alone 强调只采用其中一种"
+ ],
+ "the combination of A and B": [
+  "名词中心是 combination，A 与 B 由 and 并列"
+ ],
+ "preliminary evidence": [
+  "preliminary 限定证据仍处初步阶段，evidence 通常不可数"
+ ],
+ "generally accepted": [
+  "generally 限定接受范围，accepted 表被认可"
+ ],
+ "at least": [
+  "给出下限，实际数量可能更大"
+ ],
+ "at most": [
+  "给出上限，实际数量可能更小"
+ ],
+ "one in ten": [
+  "按每十人中一人来理解，in 后是总体基数"
+ ],
+ "a tenth of": [
+  "a tenth 是十分之一，of 后给出总体"
+ ],
+ "disability": [
+  "a disability 可指某一种障碍，people with disabilities 指相关人群"
+ ],
+ "ignore": [
+  "ignore 直接接忽视的对象，被动为 be ignored"
+ ],
+ "screening program": [
+  "screening 说明项目用于筛查"
+ ],
+ "information on": [
+  "on 后接信息涉及的主题，information 通常不可数"
+ ],
+ "immigration": [
+  "从迁入地看是 immigration，从迁出地看是 emigration"
+ ],
+ "referral": [
+  "医疗语境可指转诊，refer someone to a specialist 是动词说法"
+ ],
+ "be unable to do": [
+  "to 后接原形，过去无法做可写 were unable to"
+ ],
+ "analysis / analyses": [
+  "analysis 单数，analyses 复数，拼写变化在倒数第二个字母"
+ ],
+ "observation": [
+  "direct observation 侧重观察方法，observations 也可指具体观察结果"
+ ],
+ "on the spot": [
+  "作状语说明当场发生，如 ask on the spot"
+ ],
+ "on-the-spot questions": [
+  "on the spot 放在名词前变成带连字符的复合定语"
+ ],
+ "interaction with": [
+  "with 引出互动对象，between 引出双方"
+ ],
+ "interact with": [
+  "interact 是动词，仍用 with 连接对方"
+ ],
+ "generate ideas": [
+  "generate 强调产生新想法，ideas 是产生的内容"
+ ],
+ "biochemical": [
+  "bio- 和 chemical 共同限定过程属于生物化学层面"
+ ],
+ "senescence": [
+  "侧重生物体或细胞衰老的过程"
+ ],
+ "lifespan": [
+  "healthy lifespan 指健康生存的年限"
+ ],
+ "prolong": [
+  "prolong 直接接持续一段时间的事物，如 lifespan"
+ ],
+ "prolong the service life of": [
+  "of 后接设备或材料，service life 是使用寿命"
+ ],
+ "periodically": [
+  "关注发生频率，表示隔一段时间重复"
+ ],
+ "predominantly": [
+  "关注占比，表示主要由某类构成"
+ ],
+ "precisely": [
+  "关注精确程度，也可用来强调恰好如此"
+ ],
+ "sustainability": [
+  "sustainable → sustainability，侧重能否长期维持"
+ ],
+ "exacerbate": [
+  "宾语一般是已有的不利情况，如 exacerbate a problem"
+ ],
+ "mitigate": [
+  "mitigate risks 指减轻风险，不保证消除"
+ ],
+ "redistribution": [
+  "re- 表重新，of 后接被重新分配的对象"
+ ],
+ "species": [
+  "单复数同形，靠 one、many 或谓语判断"
+ ],
+ "many of which": [
+  "many 指前面复数先行词中的许多个，of which 引出补充说明"
+ ],
+ "potential challenges": [
+  "potential 强调挑战可能出现，diverse 强调种类不同"
+ ],
+ "claim": [
+  "claim that 报告某种说法，证据是否充分还需判断"
+ ],
+ "serve as": [
+  "as 引出所起的作用，如 serve as a guide"
+ ],
+ "pull A and B together": [
+  "把分散的 A 和 B 汇集到一起，together 说明结果"
+ ],
+ "establish a reputation as": [
+  "as 后接以何种身份出名，for 后接因何出名"
+ ],
+ "consultant": [
+  "consultant 侧重提供专业建议的角色"
+ ],
+ "expert": [
+  "expert in a field 指对某一领域有专长的人"
+ ],
+ "relevance feedback": [
+  "relevance 限定反馈针对检索结果的相关程度"
+ ],
+ "present A to B": [
+  "A 是展示的材料，to B 表示给谁看"
+ ],
+ "information gained": [
+  "gained 后置修饰 information，可展开为 that is gained"
+ ],
+ "maximize efficiency": [
+  "把效率作为要尽量提高的量，maximize 直接接宾语"
+ ],
+ "minimize uncertainty": [
+  "把不确定性作为要尽量降低的量，对照 maximize"
+ ],
+ "elderly patient": [
+  "elderly 形容年龄，患者复数写 elderly patients"
+ ],
+ "multimorbidity": [
+  "multi- 指多种，关注同一个人同时患有多种慢性病"
+ ],
+ "be present in": [
+  "present 作形容词，in 引出存在范围"
+ ],
+ "one of the largest": [
+  "one 是中心，largest 后面的可数名词用复数"
+ ],
+ "doubling time": [
+  "doubling 说明达到原来两倍所需的时间"
+ ],
+ "drastically": [
+  "表示变化幅度大，常与 reduce、change 搭配"
+ ],
+ "on several occasions": [
+  "occasion 表一次发生的场合，on 引出次数"
+ ],
+ "agricultural": [
+  "agriculture 的形容词，修饰 transition 等名词"
+ ],
+ "Industrial Revolution": [
+  "专有事件名通常大写，正文中常接在 the 后面"
+ ],
+ "such as": [
+  "后面列举前一类别的具体成员，例子和类别要匹配"
+ ],
+ "solar energy collector": [
+  "中心词 collector 是收集装置，solar energy 说明收集什么"
+ ],
+ "heat exchanger": [
+  "heat 限定交换的对象，exchanger 是设备"
+ ],
+ "solar radiation": [
+  "solar 修饰辐射来源，radiation 作物理量一般不可数"
+ ],
+ "internal energy": [
+  "internal 修饰 energy，物理语境中是内能"
+ ],
+ "transport medium": [
+  "medium 在此是承载传递过程的介质"
+ ],
+ "heat transfer medium": [
+  "heat transfer 整体限定 medium 的用途"
+ ],
+ "question": [
+  "question 作动词表示质疑，后面直接接所质疑的对象"
+ ],
+ "availability": [
+  "availability 看资源是否可供使用"
+ ],
+ "accessibility": [
+  "accessibility 看使用者是否能够获取或使用"
+ ],
+ "career information": [
+  "career 限定信息内容，information 通常不可数"
+ ],
+ "rural": [
+  "rural areas 与 urban areas 对照，描述地区性质"
+ ],
+ "county": [
+  "county 是行政区，复数 counties，别看成 country"
+ ],
+ "question the reliability of": [
+  "question 作动词，of 引出可靠性受到质疑的对象"
+ ],
+ "affirm": [
+  "affirm that 公开肯定一个立场，confirm 常关注事实得到核实"
+ ],
+ "humanity": [
+  "humanity 在比例表达中指全人类，也可指人性"
+ ],
+ "rightfully": [
+  "修饰动作，强调按理应当或有正当理由"
+ ],
+ "conflict resolution": [
+  "resolution 在这里表示解决，conflict 是需要处理的对象"
+ ],
+ "be an active part of": [
+  "of 后接参与的整体，active 强调积极投入"
+ ],
+ "make up": [
+  "部分作主语，整体或比例作宾语，如 women make up half"
+ ],
+ "account for": [
+  "接比例表示占，接现象也可表示解释其原因"
+ ],
+ "be tied to": [
+  "to 后是紧密关联或依赖的对象"
+ ],
+ "alter": [
+  "alter a system 改变系统，altered 是已经发生改变的状态"
+ ],
+ "ecosystem": [
+  "eco- 限定系统是生态系统，常与 natural 搭配"
+ ],
+ "a wide range of": [
+  "of 后列出范围涵盖的对象，wide 强调种类广"
+ ],
+ "goods and services": [
+  "goods 指有形产品，services 指提供的服务"
+ ],
+ "outbreak": [
+  "outbreak of X 指疾病等突然发生的一次事件"
+ ],
+ "circumstance": [
+  "复数 circumstances 常表示影响事件的一组条件"
+ ],
+ "in parallel": [
+  "多个研究同时进行，with 可接另一项并行工作"
+ ],
+ "in sequence": [
+  "依次进行，和 in parallel 对照"
+ ],
+ "determinant": [
+  "a determinant of X 是影响 X 的关键因素"
+ ],
+ "severity": [
+  "severe → severity，of 后接所衡量的问题"
+ ],
+ "there is potential to do": [
+  "there is potential to do 表示事情有实现的可能，尚未实现"
+ ],
+ "infectious agent": [
+  "agent 在这里是引起感染的病原体"
+ ]
+};
+// Headwords and chunks occurring outside the original glossary. Keep source IDs stable.
+const contextLexicon={
+ '研究与方法':[
+  [2,'researcher','研究人员','research 通常不按人或篇计数。a researcher 指研究者，a study 指一项研究。'],
+  [8,'psychology','心理学','和 sociology 并列，两个词都是学科名称。psychological 则用来修饰 impact 等名词。'],
+  [8,'phenomenological','现象学的','在 phenomenological sociology 中限定理论取向。phenomenon 是一个现象，phenomenology 是现象学。'],
+  [48,'participant','参与者','participant in a study 指研究参与者。respondent 特指作答者，参与研究不一定需要填问卷。'],
+  [59,'measure','测量，评估','measure how well … 把要评估的问题作为宾语。作名词时可指指标，也可指措施。'],
+  [64,'explore','探讨，探索','explore possibilities 是考察仍开放的可能方案，examine 更突出仔细考察对象。'],
+  [72,'estimate','估计，估算','estimate the impact of A on B 用数据估计影响大小。an estimate 是估计值。']
+ ],
+ '论证与判断':[
+  [5,'improvement','改善，进步','an improvement in performance 说明改善的是哪方面。an improvement on the old model 表示比旧模型好。'],
+  [11,'show','表明，展示','The study shows that … 直接给出研究结论。证据有限时可用 suggests that … 表示提示。'],
+  [24,'recommend','推荐，建议','recommend a product to someone 推荐产品，recommend doing 建议做某事。recommendation 是相应名词。'],
+  [43,'include','包括','including 后列若干例子，列表未必穷尽所有成员。若强调完整组成，可用 consist of。'],
+  [54,'describe','描述','describe A as B 说明如何描述 A。原句 as it is today 具体限定所描述的现状。'],
+  [61,'reason','原因，理由','reasons to switch 说明改用某方案的理由，the reason why … 引出需要解释的事情。'],
+  [75,'analyze','分析','美式 analyze 和英式 analyse 是同一动词。名词 analysis 的复数是 analyses。']
+ ],
+ '技术与工程':[
+  [1,'image','图像','image analysis 中 image 说明分析对象。imaging 指生成图像的过程，image 是所得的图像。'],
+  [1,'order','阶，次序','higher orders of moments 中由 moments 判断为数学上的阶数。in order of size 才是按大小顺序。'],
+  [1,'moment','矩','在图像分析中，moment 是描述分布特征的量。日常的 a moment 常表示短暂时间。'],
+  [8,'physics','物理学','作为学科名称虽然以 s 结尾，通常当单数使用。theoretical physics 指理论物理学。'],
+  [9,'multimeric','多聚体的','multi- 提示多个亚单位。修饰 protein assemblies，说明其组成方式。'],
+  [9,'assembly','组装体，组装','protein assemblies 是组装形成的结构，assembly of proteins 也能描述组装过程。'],
+  [12,'material','材料，资料','materials with tunable properties 指性能可调的材料。reading materials 则表示阅读资料。'],
+  [20,'electronic','电子的','electronic information exchange 强调信息交换所用的技术，electric 通常强调用电或带电。'],
+  [41,'precision','精度，精密度','preciseness 在原句强调精确程度。测量中常用 precision 描述重复测量之间的一致程度。'],
+  [70,'wave','波浪，波动','海滩语境用 waves 指水波。a wave of X 可比喻集中出现的一批现象。'],
+  [80,'process','过程，加工','biochemical processes 中是名词。process data 中是动词，表示处理数据。'],
+  [86,'medium','介质，媒介','transport medium 是传递能量的介质，social media 中的 media 则指传播媒介。']
+ ],
+ '人群与社会':[
+  [3,'bank','银行','本句由 banks 发出 develop 的动作，指金融机构。river bank 才是河岸。'],
+  [4,'female','女性，雌性的','文中 females 是研究样本的分类。一般叙述成年女性可写 women，作定语可用 female participants。'],
+  [7,'communiversity','社区与大学结合的理念','把 community 和 university 融合而成的名称。结合 conventional university 理解这里讨论的是大学与社区的关系。'],
+  [10,'patient','患者','patient-related 中指病人。作形容词时可指有耐心，如 be patient with someone。'],
+  [13,'public','公众，公共的','public health 中是形容词。向公众说明某事用 explain something to the public。'],
+  [15,'project','项目','project teams 指负责某项目的小组。作动词时还可指预测，如 projected growth。'],
+  [16,'user','使用者','with users presenting … 中 users 是 presenting 的逻辑主语。use 是动词，也可表示使用程度。'],
+  [18,'adult','成年人','older adults 指年龄较大的成年人。adults’ 的撇号放在复数的 s 后面表示所属。'],
+  [23,'platform','平台','社交媒体提供交流的平台。retail platform 提供交易场所，关键看前面的功能限定。'],
+  [24,'product','产品','product recommendations 中 product 限定推荐对象。production 指生产过程。'],
+  [36,'society','社会','participate in society 泛指参与社会生活。不同社会群体可以用复数 societies。'],
+  [37,'customer','顾客，客户','customer service 中单数名词作定语，说明服务对象。'],
+  [37,'member','成员','members of a team 是团队成员，membership 指成员资格或成员整体。'],
+  [40,'company','公司','technology company 指科技企业。keep someone company 中 company 表陪伴。'],
+  [43,'winner','获奖者','win 加 -er，双写 n。这里以获奖者的多样性说明其所在群体的多样性。'],
+  [44,'site','网站，地点','后面列出网址，所以指网站。research site 在实地研究里也可指研究地点。'],
+  [51,'teacher','教师','moving teachers 中教师是被调配的对象，整个 moving 短语受 of 引导。'],
+  [71,'volunteer','志愿者','volunteers 在原句作名词。volunteer to help 作动词表示自愿帮忙。'],
+  [79,'farmer','农民，农场经营者','interaction with the farmers 中 with 引出研究人员直接接触的人群。'],
+  [87,'author','作者','the authors questioned … 是作者提出质疑。这里明确指出判断者，有别于隐藏判断者的被动句。']
+ ],
+ '健康与环境':[
+  [4,'healthy','健康的','healthy participants 指健康受试者，healthy lifespan 指处于健康状态的寿命。'],
+  [4,'psychopathic','与精神病态特质有关的','psychopathic traits 是研究所测的特质，某项量表分数不能直接当作临床诊断。'],
+  [9,'protein','蛋白质','protein assemblies 是多个蛋白质亚单位形成的结构，protein 在这里修饰 assemblies。'],
+  [18,'brain','大脑','brain connectivity 中 brain 标出连接发生的系统，connectivity 是实际讨论的测量对象。'],
+  [26,'virus','病毒','原句中 virus 同时与 infect 和 lead to 相连。复数为 viruses。'],
+  [26,'cell','细胞','cells of the inner ear 把细胞限定在内耳。工程语境中的 solar cell 指太阳能电池。'],
+  [67,'climate','气候','climate change 强调长期变化，weather 通常关注某一时间地点的天气。'],
+  [81,'planet','行星，地球','on the planet 在此特指地球上的范围，on Earth 也可以表达这一点。'],
+  [89,'natural','自然的','natural and altered 共用 ecosystems，描述自然生态系统与受到改变的生态系统。'],
+  [90,'pattern','模式，规律','outbreak pattern 指疫情发生的规律，severity 说的是程度，要把两项分开读。']
+ ],
+ '程度与范围':[
+  [9,'narrow','窄的，范围小的','narrow 在分布语境中描述离散程度较小，也能作动词，如 narrow the gap。'],
+  [17,'smooth','平稳的，顺利的','smoother 与 quicker 并列，一个说明过程是否顺利，一个说明时间长短。'],
+  [41,'totally','完全地','totally new 表全新。学术写作中若不能支持绝对判断，可具体指出新在哪里。'],
+  [44,'specifically','具体地，专门地','focus specifically on 收窄讨论范围。particularly 也可从一组事物中特别突出一项。'],
+  [47,'limited','有限的','limited interaction 表示互动不多。be limited to 表示范围仅限于某对象。'],
+  [50,'increasingly','越来越','increasingly important 表示重要性持续上升。用在数量上也可写 a growing number of。'],
+  [71,'major','重大的，主要的','major sporting events 指大型赛事，major 作名词还可指大学专业。'],
+  [78,'detailed','详细的','detailed information 指信息包含许多具体细节。in detail 作状语，表示详细地。'],
+  [90,'exactly','恰好，完全','exactly matching 表示完全一致，放在 matching 前限定相似程度。']
+ ],
+ '时间与频率':[
+  [9,'previously','先前','previously unsuspected 表示此前没有料到。换成 previous 则要直接修饰名词。'],
+  [38,'modern','现代的','modern technology 指当代技术，advanced technology 更强调技术水平。'],
+  [54,'history','历史','against the background of its history 在讨论现状时补入历史背景。'],
+  [67,'frequently','经常','指发生次数多，没有保证间隔规律。periodically 侧重隔一段时间重复。'],
+  [81,'century','世纪','in the coming century 指未来一个世纪。21st-century 用在名词前时通常加连字符。']
+ ],
+ '计划与执行':[
+  [3,'characterize','构成……的特征','A is characterized by B 先给事物 A，by 后说明它的典型特征 B。'],
+  [10,'field','领域','in all nursing fields 的 fields 指各护理领域，也可指实际工作的现场。'],
+  [25,'comment','评论','leave a comment 发表一条评论，comment on something 作为动词要用 on。'],
+  [37,'trend','趋势','follow a trend 关注或追随趋势，a trend towards X 指向发展的方向。'],
+  [42,'piece','一首作品，一件','演奏语境中的 pieces 可指曲目。a piece of evidence 中则是计量单位。'],
+  [47,'regulate','调节，管理','regulate one’s own learning 指自主调节学习。regulation 也可以指制度规定。'],
+  [48,'obtain','获得','obtain results 强调取得结果，attain a goal 侧重达到目标。'],
+  [89,'produce','产生，提供','produce goods and services 表生产商品和提供服务。product 通常是所得的产品。'],
+  [90,'occur','发生','outbreaks occur 中 occur 自身表示发生，不用被动。过去式和过去分词均为 occurred。']
+ ],
+ '社会与政策':[
+  [63,'international','国际的','international regulations 指跨国适用的规定。national 通常指一个国家层面的事物。'],
+  [65,'centralized','集中的，集权的','central government 指中央政府，centralized 描述权力或资源集中的组织方式。'],
+  [65,'government','政府','the central government 是中央政府。governance 更强调治理的方式与过程。'],
+  [66,'influence','影响，影响力','geopolitical influence 是地缘政治影响力。名词可接 on，作动词直接接宾语。'],
+  [68,'globalization','全球化','cultural globalization 描述文化交流扩展的过程，global 作形容词描述范围。'],
+  [72,'migration','迁移','migration 泛指人口迁移。immigration 和 emigration 分别从迁入、迁出的角度描述。'],
+  [72,'economic','经济的','economic institutions 是经济制度。economical 侧重节约资源。'],
+  [75,'player','参与者，博弈方','博弈模型中的 players 是做决策的主体，此处由 regions 充当。'],
+  [76,'attitude','态度','attitude towards X 表对某事的看法。behaviour 是可观察的行为。'],
+  [85,'economy','经济，经济体','the world economy 作为整体讨论，economic growth 中改用形容词。'],
+  [88,'peace','和平','peace and conflict resolution 中要注意并列范围，peaceful 是相应的形容词。']
+ ]
+};
+const contextPhrases=[
+ [3,'be characterized by','以……为特征',20,'主语是被描述的对象，by 后可并列多个特征。也可反过来写 Innovation characterizes this era。'],
+ [4,'cannon-shooting game','射炮游戏',12,'cannon-shooting 是复合定语，说明 game 的内容。先把整个游戏名看作 performed 的宾语。'],
+ [6,'for example','例如',15,'插在情态动词和动词原形之间时，可以先跳过去读 may relate，再回来读例子。'],
+ [6,'safety system','安全系统',12,'safety 是表示用途的名词。the reliability of safety systems 问的是系统可靠程度。'],
+ [8,'genetic psychology','发生心理学',14,'与信息科学等学科并列时按学科名理解，genetic 在此涉及心理的发生与发展。'],
+ [10,'patient-related','与患者有关的',13,'名词和 related 用连字符合成前置定语。移到名词之后也可写 outcomes related to patients。'],
+ [12,'reflectin-based','以反射蛋白为基础的',12,'X-based 修饰后面的名词，展开为 based on X。比较 evidence-based practice。'],
+ [18,'resting-state brain connectivity','静息态脑连接性',13,'先找到中心词 connectivity，再用 brain 标明对象，用 resting-state 标出测量时的状态。'],
+ [20,'in less than a generation','不到一代人的时间里',18,'less than 表时间上限，in 引出变化发生所用的时间。'],
+ [20,'information exchange','信息交换',16,'exchange 是中心词，information 是交换的内容。加上 direct 和 electronic 后仍作为一个名词组。'],
+ [23,'people from all backgrounds','来自不同背景的人',11,'from all backgrounds 后置修饰 people，后面插入的 with 短语进一步说明差异。'],
+ [23,'all kinds of','各种各样的',19,'kinds 表种类，of 引出所属的大类。a kind of 只说其中一种。'],
+ [37,'customer service','客户服务',11,'customer 修饰服务对象。service 在这里指服务活动，常与 provide 或 deliver 配合。'],
+ [48,'while doing','在做……期间',18,'while learning 的逻辑主语是参与者。省略主语时要确认主句和从句中动作由同一方完成。'],
+ [56,'pedagogical methods','教学方法',14,'pedagogical 来自 pedagogy，强调教学方法或教学原理。'],
+ [59,'be aware of','意识到',5,'of 引出意识到的内容。how well 引出了解程度，作间接疑问时保持主谓顺序。'],
+ [60,'relationships among','多者之间的关系',2,'among 后给出多个研究因素，后面的 using 引出分析所用的理论。'],
+ [64,'multi-level perspective','多层次视角',5,'multi-level 整体限定 perspective，from 引出研究者观察问题的角度。'],
+ [67,'worries about','对……的担忧',11,'about 接担忧的事情。也可说 growing concern about climate change。'],
+ [70,'take video of','拍摄……的视频',10,'of 标明拍摄对象，to take video of the waves 说明摄像机的用途。'],
+ [71,'sporting event','体育赛事',11,'sporting 在这里表示与体育运动相关。the delivery of an event 指赛事的组织与举办。'],
+ [72,'at home and abroad','在国内外',8,'原句分别用 abroad 交代移民位置，用 at home 标出受影响的本国机构。'],
+ [72,'international migration','国际移民，跨国迁移',11,'migration 关注流动过程，migrants 指具体的人群。'],
+ [74,'the European Union','欧洲联盟',11,'专有名称前通常保留 the，缩写为 the EU。'],
+ [75,'perfect substitutes','完全替代品',2,'指模型中能够相互替代的选项。perfect 在这里限定可替代的程度。'],
+ [88,'an active part of','……的积极参与者',16,'part 表成员身份，active 强调实际参与。注意和 take an active part in 区分。']
+];
+// Build a local, cross-unit index. Keep distinct explanations for repeated items.
+const libraryModes={lex:'词汇精讲',phrases:'词组搭配',grammar:'句法精讲',compare:'易混辨析',writing:'学术表达'};
+const libraryTopics={lex:wordTopics,phrases:phraseTopics,grammar:syntaxTopics,compare:contrastTopics,writing:writingTopics};
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ');
+const canonical=s=>norm(s).replace(/ …$/,'').replace(/\bsb\./g,'someone');
+const origin=id=>'U'+unitOf(id)+' · '+num(no(id));
+const formGloss={interpret:'解读',analyse:'分析',intrinsically:'内在地',functionally:'在功能上',periodic:'周期性的',predominant:'占主导的',intervene:'介入',transitional:'过渡性的',adequate:'足够的'};
+const formBase={intervenes:'intervene',analysed:'analyse'};
+const themeOf=id=>phraseTopics.find(t=>t[2].includes(id))[0];
+const wordGroup=w=>wordTopics.filter(t=>t[2].split(' ').includes(w)).map(t=>t[0]);
+function makeIndex(){
+ const index=new Map(), dictionary=[...allEntries,...supplemental];
+ function put(type,title,zh,kind,groups,id,data,uid=canonical(title)){
+  const key=type+'/'+uid;
+  if(!index.has(key))index.set(key,{key,type,title,zh,kind,groups:[],ids:[],examples:[]});
+  const card=index.get(key);
+  for(const g of groups)if(!card.groups.includes(g))card.groups.push(g);
+  if(!card.ids.includes(id))card.ids.push(id);
+  card.examples.push({id,...data});
+  return card;
+ }
+ for(const row of dictionary){
+  const [w,,zh,,,,id]=row;
+  put('lex',w,zh,supplemental.includes(row)?'易混补充':'教材核心',wordGroup(w),id,{row});
+ }
+ function addPhrase(en,zh,id,note,source,base,w){
+  const groups=[phraseTopics[expressionTags[en]]?.[0]||base];
+  put('phrases',en,zh,source,groups,id,{source,note,w,en,zh});
+ }
+ for(const q of all){
+  const [title,stem,detail,,phrase,zh,usage]=lessons[q.id];
+  addPhrase(phrase,zh,q.id,usage,'重点搭配',themeOf(q.id));
+  put('grammar',title,stem,'原题拆句',syntaxTopics.filter(t=>t[2].includes(q.id)).map(t=>t[0]),q.id,{detail},String(q.id));
+ }
+ for(const [en,zh,g,id,w,note] of patternGuide)addPhrase(en,zh,id,note,'拓展句型',phraseTopics[g][0],w);
+ for(const q of all){
+  const id=q.id;
+  for(const [en,zh] of pairs(q.terms)){
+   const note=termNotes[en].join('。');
+   if(en.includes(' ')&&!en.includes(' / '))addPhrase(en,zh,id,note,'题干与延伸',themeOf(id));
+   else put('lex',en,zh,'题干与延伸',index.get('lex/'+canonical(en))?.groups||[wordTags[en]],id,{note,zh});
+  }
+  q.choices.forEach((form,i)=>{
+   const v=norm(form);
+   const w=formBase[v]||dictionary.find(([w])=>[w,w+'s',w.slice(0,-1)+'ies',w+'d',w+'ed',w.slice(0,-1)+'ing'].includes(v))?.[0]||v;
+   put('lex',w,formGloss[w],'选项补充',index.get('lex/'+w)?.groups||[wordTags[w]],id,{form,reason:q.why[i]});
+  });
+ }
+ for(const [group,items] of Object.entries(contextLexicon)){
+  for(const [id,en,zh,note] of items)put('lex',en,zh,'题干与延伸',[group],id,{note,zh});
+ }
+ for(const [id,en,zh,g,note] of contextPhrases)addPhrase(en,zh,id,note,'题干与延伸',phraseTopics[g][0]);
+ for(const [w,,meaning,note,collocations,,id] of dictionary){
+  for(const [en,zh] of pairs(collocations)){
+   if(!en.trim()||!zh)continue;
+   addPhrase(en,zh,id,note,'词卡搭配',themeOf(id),w);
+  }
+ }
+ function addPair([name,note,sample,i],id,group){
+  put('compare',name,group,'用法对照',[group],id,{note,sample});
+ }
+ for(const n of lessonUnits){
+  for(const row of profiles[n].contrasts){
+   const id=units[n].ids[row[3]-1];
+   addPair(row,id,contrastTopics.find(t=>t[2].includes(id))[0]);
+  }
+  for(const [i,before,after,note] of profiles[n].writing){
+   const id=units[n].ids[i-1], group=writingTopics.find(t=>t[2].includes(id))[0];
+   put('writing',after,group,'自拟改写',[group],id,{before,after,note},String(id));
+  }
+ }
+ for(const [g,title,note,ex,id] of extraContrasts)addPair([title,note,ex],id,contrastTopics[g][0]);
+ for(const [group,title,before,after,note,id] of extraWriting)put('writing',title,group,'自拟改写',[group],id,{before,after,note});
+ for(const c of index.values()){
+  const {type,title,zh,groups,examples,ids}=c;
+  c.ids.sort((a,b)=>a-b);
+  c.primary=examples.find(e=>byId(e.id).word===title)?.id||examples[0].id;
+  c.forms=examples.filter(e=>e.form).map(e=>norm(e.form));
+  c.text=norm([title,zh,groups.join(' '),senses[title]?.join(' ')||'',...examples.map(e=>[e.form,e.note,e.sample,e.after,e.before,e.en,e.detail,e.row?.slice(2,6)].join(' ')),...ids.map(origin)].join(' '));
+  if(type==='grammar'){
+   const q=byId(ids[0]);
+   c.text+=' '+norm(q.en.replace('___',q.key)+' '+q.zh+' '+q.parts.flat().join(' '));
+  }
+ }
+ return index;
+}
+const indexCards=makeIndex();
+const cards=[...indexCards.values()];
+const cardNum=new Map(cards.map((c,i)=>[c.key,i]));
+const cardGroups=Object.fromEntries(Object.keys(libraryTopics).map(type=>[type,libraryTopics[type].map(([name,tip])=>[name,tip])]));
+const cardKey=(type,en)=>type+'/'+canonical(en);
+const statuses=['未学习','待复习','已掌握'];
+const freshShelf=()=>({query:'',group:0,sort:'topic',filter:'all',source:'all',hide:false,focus:null,limit:40});
+let shelf=freshShelf(), trail=[], fromPractice=null;
+const inShelf=()=>Object.hasOwn(libraryModes,tab);
+const stageList=()=>state.unit===3?[['quiz','乱序练习'],...Object.entries(libraryModes)]:stages;
+const joinRows=(items,fn)=>items.map(fn).join('');
+const valueOf=c=>state.study?.[c.key]||0;
+const isSaved=c=>!!(valueOf(c)&4);
+const levelOf=c=>valueOf(c)&3;
+function matchesSource(c){
+ switch(shelf.source){
+ case 'all':return true;
+ case 'core':return c.kind==='教材核心';
+ case 'extra':return c.kind==='易混补充';
+ case 'terms':return ['题干与延伸','选项补充'].includes(c.kind);
+ default:return c.examples.some(e=>e.source===shelf.source);
+ }
+}
+function selectedCards(){
+ const query=norm(shelf.query);
+ const group=cardGroups[tab][shelf.group]?.[0];
+ const rank=c=>norm(c.title)===query?0:c.forms.includes(query)?1:norm(c.title).startsWith(query)?2:norm(c.title).includes(query)?3:4;
+ let list=cards.filter(c=>{
+  if(shelf.focus!==null)return c===cards[shelf.focus];
+  if(query&&!c.text.includes(query))return false;
+  if(!query&&c.type!==tab)return false;
+  if(!query&&shelf.sort==='topic'&&shelf.filter==='all'&&!groupMatch(c,group))return false;
+  if(!query&&!matchesSource(c))return false;
+  return shelf.filter==='all'||(shelf.filter==='saved'?isSaved(c):levelOf(c)===Number(shelf.filter));
+ });
+ if(query)list.sort((a,b)=>rank(a)-rank(b));
+ else if(shelf.sort==='abc')list.sort((a,b)=>a.title.localeCompare(b.title,'en'));
+ else if(shelf.sort==='unit')list.sort((a,b)=>a.ids[0]-b.ids[0]);
+ return list;
+}
+function groupMatch(c,name){return !name||c.groups.includes(name)}
+function selectControl(key,label,options){
+ return '<select aria-label="'+label+'" data-shelf="'+key+'">'+joinRows(options,([k,v])=>'<option value="'+k+'" '+(String(shelf[key])===String(k)?'selected':'')+'>'+v+'</option>')+'</select>';
+}
+function shelfPanel(){
+ const options=tab==='lex'?[['all','全部词汇'],['core','教材核心'],['terms','题干与选项'],['extra','易混补充']]:tab==='phrases'?[['all','全部来源'],...['重点搭配','题干与延伸','词卡搭配','拓展句型'].map(k=>[k,k])]:null;
+ const active=cards.filter(c=>c.type===tab);
+ const back=trail.length||fromPractice?action('libBack',icon('left',15)+(trail.length?'返回上页':'返回原题'),'textbtn'):'';
+ return `<div class="study shelf-view">
+ <div class="lib-head"><h2>${libraryModes[tab]} <small>${active.length} 条</small></h2>${back}
+ <div class="lib-search"><input id="libSearch" type="search" aria-label="跨板块搜索" placeholder="搜索英文、中文、搭配或原句">${action('libClear','清除','textbtn')}</div></div>
+ <div class="lib-controls">${options?selectControl('source','内容范围',options):''}
+ ${selectControl('sort','排列方式',[['topic','按主题'],['abc','按字母'],['unit','按单元']])}
+ ${selectControl('filter','学习状态',[['all','全部状态'],['saved','已收藏'],...statuses.map((v,i)=>[i,v])])}
+ ${action('libHide',shelf.hide?'显示中文':'隐藏中文','outline','aria-pressed="'+shelf.hide+'"')}
+ ${action('libSaved',icon('star',15)+'全部收藏','textbtn')}</div>
+ <div id="libResults">${shelfResults()}</div></div>`;
+}
+function shelfResults(){
+ const list=selectedCards(),query=!!norm(shelf.query),focus=shelf.focus!==null;
+ const grouped=!query&&!focus&&shelf.sort==='topic'&&shelf.filter==='all';
+ const groups=cardGroups[tab];
+ const topic=groups[shelf.group];
+ const saved=shelf.filter==='saved'&&shelf.global;
+ const global=query||saved;
+ const result= saved?cards.filter(c=>isSaved(c)&&(!query||c.text.includes(norm(shelf.query)))):list;
+ const showGroups=grouped&&!saved;
+ const title=focus?'关联阅读':saved?'跨板块收藏':query?'跨板块搜索':grouped?topic[0]:libraryModes[tab];
+ const picker=showGroups?'<div class="topic-list"><h3>主题目录</h3>'+joinRows(groups,([name],i)=>{
+  const total=cards.filter(c=>c.type===tab&&c.groups.includes(name)&&matchesSource(c)).length;
+  if(!total)return '';
+  return action('libGroup',name+'<small>'+total+'</small>','','data-group="'+i+'" aria-pressed="'+(i===shelf.group)+'"');
+ })+'</div>':'';
+ const compare=showGroups&&['lex','phrases'].includes(tab)&&!shelf.hide?cards.filter(c=>c.type==='compare'&&c.title.split(' · ').filter(s=>list.some(item=>item.title===s)).length>=2).slice(0,3):[];
+ const intro=showGroups&&!shelf.hide?'<p>'+topic[1]+'</p>'+(compare.length?'<div class="lib-chips">'+joinRows(compare,c=>linkCard(c,'对比 · '+c.title))+'</div>':''):'';
+ const mobile=showGroups?selectControl('group','选择主题',groups.map(([n],i)=>[i,n]).filter(([,n])=>cards.some(c=>c.type===tab&&matchesSource(c)&&c.groups.includes(n)))):'';
+ const summary=global?Object.entries(libraryModes).map(([type,label])=>{
+  const count=result.filter(c=>c.type===type).length;
+  return count?action('libType',label+' '+count,'','data-type="'+type+'" aria-pressed="'+(shelf.type===type)+'"'):'';
+ }).join(''):'';
+ const shown=global&&shelf.type?result.filter(c=>c.type===shelf.type):result;
+ return `<div class="lib-layout ${showGroups?'grouped':''}">${picker}<div class="lib-entries">
+ <div class="lib-intro"><div class="row"><h3>${title}</h3>${mobile}<small role="status">${shown.length} 条</small></div>${intro}
+ ${summary?'<div class="lib-chips">'+summary+'</div>':''}</div>
+ ${!shown.length?'<div class="empty">没有符合条件的条目。'+action('libClear','重置筛选','textbtn')+'</div>':''}
+ ${joinRows(shown.slice(0,shelf.limit),c=>renderEntry(c,global,focus))}
+ ${shown.length>shelf.limit?'<div class="end">'+action('libMore','继续查看 · 还有 '+(shown.length-shelf.limit)+' 条','outline')+'</div>':''}
+ </div></div>`;
+}
+function renderEntry(c,global,open){
+ const i=cardNum.get(c.key), saved=isSaved(c);
+ const label=(global?libraryModes[c.type]+' · ':'')+(c.type==='phrases'&&c.kind==='题干与延伸'?'词组与延伸':c.kind);
+ const grammar=c.type==='grammar';
+ const title=shelf.hide?(grammar?c.zh:c.type==='writing'?c.examples[0].before:c.title):c.title;
+ const meaning=grammar?c.zh:c.type==='writing'?c.examples[0].before:c.zh;
+ const status=levelOf(c);
+ return `<div class="knowledge-item" data-card="${i}"><details ${open?'open':''}><summary>
+ ${icon('chevron',15)}<span><small>${label}　${origin(shelf.sort==='unit'?c.ids[0]:c.primary)}${c.ids.length>1?' 等 '+c.ids.length+' 题':''} <em>${status?statuses[status]:''}</em></small>
+ <b lang="${grammar&&!shelf.hide?'zh':'en'}">${title}</b>
+ <span class="${grammar||c.type==='writing'?'stem':''}">${shelf.hide?'展开回忆':meaning}</span></span></summary>
+ <div class="knowledge-item-body">${open?entryBody(c):''}</div></details>
+ ${action('libStar',icon('star',18),'lib-star','aria-label="收藏知识点" aria-pressed="'+saved+'"')}</div>`;
+}
+function entryTools(c){
+ return '<div class="lib-chips status">'+joinRows(statuses,(v,i)=>action('libStatus',v,'','data-level="'+i+'" aria-pressed="'+(levelOf(c)===i)+'"'))+'</div>';
+}
+function linkCard(c,label=c.title){
+ return action('libOpen',label+icon('chevron',12),'','data-card-id="'+cardNum.get(c.key)+'"');
+}
+function relatedCards(c){
+ const id=c.primary,w=byId(id).word;
+ const related=[];
+ const add=x=>{if(x&&x!==c&&!related.includes(x))related.push(x)};
+ const word=c.type==='lex'?c.title:c.examples.find(e=>e.w)?.w||w;
+ const contrasts=cards.filter(t=>t.type==='compare'&&t.title.split(' · ').some(s=>s===word||s===c.title));
+ contrasts.forEach(add);
+ if(c.type==='compare')for(const s of c.title.split(' · ')){
+  add(indexCards.get(cardKey('lex',s)));add(indexCards.get(cardKey('phrases',s)));
+ }
+ if(c.type==='lex')cards.filter(x=>x.type==='phrases'&&x.examples.some(e=>e.w===word)).slice(0,3).forEach(add);
+ add(indexCards.get(cardKey('lex',word)));
+ add(indexCards.get(cardKey('phrases',lessons[id][4])));
+ add(indexCards.get('grammar/'+id));
+ cards.filter(t=>t.type==='writing'&&t.ids.includes(id)).slice(0,1).forEach(add);
+ if(c.type==='grammar')cards.filter(x=>x.type==='grammar'&&x.groups.some(g=>c.groups.includes(g))&&unitOf(x.primary)!==unitOf(c.primary)).slice(0,3).forEach(add);
+ if(c.type==='lex')cards.filter(x=>x.type==='lex'&&x.groups[0]===c.groups[0]&&x.kind==='教材核心').slice(0,5).forEach(add);
+ return '<h4>关联阅读</h4><div class="lib-chips">'+joinRows(related.slice(0,9),x=>linkCard(x,x.type==='writing'?'学术改写':x.title))+'</div>';
+}
+function readContext(id){
+ const q=byId(id);
+ return '<p class="sentence" lang="en">'+answerText(q)+'</p><p>'+q.zh+'</p>';
+}
+function entryBody(c){
+ const {title,examples,ids}=c,id=c.primary,q=byId(id),ex=examples[0];
+ const seen=new Set();
+ const once=key=>{if(seen.has(key))return false;seen.add(key);return true};
+ let body='';
+ if(c.type==='lex'){
+  for(const e of examples){
+   if(e.row){
+    const [word,,,,,,qid]=e.row;
+    body+='<h4>'+origin(qid)+' · '+(byId(qid).word===word?'教材用词':'关联词卡')+'</h4>'+wordCard(word,new Map([[word,e.row]]));
+   }
+   if(e.note&&once(e.note))body+='<h4>'+e.zh+'</h4><p>'+e.note.replace(/。$/,'')+'。</p>';
+  }
+  const forms=examples.filter(e=>e.form);
+  if(forms.length)body+='<h4>选项中的用法</h4>'+joinRows(forms,e=>'<p><b lang="en">'+e.form+'</b>　'+e.reason+reference(e.id)+'</p>');
+ }else if(c.type==='phrases'){
+  body=joinRows(examples.filter(e=>once(e.note+e.zh)),e=>'<h4>'+origin(e.id)+' · '+e.source+(e.w?' · '+e.w:'')+'</h4><p><b lang="en">'+e.en+'</b>　'+e.zh+'</p><p>'+e.note+(/[。？！]$/.test(e.note)?'':'。')+'</p>');
+ }else if(c.type==='grammar'){
+  body='<h4>'+title+'</h4>'+structure(id)+'<h4>原句与顺读</h4>'+readContext(id)+'<div class="breakdown">'+joinRows(q.parts,([en,zh])=>'<div><b lang="en">'+en+'</b><p>'+zh+'</p></div>')+'</div>';
+  for(const name of c.groups)body+='<h4>'+name+'</h4><p>'+syntaxTopics.find(t=>t[0]===name)[1]+'</p>';
+ }else if(c.type==='compare'){
+  body='<p>'+ex.note+'</p><p class="sample" lang="en">'+ex.sample+'</p>';
+  if(title.startsWith('comprise'))body+='<h4>同一场景对比 · 自拟</h4><p class="sample">The model comprises three components.</p>模型由三个部分组成，描述现有结构。<p class="sample">We incorporated a heat-transfer term into the model.</p>加入传热项，关注新增的要素。<p class="sample">We integrated the models into a unified framework.</p>把模型整合到同一框架，强调协调运作。';
+  if(title.startsWith('result in'))body+='<h4>顺着词序读 · 自拟</h4><p class="sample">Heat loss results in lower efficiency.</p>热量损失，导致效率下降。<p class="sample">Lower efficiency results from heat loss.</p>效率下降，原因是热量损失。<p class="sample">The authors attribute the decline to heat loss.</p>作者认为，效率下降是因为热量损失。这句话保留了判断者的立场。';
+ }else body=writing(ex.before,ex.after,ex.note);
+ if(c.type!=='grammar'){
+  const direct=ids.filter(n=>(' '+norm(byId(n).en.replace('___',byId(n).key)).replace(/[.,;:!?]/g,' ')+' ').includes(' '+canonical(title)+' ')||byId(n).word===title);
+  const id0=direct.includes(id)?id:direct[0]||id;
+  body+='<h4>'+origin(id0)+' · '+(direct.length?'原句对照':'关联原题 · 延伸表达可能未在原句出现')+'</h4>'+readContext(id0);
+ }
+ return entryTools(c)+body+'<h4>原题解析</h4><div class="lib-chips">'+ids.map(reference).join('')+'</div>'+relatedCards(c);
+}
+function updateShelf(){
+ const field=$('#libSearch');
+ if(field)field.value=shelf.query;
+ const menu=$('.topic-list'),current=$('.topic-list [aria-pressed=true]');
+ if(menu&&current&&current.offsetTop+current.offsetHeight>menu.clientHeight)menu.scrollTop=current.offsetTop-menu.clientHeight/2;
+}
+function visitCard(i){
+ if(inShelf()){close();trail.push({tab,shelf:{...shelf},y:window.scrollY,open:[...document.querySelectorAll('.knowledge-item details[open]')].map(d=>d.parentNode.dataset.card)});}
+ else {
+  fromPractice={unit:state.unit,tab,y:window.scrollY,dialog:dlg.open?{id:readingId,active:readingActive,scroll:dlg.querySelector('.scroll').scrollTop}:null};
+  close();selectUnit(3);
+ }
+ tab=cards[i].type;shelf={...freshShelf(),focus:i};
+ render();scrollBoard();
+}
+function returnShelf(){
+ if(trail.length){
+  const last=trail.pop();tab=last.tab;shelf=last.shelf;render();
+  for(const i of last.open){
+   const detail=$('.knowledge-item[data-card="'+i+'"] details');
+   if(detail){detail.open=true;fillCard(detail)}
+  }
+  window.scrollTo(0,last.y);
+ }else if(fromPractice){
+  const last=fromPractice;fromPractice=null;selectUnit(last.unit);tab=last.tab;save();render();window.scrollTo(0,last.y);
+  if(last.dialog){analysis(byId(last.dialog.id),last.dialog.active);dlg.querySelector('.scroll').scrollTop=last.dialog.scroll}
+ }
+}
+function fillCard(detail){
+ const body=detail.querySelector('.knowledge-item-body');
+ if(detail.open&&!body.innerHTML)body.innerHTML=entryBody(cards[+detail.parentNode.dataset.card]);
+}
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.knowledge-item > details'))fillCard(e.target)},true);
+function resetShelf(){trail=[];fromPractice=null;shelf=freshShelf()}
+function redrawShelf(){render();scrollBoard()}
+function editShelf(field,value){
+ shelf.focus=null;shelf.limit=40;shelf.type=null;shelf.global=false;
+ if(field!=='query')shelf.query='';
+ else {shelf.filter='all';shelf.source='all';shelf.sort='topic';
+  for(const el of document.querySelectorAll('.lib-controls select'))el.value=shelf[el.dataset.shelf];
+ }
+ shelf[field]=value;
+ if(field==='source'){
+  shelf.group=value==='extra'?wordTopics.findIndex(t=>t[0]==='易混词补充'):0;
+  if(tab==='phrases'&&value!=='all')shelf.group=cardGroups[tab].findIndex(([n])=>cards.some(c=>c.type===tab&&matchesSource(c)&&c.groups.includes(n)));
+  if(value!=='all')shelf.sort='abc';
+ }
+ if(field==='query'){$('#libResults').innerHTML=shelfResults();}
+ else redrawShelf();
+}
+document.addEventListener('input',e=>{if(e.target.id==='libSearch')editShelf('query',e.target.value)});
+document.addEventListener('change',e=>{
+ const k=e.target.dataset.shelf;
+ if(k)editShelf(k,k==='group'?Number(e.target.value):e.target.value);
+});
+function shelfEvent(b){
+ const d=b.dataset;
+ switch(d.do){
+ case 'libOpen': visitCard(+d.cardId);break;
+ case 'libBack': returnShelf();break;
+ case 'libClear': shelf=freshShelf();redrawShelf();break;
+ case 'libGroup':editShelf('group',+d.group);break;
+ case 'libType':shelf.type=shelf.type===d.type?null:d.type;$('#libResults').innerHTML=shelfResults();break;
+ case 'libSaved':shelf={...freshShelf(),global:true,filter:'saved'};redrawShelf();break;
+ case 'libHide':shelf.hide=!shelf.hide;render();break;
+ case 'libMore':{
+  const first=$('.lib-entries');
+  const opened=[...first.querySelectorAll('details[open]')].map(el=>el.parentNode.dataset.card);
+  const y=window.scrollY;shelf.limit+=40;
+  $('#libResults').innerHTML=shelfResults();
+  for(const i of opened){const detail=$('.knowledge-item[data-card="'+i+'"] details');if(detail){detail.open=true;fillCard(detail)}}
+  window.scrollTo(0,y);break;
+ }
+ case 'libStar':
+ case 'libStatus':{
+  const el=b.closest('.knowledge-item'),c=cards[+el.dataset.card];
+  const v=d.do==='libStar'?valueOf(c)^4:(valueOf(c)&4)|Number(d.level);
+  if(!state.study)state.study={};
+  if(v)state.study[c.key]=v;else delete state.study[c.key];
+  save();
+  if(shelf.filter!=='all'&&((d.do==='libStar'&&shelf.filter==='saved')||(d.do==='libStatus'&&shelf.filter!=='saved'))){$('#libResults').innerHTML=shelfResults();break}
+  el.querySelector('.lib-star').setAttribute('aria-pressed',isSaved(c));
+  el.querySelector('em').textContent=levelOf(c)?statuses[levelOf(c)]:'';
+  el.querySelectorAll('[data-level]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.level===levelOf(c)));
+  $('#ann').textContent=(isSaved(c)?'已收藏 · ':'')+statuses[levelOf(c)];break;
+ }
+ }
+}
+// library:end
 const dlg=$('#popup');
+let readingId=null,readingActive=false;
 let tab='pre',storage=true,lastFocus=null;
 const key='yan-ying.share.units1-2.v1';
 // A display hint only. Never use device type as a storage key or user identifier.
@@ -3706,7 +6874,9 @@ function loadState(){
  const missed={};
  for(const {id} of all)if([1,2,3,4].includes(data.missed?.[id]))missed[id]=data.missed[id];
  extendMix(rounds[3]);
- return {unit:scopeOrder.includes(data.unit)?data.unit:1,rounds,marked,missed};
+ const restored={unit:scopeOrder.includes(data.unit)?data.unit:1,rounds,marked,missed};
+ if(data.study)restored.study=Object.fromEntries(Object.entries(data.study).filter(([k,v])=>indexCards.has(k)&&[1,2,4,5,6].includes(v)));
+ return restored;
 }
 const state=loadState();
 try{
@@ -3728,7 +6898,7 @@ function selectUnit(n){
  document.documentElement.dataset.unit=n;
  document.querySelectorAll('.unit-switch button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.unit)===n)));
  $('h1').textContent=u.title;
- $('.subtitle').innerHTML=(profiles[n]?.zh||'六单元混练')+' <b>·</b> '+catalog[n].length+' 词 <b>·</b> '+u.ids.length+' 题';
+ $('.subtitle').innerHTML=(profiles[n]?.zh||'六单元')+' <b>·</b> '+catalog[n].length+(n===3?' 核心词':' 词')+' <b>·</b> '+u.ids.length+' 题';
  $('footer span').textContent='《研究生学术英语综合教程》 · '+u.label+' · '+u.pages;
  document.title=u.label+' · '+u.title+' ｜ 研英词汇';
 }
@@ -3809,8 +6979,15 @@ const noMatches='<p class="empty">没有找到匹配项，试试更短的关键�
 const searchField=()=>'<input id="search" autocomplete="off" type="search" aria-label="搜索词汇" placeholder="搜索单词、中文或搭配">';
 function render(){
  $('#tabs').innerHTML=tabs.map(([name,k,label])=>action('tab',icon(k,17)+label,'',`data-tab="${name}" ${tab===name?'aria-current="page"':''}`)).join('');
- $('#steps').innerHTML=stages.map(([name,label],i)=>action('tab',`<span>${num(i+1)}</span>${label}`,'',`data-tab="${name}" aria-pressed="${tab===name}"`)).join('');
- $('#board').innerHTML=tab==='quiz'?quiz():tab==='pre'?preview():tab==='review'?review():collection();
+ $('#steps').innerHTML=stageList().map(([name,label],i)=>action('tab',`<span>${num(i+1)}</span>${label}`,'',`data-tab="${name}" aria-pressed="${tab===name}"`)).join('');
+ const more=state.unit===3&&!inShelf()?'<div class="mix-more">'+
+  [['pre','单元预习'],['review','学后总结']].map(([k,name])=>action('tab',name,'','data-tab="'+k+'" aria-pressed="'+(tab===k)+'"')).join('')+
+  action('begin',icon('shuffle',15)+'重新乱序','textbtn','data-mode="random"')+'</div>':'';
+ $('#board').innerHTML=more+(inShelf()?shelfPanel():tab==='quiz'?quiz():tab==='pre'?preview():tab==='review'?review():collection());
+ if(inShelf())updateShelf();
+ if(state.unit===3&&tab==='quiz'&&r.mode!=='random'){
+  $('#steps button[data-tab="quiz"]').textContent='切换乱序';
+ }
 }
 function preview(){
  const intro=profiles[state.unit]?.intro||'按单元串联同一词汇的不同用法。输入英文、中文或搭配，可以同时检索六个单元。';
@@ -3952,6 +7129,7 @@ function wordCard(w,source=words,pre=false){
 }
 
 function analysis(q,active){
+ readingId=q.id;readingActive=active;
  const [title,,,,phrase,definition,usage]=lessons[q.id];
  const order=active?r.opts[q.id]:[0,1,2,3],v=active?r.answers[q.id]:state.missed[q.id]?state.missed[q.id]-1:undefined;
  const ci=correctIndex(q),correct=v===ci,has=Number.isInteger(v);
@@ -3971,8 +7149,9 @@ function analysis(q,active){
  <h3>四个选项怎么区分</h3>
  <div class="reasons">${order.map((x,i)=>`<div class="reason ${x===ci?'yes':x===v?'no':''}"><span class="letter">${letters[i]}</span><div><b>${q.choices[x]}</b><small>${x===ci?'参考答案':x===v?'你的选择':''}</small><p>${q.why[x]}</p></div></div>`).join('')}</div>
  <div class="extra"><h4>${q.extra[0]}</h4><p>${q.extra[1]}</p>${(q.writing||[]).map(s=>`<blockquote>${s}</blockquote>`).join('')}</div>
- <h3>重点词与易混词</h3>${orderForWords.map(w=>wordCard(w,source)).join('')}
+ <h3>重点词与易混词</h3>${orderForWords.map(w=>wordCard(w,source)+'<div class="dialog-links">'+linkCard(indexCards.get(cardKey('lex',w)),'查看 '+w+' 的跨单元用法')+'</div>').join('')}
  <h3>题干词汇与搭配</h3><div class="cue"><b lang="en">${phrase}</b> · ${definition}<p>${usage}</p></div><div class="terms">${pairs(q.terms).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+ <div class="dialog-links"><strong>综合复习</strong>${linkCard(indexCards.get(cardKey('lex',q.word)),q.word)}${linkCard(indexCards.get(cardKey('phrases',phrase)),phrase)}${linkCard(indexCards.get('grammar/'+q.id),'句法精讲')}</div>
  <span class="source">教材印刷页 ${q.page} · Task ${unitOf(q.id)}.8 第 ${no(q.id)} 题 · 选项与解析为复习整理</span>`;
  const back=action('close',active?'返回题面':tab==='review'?'返回总结':'返回列表','outline');
  show(head,body,fav(q.id)+back+(active?stepButton(true):''));
@@ -4017,6 +7196,7 @@ function begin(mode){
  }else start(mode);
 }
 function start(mode){
+ resetShelf();
  const pool=mode==='failed'?r.order.filter(id=>done(id)&&!right(id)):mode==='wrong'?errors():mode==='marked'?favorites():ids;
  if(!pool.length)return;
  r=state.rounds[state.unit]=fresh(mode==='failed'?'wrong':mode,pool);
@@ -4067,6 +7247,9 @@ function toggle(id){
 }
 // Portable, data-only progress code. No names, account identifiers or URLs.
 function progressCode(){
+ // Keep the old code intact. An optional suffix stores only validated study item IDs.
+ const items=Object.entries(state.study||{});
+ const ext=items.length?'.K1.'+btoa(encodeURIComponent(JSON.stringify(items))):'';
  const bytes=[state.unit];
  for(const {id} of all)bytes.push((state.missed[id]||0)+(state.marked.includes(id)?8:0));
  for(const n of scopeOrder){
@@ -4074,11 +7257,12 @@ function progressCode(){
    bytes.push(Object.keys(modes).indexOf(round.mode),round.pos,round.order.length);
    for(const id of round.order)bytes.push(id,round.answers[id]??4,round.opts[id].reduce((a,v)=>4*a+v,0));
  }
- return backupVersion+'-'+btoa(String.fromCharCode(...bytes));
+ return backupVersion+'-'+btoa(String.fromCharCode(...bytes))+ext;
 }
 function readCode(str){
  const check=b=>{if(!b)throw Error('invalid')};
- const code=str.replace(/\s/g,'');
+ const [code,extra,...rest]=str.replace(/\s/g,'').split('.K1.');
+ check(!rest.length&&extra!=='');
  const match=/^(YY[0-9]+)-([a-zA-Z0-9+/]{1,1024}={0,2})$/.exec(code);
  check(match);
  const count=lessonUnits.findIndex((_,i)=>'YY'+lessonUnits.slice(0,i+1).join('')===match[1])+1;
@@ -4111,12 +7295,18 @@ function readCode(str){
  for(const n of lessonUnits.slice(count))out.rounds[n]=state.rounds[n];
  out.marked.push(...state.marked.filter(id=>id>total));
  for(const id of units[3].ids.slice(total))if(state.missed[id])out.missed[id]=state.missed[id];
+ if(extra){
+  check(extra.length<500000);
+  const entries=JSON.parse(decodeURIComponent(atob(extra)));
+  check(Array.isArray(entries)&&entries.every(pair=>Array.isArray(pair)&&pair.length===2&&indexCards.has(pair[0])&&[1,2,4,5,6].includes(pair[1])));
+  out.study=Object.fromEntries(entries);
+ }
  extendMix(out.rounds[3]);
  return out;
 }
 function progressPanel(importing=false){
- const note=importing?'粘贴之前保存的进度码。核对后再确认是否替换这台设备上的答题记录。':'进度码包含作答、错题和收藏。请复制到自己的备忘录，换设备或从微信切到浏览器后，在「导入进度」里粘贴。请勿发到群里。';
- show(importing?'导入进度':'备份进度',storageNote()+'<p class="info">'+note+'</p><textarea id="backup" rows="5" aria-label="个人进度码" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="1100" '+(importing?'placeholder="YY1246910-… 或旧版进度码"':'readonly')+'></textarea><p role="status" id="backupNote"></p>',
+ const note=importing?'粘贴之前保存的进度码。核对后再确认是否替换这台设备上的答题记录。':'进度码包含作答、错题、收藏和知识点的掌握程度。请复制到自己的备忘录，换设备或从微信切到浏览器后，在「导入进度」里粘贴。请勿发到群里。';
+ show(importing?'导入进度':'备份进度',storageNote()+'<p class="info">'+note+'</p><textarea id="backup" rows="5" aria-label="个人进度码" spellcheck="false" autocorrect="off" autocapitalize="off" maxlength="510000" '+(importing?'placeholder="YY1246910-… 或旧版进度码"':'readonly')+'></textarea><p role="status" id="backupNote"></p>',
  importing?action('export','返回','outline')+action('verify','核对进度','primary'):action('import','导入进度','outline')+action('copy','复制进度码','primary'),true);
  if(!importing)$('#backup').value=progressCode();
 }
@@ -4134,8 +7324,9 @@ function verifyProgress(){
  try{data=readCode($('#backup').value)}catch{$('#backupNote').textContent='进度码有误或不完整，请重新复制。原进度已保留。';return}
  const counts=[...lessonUnits,3].map(n=>units[n].label+' 已答 '+Object.keys(data.rounds[n].answers).length+' 题').join('，');
  const currentCode=$('#backup').value.replace(/\s/g,'').startsWith(backupVersion+'-');
+ const notice=data.study?"同时替换知识点记录（"+Object.keys(data.study).length+" 条）。":"此备份不含知识点记录，本机知识点记录将保留。";
  const warning=currentCode?'导入将替换全部单元及混练的进度、错题和收藏。':'旧版进度码只替换原有单元和混练。新增单元的独立练习、错题和收藏会保留。';
- show('确认导入进度？','<p>'+counts+'。</p><p>错题 '+Object.keys(data.missed).length+' 道，收藏 '+data.marked.length+' 道。</p><p class="info">'+warning+'需要保留原记录时，请先取消并备份。</p>',action('close','取消','outline')+'<button id="restore" class="primary">确认替换</button>',true);
+ show('确认导入进度？','<p>'+counts+'。</p><p>错题 '+Object.keys(data.missed).length+' 道，收藏 '+data.marked.length+' 道。</p><p class="info">'+warning+notice+'需要保留原记录时，请先取消并备份。</p>',action('close','取消','outline')+'<button id="restore" class="primary">确认替换</button>',true);
  $('#restore').addEventListener('click',()=>{
   close();Object.assign(state,data);tab='quiz';selectUnit(state.unit);save();render();scrollBoard();
   $('#ann').textContent='已恢复进度';
@@ -4182,7 +7373,7 @@ window.addEventListener('online',prepareOffline);
 window.addEventListener('offline',cacheLabel);
 function info(){
  show('练习说明',`<h3>六个单元，七种练习范围</h3><p class="info">《研究生学术英语综合教程》Task 1.8 在印刷页 24–26（PDF 第 37–39 页），Task 2.8 在印刷页 49–51（PDF 第 62–64 页），Task 4.8 在印刷页 108–109（PDF 第 121–122 页），Task 6.8 在印刷页 156–158（PDF 第 169–171 页），Task 9.8 在印刷页 223–225（PDF 第 236–238 页），Task 10.8 在印刷页 249–250（PDF 第 262–263 页）。每单元 15 题。前五个单元各有 20 个备选词，第十单元有 15 个。混练包含 90 题，合并重复词条后有 ${mixedWords.length} 词。另有 3 个易混词。</p>
- <h3>三个学习板块</h3><p class="info">学前预习可搜索、展开词卡。答题练习选完即看解析。学后总结可隐藏中文自测、按用途查搭配、看易混词与句法改写，也可以在个人复习里重练。总结中的题号只打开解析，不改变进度。</p><h3>答题卡与进度</h3><p class="info">单元与混练分别保留进度，收藏和错题按原题共享。混练答题卡里的 2·05 表示第二单元第 5 题。</p>
+ <h3>综合复习</h3><p class="info">进入综合复习，可选乱序练习、词汇、搭配、句法、辨析和学术表达。搜索会同时查询五个板块。标记掌握程度、收藏知识点或查看原题不会重置答题进度。词卡搭配和改写含自拟例子，题号指向关联原题。</p><h3>单元学习</h3><p class="info">学前预习可搜索、展开词卡。答题练习选完即看解析。学后总结可隐藏中文自测、按用途查搭配、看易混词与句法改写，也可以在个人复习里重练。总结中的题号只打开解析，不改变进度。</p><h3>答题卡与进度</h3><p class="info">单元与混练分别保留进度，收藏和错题按原题共享。混练答题卡里的 2·05 表示第二单元第 5 题。</p>
  <h3>选项与讲解</h3><p class="info">原练习为选词填空，单选选项、参考答案和解析依据课本整理，未与教师版答案核对。第一单元第 12 题在原填空中也可用 insight。第二单元第 5 题按教材保留原文，解析另附规范表达。第二单元第 8 题的插入语用加长破折号标示。第四单元第 8 题在解析中比较了 consequence 和 significance。第六单元保留教材第 1、12 题的原句，解析中另列写作建议。第九单元第 6 题采用原文 outcomes，第 15 题按教材设空补 global。第十单元第 6 题采用原文 diverse，解析中对比 potential。第 9 题保留教材中的 are，并在句法部分说明规范用法 is。易混词读音参考剑桥词典，词卡使用英式宽式音标。</p>
  <h3>练习与复习</h3><p class="info">按 A–D 或点选即可查看解析。按 Esc 关闭弹窗，左右方向键换题。每题只记录本轮的第一次选择，再点选项可以重看解析。新一轮会替换本轮进度，答错的题保留到下一次答对为止。</p>
  <h3>离线保存</h3><p class="info">无需登录。练习页只在本机判断设备类型，用于显示提示。答题、收藏和错题保存在当前浏览器，不会上传。同一浏览器中的同一网页共用一份记录。微信、其他浏览器和离线文件的记录可能不同。清除网站数据或移动文件可能导致记录丢失。换设备前，可在页底「备份与导入」复制自己的进度码。转发链接或原文件不会带上答题记录。</p>`,action('close','知道了','primary'),true);
@@ -4190,12 +7381,19 @@ function info(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
  const d=b.dataset;
+ if(d.do.startsWith('lib')){shelfEvent(b);return}
  switch(d.do){
   case 'unit':
-   close();selectUnit(Number(d.unit));save();render();window.scrollTo(0,0);
+   close();resetShelf();
+   if(+d.unit===3||inShelf())tab=+d.unit===3?'quiz':'pre';
+   selectUnit(Number(d.unit));save();render();window.scrollTo(0,0);
    $('#ann').textContent=units[state.unit].label+'，已切换练习范围';break;
   case 'tab':
-   close();tab=d.tab;
+   close();
+   if(d.tab==='quiz'&&state.unit===3&&r.mode!=='random'){begin('random');break}
+   if(inShelf()&&Object.hasOwn(libraryModes,d.tab)){shelf=freshShelf();trail=[]}
+   else resetShelf();
+   tab=d.tab;
    if(tab==='review')section=0;
    render();if($('#board').getBoundingClientRect().top<$('#steps').offsetHeight)scrollBoard();break;
   case 'section': section=+d.section;render();break;
@@ -4246,14 +7444,17 @@ $('#new').innerHTML=icon('undo',17)+'新一轮';
 // A direct lesson link opens that unit once. Later refreshes resume local progress.
 const entryURL=new URL(location.href);
 const lesson=Number(entryURL.searchParams.get('unit'));
-if(lessonUnits.includes(lesson)){
+if(scopeOrder.includes(lesson)){
  state.unit=lesson;save();
  entryURL.searchParams.delete('unit');
  try{history.replaceState(null,'',entryURL.href)}catch{}
 }
 const requested=entryURL.searchParams.get('view');
 if(requested){entryURL.searchParams.delete('view');try{history.replaceState(null,'',entryURL.href)}catch{}}
-if(['quiz','pre','review'].includes(requested))tab=requested;
+if(Object.hasOwn(libraryModes,requested)){
+ selectUnit(3);tab=requested;save();
+}else if(['quiz','pre','review'].includes(requested))tab=requested;
+else if(state.unit===3)tab='quiz';
 else if(state.rounds[state.unit].order.some(id=>Number.isInteger(state.rounds[state.unit].answers[id])))tab='quiz';
 selectUnit(state.unit);
 render();

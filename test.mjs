@@ -190,3 +190,65 @@ assert.equal(extendMix(fresh('wrong',[2,11])).order.length,2);
 assert.throws(()=>readCode(progressCode().slice(0,-8)));
 `,context);
 console.log('Exercises, full backups and old progress migration verified.');
+
+runInNewContext(`
+selectUnit(3);
+const oldCode=progressCode(), original=JSON.stringify(state.rounds);
+assert.equal(cards.length,1265);
+assert.equal(cards.filter(c=>c.kind==='教材核心').length,98);
+assert.equal(cards.filter(c=>c.type==='grammar').length,90);
+assert.ok(cards.some(c=>c.type==='grammar'&&c.groups.length>=3));
+for(const c of cards){
+ assert.ok(c.title&&c.zh&&c.groups.length&&c.ids.length&&c.examples.length,c.key);
+ for(const g of c.groups)assert.ok(cardGroups[c.type].some(t=>t[0]===g),c.key);
+ assert.ok(c.ids.every(id=>byId(id)),c.key);
+ const body=entryBody(c);
+ assert.doesNotMatch(body,/>undefined<|="undefined"|object Object/);
+ assert.match(body,/data-do="read"/);
+ assert.match(body,/data-do="libStatus"/);
+}
+for(const q of all){
+ assert.ok(indexCards.has('grammar/'+q.id));
+ assert.ok(indexCards.get(cardKey('phrases',lessons[q.id][4])).ids.includes(q.id));
+ for(const w of [q.word,...q.related])assert.ok(indexCards.has(cardKey('lex',w)));
+ for(const [item] of pairs(q.terms)){
+  assert.ok(termNotes[item]?.[0]);
+  assert.ok(['lex','phrases'].some(t=>indexCards.get(cardKey(t,item))?.ids.includes(q.id)),item);
+ }
+ for(const form of q.choices)assert.ok(cards.some(c=>c.examples.some(e=>e.id===q.id&&e.form===form)),form);
+}
+for(const [w,,,note,collocations,,id] of [...allEntries,...supplemental]){
+ assert.ok(indexCards.get(cardKey('lex',w)).examples.some(e=>e.row?.[3]===note));
+ for(const [en] of pairs(collocations))assert.ok(indexCards.get(cardKey('phrases',en)).ids.includes(id),en);
+}
+for(const type of Object.keys(libraryModes)){
+ tab=type;
+ for(const [i,[name]] of cardGroups[type].entries()){
+  shelf={...freshShelf(),group:i};
+  assert.ok(selectedCards().length,name);
+  assert.ok(selectedCards().every(c=>c.groups.includes(name)),name);
+  assert.doesNotMatch(shelfPanel(),/>undefined<|="undefined"|object Object/);
+ }
+}
+tab='lex';shelf={...freshShelf(),query:'RESULT'};
+assert.equal(new Set(selectedCards().map(c=>c.type)).size,5);
+shelf.query='attribute A to B';
+assert.equal(selectedCards()[0].title,'attribute A to B');
+shelf={...freshShelf(),source:'core',sort:'abc'};
+assert.equal(selectedCards().length,98);
+shelf={...freshShelf(),sort:'unit'};
+assert.ok(selectedCards().every((c,i,a)=>!i||a[i-1].ids[0]<=c.ids[0]));
+assert.equal(JSON.stringify(state.rounds),original);
+assert.equal(progressCode(),oldCode);
+state.study={'lex/attribute':5,'grammar/81':2};
+const extended=progressCode();
+assert.deepEqual(readCode(extended),state);
+assert.throws(()=>readCode(extended+'.K1.AAA'));
+assert.throws(()=>readCode(oldCode+'.K1.'+btoa(encodeURIComponent(JSON.stringify([['__proto__',4]])))));
+Object.assign(state,readCode(oldCode));
+assert.equal(state.study['lex/attribute'],5);
+state.study=Object.fromEntries(cards.map(c=>[c.key,6]));
+assert.ok(progressCode().length<510000);
+assert.deepEqual(readCode(progressCode()),state);
+`,context);
+console.log('All library entries, group coverage, links, global search, saved cards and portable progress verified.');
