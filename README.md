@@ -2,7 +2,15 @@
 
 **[打开答题网页](https://hyhml.github.io/graduate-english/)**
 
-免登录练习。当前包含 Unit 1、Unit 2、[Unit 4](https://hyhml.github.io/graduate-english/?unit=4) 和 [Unit 6](https://hyhml.github.io/graduate-english/?unit=6) 共 60 道词汇题，支持逐题解析、词表、混练、错题重练和收藏。
+免登录练习。第 1、2、4、6、9 单元各有 20 个备选词、15 道题，合计 75 题。可单独学习或五单元混练。
+
+## 三个学习板块
+
+- [学前预习](https://hyhml.github.io/graduate-english/?unit=9&view=pre)按语义分组，点词卡看音标、英文释义、用法和易混点。
+- [答题练习](https://hyhml.github.io/graduate-english/?unit=9&view=quiz)选完即看解析。顶部可在答案、顺读、句法、选项、词汇和搭配之间切换。
+- [学后总结](https://hyhml.github.io/graduate-english/?unit=9&view=review)可隐藏中文自测，查词组、固定搭配、易混词、句法与学术改写。点题号不会改变作答记录。个人复习显示本轮统计和最近错选。
+
+链接中的单元号可换为 1、2、4、6 或 9。三个板块均可直接进入。教材为选词填空，单选选项、参考答案和讲解为复习整理，未与教师版答案核对。
 
 ## 第一次使用
 
@@ -18,7 +26,7 @@
 
 ## 维护与发布
 
-- 本项目的发布源为 GitHub Pages 的 `main` 分支与 `/docs` 目录。更新 `docs/index.html`，运行 `node test.mjs`，提交并推送到 `main` 后，GitHub Pages 会自动部署。可在仓库 Actions 页面检查部署结果。
+- 本项目的发布源为 GitHub Pages 的 `main` 分支与 `/docs` 目录。更新 `docs/index.html` 中的题库与讲解后，运行 `node build-basic.mjs` 生成简易版，再运行 `node build-basic.mjs --check` 和 `node test.mjs`，提交并推送到 `main` 后，GitHub Pages 会自动部署。可在仓库 Actions 页面检查部署结果。
 - `docs/sw.js` 只缓存本项目公开的完整 HTML。普通题库更新无需更改缓存名称。页面不依赖外部脚本、字体或接口。
 - 保留已有题目 ID、选项顺序和存储键。新增单元时需要同步更新题库、简易版、进度编码与迁移测试，并确保可导入旧版进度码。
 - 仓库公开，提交前请检查变更。个人记录、进度码和开发凭据均不应提交。
